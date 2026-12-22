@@ -20,4 +20,4 @@ Vol en traîneau 3D en musique : onze boules à neige à livrer, et tout le pays
 
 Jeu : https://last64.github.io/Noel-Fit-And-Feat/traineau/
 
-Aucune énigme et aucune réponse dans ce jeu : il est indépendant des deux autres.
+Chaque boule est scellée. Sa clé se voit en vol, dans le monde de l'ami, puis se compose sur un verrou différent pour chacun. Les clés sont tirées au hasard pour chaque joueur, dans son navigateur : aucune réponse n'est écrite dans le fichier. Le jeu est indépendant des deux autres.
