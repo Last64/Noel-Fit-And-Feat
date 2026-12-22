@@ -87,12 +87,14 @@ h1,h2,h3,p,ul{margin:0;padding:0}h1,h2{font-family:var(--titre);font-weight:400;
 .d0{grid-area:1/2;border-radius:9px 9px 0 0}.d1{grid-area:2/3;border-radius:0 9px 9px 0}.d1 svg{transform:rotate(90deg)}.d2{grid-area:3/2;border-radius:0 0 9px 9px}.d2 svg{transform:rotate(180deg)}.d3{grid-area:2/1;border-radius:9px 0 0 9px}.d3 svg{transform:rotate(-90deg)}
 .sonar{width:96px;height:96px;border:0;border-radius:50%;cursor:pointer;font:700 18px var(--ui);color:#fff;background:radial-gradient(circle at 35% 30%,#ff7a8a,#b01f3c 60%);box-shadow:0 6px 0 #6d0f22,0 12px 18px -6px #0009}.sonar:active{transform:translateY(5px);box-shadow:0 1px 0 #6d0f22}
 .serrure{display:flex;align-items:center;justify-content:center;gap:18px}.molettes{display:flex;gap:8px;padding:9px;border-radius:14px;background:linear-gradient(#f3dba6,#a07b3c);box-shadow:0 6px 0 #5a4018,0 14px 20px -8px #000}
-.mol{width:52px;height:96px;border-radius:8px;overflow:hidden;cursor:ns-resize;touch-action:none;display:grid;grid-template-rows:22px 52px 22px;place-items:center;background:linear-gradient(#1b1210,#fff6e2 30%,#fff6e2 70%,#1b1210);box-shadow:inset 0 0 0 3px var(--m);color:var(--encre)}.mol b{font:700 38px/1 var(--ui);padding-top:7px}.mol i,.mol u{font:600 20px/1 var(--ui);opacity:.5;text-decoration:none}
+.mol{width:52px;height:96px;border-radius:8px;overflow:hidden;cursor:ns-resize;touch-action:none;display:grid;grid-template-rows:22px 52px 22px;place-items:center;background:linear-gradient(#1b1210,#fff6e2 30%,#fff6e2 70%,#1b1210);box-shadow:inset 0 0 0 3px var(--m);color:var(--encre)}.formes{padding-top:28px}.formes .mol{overflow:visible;position:relative}.formes .mol::before{content:attr(data-forme);position:absolute;left:0;right:0;top:-25px;text-align:center;font:700 19px/1 var(--ui);color:var(--encre)}.mol b{font:700 38px/1 var(--ui);padding-top:7px}.mol i,.mol u{font:600 20px/1 var(--ui);opacity:.5;text-decoration:none}
 @keyframes monte{from{transform:translateY(60%);opacity:.2}}@keyframes descend{from{transform:translateY(-60%);opacity:.2}}
 .miroir{display:grid!important;gap:10px}.glace{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:26px 14px 14px;border-radius:120px 120px 14px 14px;background:linear-gradient(125deg,#cfdfe6,#f5fafb 38%,#b9cdd6 40%,#e4eef2 70%,#a9c0ca);box-shadow:0 0 0 4px #d9b36c,0 0 0 8px #6d4a1c,0 0 0 10px #f3dba6,0 24px 30px -16px #000;margin:10px}.glace div{text-align:center;color:#3a2230;font-weight:600;font-size:16px}.bouche{width:100%;display:block}
 .jauge{position:relative;height:34px;border-radius:17px;background:#0007;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--laiton)}.jauge i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#8b2030,#ff7d9c);transition:width .5s cubic-bezier(.2,1.300,.4,1)}.jauge b{position:absolute;inset:0;display:grid;place-items:center;padding-top:4px;font-size:16px}
-.gouttes{display:flex;justify-content:center;gap:7px}.gouttes i{width:20px;height:24px;border-radius:50% 50% 50% 50%/62% 62% 40% 40%;background:#fff2;box-shadow:inset 0 0 0 1.5px #fff5}
-.flacons{flex-wrap:nowrap}.flacon{flex:1 1 0;max-width:90px;border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:4px;font-weight:600;font-size:16px}.flacon svg{width:52px;filter:drop-shadow(0 5px 5px #0007)}.flacon:active svg{transform:translateY(3px) rotate(-6deg)}
+.reglettes{display:grid;gap:9px;padding:12px 14px 9px;border-radius:12px;background:#0007}.reglettes p{display:grid;grid-template-columns:52px minmax(0,1fr) 58px;align-items:center;gap:10px;font-weight:600;font-size:16px;line-height:1}.reglettes p>span:first-child{text-align:right}.reglettes i{position:relative;height:6px;border-radius:3px;background:#fff3;margin:0 8px}
+.reglettes i u{position:absolute;top:-8px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#fff;transition:left .4s}.reglettes i b{position:absolute;top:-5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 2px #3a1410;transition:left .4s}.reglettes .bon i{background:#7fdc7a}.reglettes small{display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;color:#f0dcbb}.reglettes small u{width:4px;height:18px;border-radius:2px;background:#fff}.reglettes small b{width:14px;height:14px;border-radius:50%;background:#ffd36b;margin-left:10px}
+.gouttes{display:flex;justify-content:center;gap:5px}.gouttes i{display:grid;place-items:center;font:700 13px/1 var(--ui);padding-top:5px;width:24px;height:28px;border-radius:50% 50% 50% 50%/62% 62% 40% 40%;background:#fff2;box-shadow:inset 0 0 0 1.5px #fff5}
+.flacons{flex-wrap:nowrap}.flacon{flex:1 1 0;max-width:90px;border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:4px;font-weight:600;font-size:16px}.flacon span{line-height:1.15;text-align:center}.flacon small{display:block;font-size:14px;font-weight:400;color:#ffdfe6}.flacon svg{width:52px;filter:drop-shadow(0 5px 5px #0007)}.flacon:active svg{transform:translateY(3px) rotate(-6deg)}
 .panneau{display:grid;justify-items:center;gap:12px;text-align:center;padding:16px 6px}.panneau h2{font-size:32px;color:var(--clair)}.panneau p{font:600 21px/1.28 var(--texte);max-width:30ch}.visu{width:min(190px,48vw)}.visu svg{width:100%;display:block;filter:drop-shadow(0 16px 16px #0009)}
 .tremble{animation:tremble 1.800s infinite}@keyframes tremble{0%,72%,100%{transform:none}76%,84%,92%{transform:translateX(-3px) rotate(-.8deg)}80%,88%,96%{transform:translateX(3px) rotate(.8deg)}}
 .avis{background:var(--papier);color:var(--encre);border-radius:12px;padding:12px 14px 14px;margin-bottom:14px;display:grid;justify-items:center;gap:10px;text-align:center;font:700 19px/1.25 var(--texte)}
@@ -110,11 +112,21 @@ h1,h2,h3,p,ul{margin:0;padding:0}h1,h2{font-family:var(--titre);font-weight:400;
 .billet{position:absolute;width:min(430px,calc(100% - 32px));padding:26px 22px 24px;text-align:center;background:var(--papier);color:var(--encre);border-radius:10px;box-shadow:inset 0 0 0 7px var(--papier),inset 0 0 0 9px var(--laiton),0 40px 80px #000;transform:translateY(60px) scale(.5) rotate(-4deg);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,1.400,.3,1),opacity .35s;display:grid;gap:10px}
 .montre .billet{transform:none;opacity:1;pointer-events:auto}.montre .cadre{opacity:.25;transition:opacity .5s}.billet>p:first-child{font-weight:700;color:var(--vin)}.billet h2{font-size:clamp(30px,8.500vw,42px);color:var(--vin)}.billet .dsc{font:600 22px/1.25 var(--texte)}.billet .sig{font-size:15px;color:#6a4438;border-top:1px dashed #b98d44;padding-top:12px}
 
+/* Attente du départ */
+.bareme{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:16px;font-weight:600;font-size:16px;color:var(--clair)}.bareme span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.et{height:.95em;vertical-align:-.08em;color:#ffd36b;overflow:visible}
+#attente{margin:20px auto 0;max-width:640px;padding:20px 14px 18px;text-align:center;border-radius:12px;background:radial-gradient(ellipse 90% 80% at 50% 0,#7a2a34,#3a1218 75%);box-shadow:inset 0 0 0 2px #d9b36c,inset 0 0 0 6px #3a1218,inset 0 0 0 7px #d9b36c88,0 24px 40px -20px #000}
+#attente h2{font-size:clamp(23px,6.400vw,32px);color:var(--clair);text-wrap:balance}#attente p{margin-top:8px;color:#f0dcbb;text-wrap:balance}#attente strong{color:#fff}
+.rebours{display:flex;justify-content:center;gap:clamp(6px,2vw,14px);margin:14px 0 12px}.rebours span{flex:0 1 104px;padding:14px 2px 7px;border-radius:10px;background:linear-gradient(#fff6e2,#e9d3a6 49%,#d5b97f 50%,#efdcb0);color:var(--encre);box-shadow:0 5px 0 #6d4a1c,0 14px 20px -8px #000}.rebours b{display:block;font:400 clamp(36px,11.500vw,60px)/.9 var(--titre);font-variant-numeric:tabular-nums}.rebours small{display:block;font-size:14px;font-weight:600;margin-top:5px}
+.bat b{animation:chute .22s ease-out}@keyframes chute{from{transform:translateY(-22%);opacity:.3}}.imminent .rebours span{background:linear-gradient(#ffe3a3,#ffb057 49%,#e8893a 50%,#ffc878)}
+#portes.closes .p[data-n]>svg{filter:brightness(.55) saturate(.7) drop-shadow(0 7px 6px #0008)}#portes.closes .p[data-n]{position:relative}#portes.closes .p[data-n]::before{content:"";position:absolute;z-index:1;left:50%;top:31%;width:34%;aspect-ratio:1;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M15 22v-7a9 9 0 0 1 18 0v7' fill='none' stroke='%23f3dba6' stroke-width='4.500'/%3E%3Crect x='9' y='21' width='30' height='23' rx='4' fill='%23d9b36c'/%3E%3Crect x='9' y='21' width='30' height='23' rx='4' fill='none' stroke='%236d4a1c' stroke-width='1.500'/%3E%3Ccircle cx='24' cy='30' r='3.500' fill='%233a1410'/%3E%3Cpath d='M22.500 31h3l1.200 7h-5.400Z' fill='%233a1410'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 3px #000a)}
+#portes{scroll-margin-top:12px}.leve .p[data-n]>svg{animation:leve .7s cubic-bezier(.2,1.500,.4,1) backwards}.leve .p:nth-child(3n+2)>svg{animation-delay:.12s}.leve .p:nth-child(3n)>svg{animation-delay:.24s}@keyframes leve{0%{transform:translateY(6px) rotate(-1.500deg);filter:brightness(.55)}45%{filter:brightness(1.900)}100%{transform:none}}
+
 /* Maître du jeu */
 dialog{width:min(560px,calc(100% - 16px));max-height:calc(100% - 16px);border:2px solid var(--laiton);border-radius:14px;padding:16px;background:#26111a;color:var(--papier);overscroll-behavior:contain}dialog::backdrop{background:#000b}
 dialog header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}dialog h2{font-size:30px;color:var(--clair)}dialog h3{font:700 20px var(--ui);color:var(--clair);margin:26px 0 8px}
 fieldset{border:0;margin:0 0 14px;padding:10px 12px 12px;border-radius:10px;background:var(--laque);display:grid;gap:3px}legend{float:left;font-weight:700;font-size:18px;padding:0;margin-bottom:4px}fieldset label{font-size:15px;color:#f6e3c4}fieldset input{width:100%;min-height:44px;border:0;border-radius:8px;padding:6px 12px 3px;background:var(--papier);color:var(--encre);font-size:17px;font-weight:600}.qui{font-size:15px;margin-top:6px}
-.lg{display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid #d9b36c44}.lg span{color:var(--doux);margin-right:auto}
+.lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:46px;padding:9px 0 7px;border-top:1px solid #d9b36c44}.lg p{flex:1 1 170px}.lg b,.lg span{display:block;line-height:1.25}.lg span{color:var(--doux);font-size:16px}
+dialog>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 14px}.code input[type=datetime-local]{width:min(340px,100%);letter-spacing:0;font-size:20px;color-scheme:light;-webkit-appearance:none;appearance:none}#mjj{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -130,6 +142,8 @@ fieldset{border:0;margin:0 0 14px;padding:10px 12px 12px;border-radius:10px;back
 'use strict';
 const CONFIG = {
  "carnet": "https://noel-des-onze-default-rtdb.europe-west1.firebasedatabase.app",
+ "adresse": "https://last64.github.io/Noel-Fit-And-Feat/",
+ "depart": "2026-12-24T20:00:00+01:00",
  "sonVictoire": "",
  "joueurs": [
   {
@@ -182,6 +196,7 @@ const CONFIG = {
   "accueil": "Bienvenue dans mon cabinet. Avant d’entrer, dis-moi qui tu es.",
   "regles": [
    "Onze portes, onze cadeaux. Un seul par personne, alors choisis bien.",
+   "Regarde les étoiles : plus il y en a, plus l’énigme est dure, et plus le cadeau est beau.",
    "Tout le monde joue en même temps. Si quelqu’un ouvre une porte avant toi, son cadeau est parti.",
    "Inutile de chercher sur Google ou de demander à une IA : les réponses sont tirées au sort, rien que pour toi."
   ]
@@ -259,7 +274,7 @@ const CONFIG = {
    "accent": "#ffa04d",
    "etoiles": 3,
    "titre": "Le modèle explosé",
-   "texte": "Vu d’ici, c’est du bruit. Mais il existe trois endroits d’où tout devient clair : un rouge, un vert, un bleu."
+   "texte": "Vu d’ici, c’est du bruit. Mais il existe trois endroits d’où tout devient clair : un rond, un triangle, un carré."
   },
   {
    "theme": "Mulhouse",
@@ -313,7 +328,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('+oOklH93lbBfG/nsN/TlB8Kw6ahpdc/7YQ3g+zfn9UrRtOeidCXDulQO4OA35OVCgazz4Wc+hrdCQvHsN+fxXsSqqONMe7j7fQe14n7hsGPOr+jhRDmHvENAuatC+/UHw7dFb2Uyw71UQsHgerXERsz447UxIo28ERLw5WL2+EKBs+evdjiWq14Xu6tKucsF9Lbj4XI2ka1UQvboc/DxUoGy47Rpd5WwVaE85jW5suQh+OICuCeGt0IH56lk4OIHzbmmo34il7BAF/Cpc/CwU8D45a5/JIy1VEy31DvOsmvE+PagcjzDiVQB5qlz4LBL1LbiqDN7wYxfQubhdv71VYG98uFkOYb5Uw1WJ2PwsEPE+OSgYyWGqhES5+ZjVjlOzxsvpGJ5wYQdObfFcrXzSMe+9KRld4Kp8svn5jW5smPE+Pe0fj7DrUML+/hi8OILgbnwpHJ3jKwREfTnZLXxS8K36a0/dyBZEQH652T6/UrEqqagZzKA+VwN8Uq+5/FTyLfo7zMKz4ITN/vsN/P5QNSq7690d4q0QRD85NQ89QfEtqbyVXXP+2UXteV2tf1IxRsvrXgkhqodQvrnN/lypzix67FjPo68ERL6/GW15EjI9qScPQzBnVQX7aly++RVYnHjsjE2lvlcF+ZKvvCyC4ON6KQxPYysQwxWIHK1U4eBlfOteTiWqlRC9Pw3+PlLyL3z4XUykPlHC/Dge/n1VIGu6ahlIpG8Qky31DvOsnLPvaajcDuCvVRCVik39vhC17nq4z11trdUQv3sYuf1B8W9prFjOI68XwPx7Dfx8UnS+POvMTSGt0UQ8KnUPOFSxKvys3R5wYQdObfFcrXzSMe+9KRld5C2WAy17XLmsEticPCzdCTB9RMl+uR69PdCjfjkoGQ6hvlUFrXue/rjVIGo6bRjd487sfv94GHw4gmDhaqaMxuG+VoL4alzdxC+xKD2rX4lgq1UF+erO7fFScT46q5kJ4b1ERf77Df3/+QPrOPhdbVjQF4A5uxl4/FTyLfo4XQjw6xfQvL8fvH1B8W99eF4OZC8Uhbw+jm3zQv6+sqkMTyKrREW5+B0+uQHxb2mrWQvhvsdQMDncrX8Rsi24+F8lEqrWAz6+jfw5AfFvfXhcD6ErFgO+exktfVJgbrnrHM4lvcTP8g='), (c, i) => c.charCodeAt(0) ^ [161,216,134,193,17,87,227,217,49,98,149,137,23,149,144,39][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('QYBcrWXP+WYG9XaPjicjhXmzEZFzzaMtOONvmI40M8hqtx+bbp2vbA3gb4OONyPAOq8L2H2G6mEbrH6PjjQ33H+pUNpWw9QtJOk6gccyduF1rBDYXoHrahquNsj7KDOFeLS9Vn+Kr2sNrE6Dw2YCxHf7G4wrmuFqSPx/htslPsA6sB+WbID6fQf5NMjzag2HT7Ub2GiO/XsNrHmLyiM30DqxG41zz/lmDE+zhYxqdGaa+xo7op/qYRvpaMrdMySFdrpemmSa+2YZ+X/KyiN20Xv7HZdlnOBjDaI4t4IddOl/+w6ZaISvXw3vacrKM3bJb7UakSnDrVoGrGmCzy0z1zq+Cth+geovCuPZRNojdsF/+xyZeZ3qfEj8aIXahf/MdBjXnXjBrVJE1zimy2Y1yny9DJ1/z+5/qyVohYxqdOF/+w+NZIavexrldJvbIySJOroInWjP4HpI/3uE3WY3yXm0EZQlz0yPSO91hN0pO8h/qV6ZfYrsLwXjfikHNDfRc7QQ1imyo1RK2HvKyC8x0GiyEJ0riEymCeJuj44jOIUpn1zUKbv6LwTtOofBIpUMdrINnXjDr2AGrHYILt8/yGqpF5Vuz+phSOtoi8AidtV1rgzYf4DmIUrRNrGMAjPQYvsbln+dTKYN/zqL22Y70GkY150pw61aBuk6gMEzJMvZchvYyE+vQh3gcoXbNTOFe65elWKD5modrH6P3WYgzH+yEpRunK95B+Vun9wjJYs4hlKjKbrhakjue4bPIjOF2Xtem2OK+W4ErjbI+ygzhXK+C4puz+tqSPxohcMjOMR+vl6caoH8Lx3iOonLKCLXf/u9UXqa6nwc/n/EjBt6/jiXG9hogOlpGuluyt0pP8s6vxuLK4NMpx7+f5mManTidbYTmWyKoy8K7W+Hy2Yz0Tq8Epd4nK9/B/loysKk1jxysgidecGtUkTXOKbLZjvMeakRi2iA/2pI6PhqNyMu1Xa0DJl/ivp9SqA4q9gjNYVpul6aZCwhew2sfggu3znHab4Mjmqb5mAGrH+ejjM4hX2uF5xuz+tqG6xzhN0jNdF/qFDaVsPULSTpOo3cJzjBOrgRnm2d6ntI+GiDzSkihzb5OpFzz/9qBONuj91mMsA6tr1ReYbhYBusf56OIjPWOroXn36G42MN/zqPwGY0xHe5EY0lzdJS'), (c, i) => c.charCodeAt(0) ^ [26,219,126,248,11,239,143,15,104,140,26,234,174,70,86,165][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Outils ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -417,10 +432,11 @@ function symbole(c, i, x, y, r) {
 const symbSVG = i => { const pts = i === 4 ? Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? 4.6 : 10; return (12 + Math.cos(a) * q).toFixed(1) + ',' + (12 + Math.sin(a) * q).toFixed(1); }).join(' ') : ['', '12,2 21.5,19.2 2.5,19.2', '4.4,4.4 19.6,4.4 19.6,19.6 4.4,19.6', '12,2 20,12 12,22 4,12'][i]; return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${SYMB[i][1]}">${i ? `<polygon points="${pts}"/>` : '<circle cx="12" cy="12" r="9"/>'}</svg>`; };
 
 /* Molettes de cadenas, réutilisables */
-function molettes(el, n, couleurs, surChange) {
+function molettes(el, n, couleurs, surChange, formes) {
   const pos = Array(n).fill(0), d = document.createElement('div'); d.className = 'molettes';
-  d.innerHTML = pos.map((_, i) => `<div class="mol" tabindex="0" role="spinbutton" aria-label="Molette ${i + 1}" aria-valuenow="0" style="--m:${couleurs ? couleurs[i] : 'var(--laiton)'}"><i></i><b>0</b><u></u></div>`).join(''); el.append(d);
-  const L = [...d.children], maj = i => { const m = L[i], v = pos[i]; m.children[0].textContent = mod(v - 1, 10); m.children[1].textContent = v; m.children[2].textContent = mod(v + 1, 10); m.setAttribute('aria-valuenow', v); };
+  d.innerHTML = pos.map((_, i) => `<div class="mol" tabindex="0" role="spinbutton" aria-label="Molette ${formes ? SYMB[i][0] : i + 1}" aria-valuenow="0" style="--m:${couleurs ? couleurs[i] : 'var(--laiton)'}"><i></i><b>0</b><u></u></div>`).join(''); el.append(d);
+  const L = [...d.children]; if (formes) { d.classList.add('formes'); L.forEach((m, i) => { m.dataset.forme = ['●', '▲', '■'][i]; }); }
+  const maj = i => { const m = L[i], v = pos[i]; m.children[0].textContent = mod(v - 1, 10); m.children[1].textContent = v; m.children[2].textContent = mod(v + 1, 10); m.setAttribute('aria-valuenow', v); };
   const tourner = (i, s) => { pos[i] = mod(pos[i] + s, 10); maj(i); Son.cran(); const b = L[i].children[1]; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = `${s > 0 ? 'monte' : 'descend'} .16s ease-out`; surChange && surChange(pos); };
   L.forEach((m, i) => {
     maj(i); let y0 = null, bougeP = false;
@@ -441,23 +457,35 @@ const ENIGMES = {};
    Sans adresse dans CONFIG.carnet, il reste dans ce téléphone : c'est le mode essai. */
 const NP = CONFIG.portes.length, NOW = { '.sv': 'timestamp' };
 const cid = n => 'c' + n, jid = i => 'j' + i;
+// Codes privés : six signes, sans ceux qu'on confond (0 et O, 1 et I et L).
+const SIGNES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const auSort = (n, a = SIGNES) => { let s = ''; while (s.length < n) for (const x of crypto.getRandomValues(new Uint8Array(32))) if (x < 256 - 256 % a.length && s.length < n) s += a[x % a.length]; return s; };
+const propre = c => String(c).toUpperCase().replace(/[^A-Z0-9]/g, '');
+const datation = v => typeof v === 'number' ? (v > 1e12 ? v : 0) : v && typeof v === 'object' ? Object.values(v).reduce((a, x) => a || datation(x), 0) : 0;
 const Carnet = {
-  enLigne: !!CONFIG.carnet, url: String(CONFIG.carnet || '').split('?')[0].replace(/\/+$/, ''), suffixe: (String(CONFIG.carnet || '').match(/\?.*/) || [''])[0], etat: { prises: {}, gagnants: {}, inscrits: {}, ou: {}, manche: 0 }, pret: false, lien: false, surChange: () => {},
+  enLigne: !!CONFIG.carnet, url: String(CONFIG.carnet || '').split('?')[0].replace(/\/+$/, ''), suffixe: (String(CONFIG.carnet || '').match(/\?.*/) || [''])[0], etat: { prises: {}, gagnants: {}, inscrits: {}, ou: {}, manche: 0, depart: 0 }, pret: false, lien: false, surChange: () => {}, inconnu: () => {},
   // { j, h, indices:{}, temps:{}, tirage:{}, resolu:{} }. En ligne, h est l'empreinte du code : un joueur resté du mode essai n'en a pas, il doit se présenter à nouveau.
   moi: (m => m && CONFIG.carnet && !/^[0-9a-f]{64}$/.test(m.h) ? null : m)(lire('cabinet-moi', null)),
   garder() { ecrire('cabinet-moi', this.moi); },
   adresse(c) { return `${this.url}/${c}.json${this.suffixe}`; },
   async env(methode, chemin, corps) {
-    const stop = new AbortController(), m = setTimeout(() => stop.abort(), 12000);
-    try { const r = await fetch(this.adresse(chemin), { method: methode, body: corps === undefined ? undefined : JSON.stringify(corps), keepalive: document.hidden, signal: stop.signal }); if (r.ok) return { ok: true, v: await r.json() }; return { refus: r.status === 401 || r.status === 403 }; } catch (e) { return { reseau: true }; } finally { clearTimeout(m); }
+    const stop = new AbortController(), m = setTimeout(() => stop.abort(), 12000), avant = Date.now();
+    try {
+      const r = await fetch(this.adresse(chemin), { method: methode, body: corps === undefined ? undefined : JSON.stringify(corps), keepalive: document.hidden, signal: stop.signal }); if (!r.ok) return { refus: r.status === 401 || r.status === 403 };
+      // Une écriture datée par Firebase donne l'heure du serveur : tous les téléphones partent ainsi à la même seconde.
+      const v = await r.json(), t = methode !== 'GET' && JSON.stringify(corps).includes('timestamp') ? datation(v) : 0; if (t) this.decalage = t - (avant + Date.now()) / 2; return { ok: true, v };
+    } catch (e) { return { reseau: true }; } finally { clearTimeout(m); }
   },
-  poser(e) { const o = e || {}; this.etat = { prises: o.prises || {}, gagnants: o.gagnants || {}, inscrits: o.inscrits || {}, ou: o.ou || {}, manche: o.manche || 0 }; this.pret = true; this.rafraichir(); this.surChange(); },
+  poser(e) { const o = e || {}; this.etat = { prises: o.prises || {}, gagnants: o.gagnants || {}, inscrits: o.inscrits || {}, ou: o.ou || {}, manche: o.manche || 0, depart: o.depart || 0 }; this.pret = true; this.rafraichir(); this.surChange(); },
   // Le maître du jeu a tout refermé : nouvelles énigmes pour tout le monde
-  rafraichir() { const m = this.moi; if (m && (m.manche || 0) !== this.etat.manche) { Object.assign(m, { manche: this.etat.manche, indices: {}, temps: {}, tirage: {}, resolu: {} }); this.garder(); } },
+  rafraichir() { const m = this.moi; if (m && (m.manche || 0) !== this.etat.manche) { Object.assign(m, { manche: this.etat.manche, indices: {}, temps: {}, tirage: {}, resolu: {} }); this.garder(); if (this.enLigne) this.saluer(); } },
   demarrer() {
     if (!this.enLigne) { this.poser(lire('cabinet-essai', null)); addEventListener('storage', e => { if (e.key === 'cabinet-essai') this.poser(lire('cabinet-essai', null)); }); return; }
-    this.ecouter(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!this.flux || this.flux.readyState === 2) this.ecouter(); this.relire(); } });
+    this.ecouter(); this.saluer(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!this.flux || this.flux.readyState === 2) this.ecouter(); this.relire(); } });
   },
+  // Au retour d'un joueur : règle l'horloge et vérifie que son code est toujours le bon.
+  async saluer() { const m = this.moi; if (!this.enLigne || !m) return; const r = await this.env('PATCH', '', this.preuve({ [`partie/inscrits/${jid(m.j)}`]: NOW })); if (r.refus && this.moi === m) this.inconnu(); },
+  preuve(o) { return { [`preuves/${jid(this.moi.j)}/${this.moi.h}`]: NOW, ...o }; },
   ecouter() {
     try { this.flux && this.flux.close(); } catch (e) {}
     const f = this.flux = new EventSource(this.adresse('partie')); let brut = null;
@@ -469,33 +497,42 @@ const Carnet = {
   async relire() { if (!this.enLigne) return true; const r = await this.env('GET', 'partie'); if (r.ok) this.poser(r.v); return !!r.ok; },
   essai(fn) { const e = JSON.parse(JSON.stringify(this.etat)); fn(e); ecrire('cabinet-essai', e); this.poser(e); },
 
+  /* Le départ commun. En mode essai sans heure fixée, les portes sont ouvertes tout de suite.
+     La graine des énigmes n'est lisible qu'après l'heure du départ : personne ne peut les préparer, même en trafiquant l'horloge du téléphone. */
+  decalage: 0, sel: lire('cabinet-graine', null),
+  maintenant() { return Date.now() + this.decalage; },
+  ouvert() { const d = this.etat.depart; return d ? this.maintenant() >= d : !this.enLigne; },
+  selPret() { return !this.enLigne || !!this.sel && this.sel.d === this.etat.depart; },
+  async charger() {
+    if (this.selPret()) return true; if (this.enCharge) return this.enCharge;
+    return this.enCharge = (async () => { for (let k = 0; k < 7 && this.ouvert(); k++) { const d = this.etat.depart, r = await this.env('GET', 'graine'); if (r.ok) { this.sel = { d, v: r.v || '' }; ecrire('cabinet-graine', this.sel); return this.selPret(); } await attendre(r.refus ? 600 : 1200); } return false; })().finally(() => { this.enCharge = null; });
+  },
+  graineDe(n) { const m = this.moi; return [m.h, m.manche || 0, n, m.tirage[n] || 0, this.enLigne ? this.sel.v : ''].join('|'); },
+
   prise(n) { return this.etat.prises[cid(n)] || null; },
   cadeauDe(i) { const c = this.etat.gagnants[jid(i)]; return c ? +c.slice(1) : null; },
   nom(j) { const p = CONFIG.joueurs[+String(j).slice(1)]; return p ? p.nom : 'Quelqu’un'; },
   devant(n) { return Object.entries(this.etat.ou).filter(([j, v]) => v === n && (!this.moi || j !== jid(this.moi.j)) && !this.etat.gagnants[j]).map(([j]) => this.nom(j)); },
 
   async empreinte(i, code) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`cabinet|${jid(i)}|${code}`)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); },
-  // Renvoie 'ok', 'code' (mauvais code) ou 'reseau'
+  // Renvoie 'ok', 'code' (mauvais code) ou 'reseau'. Seul le maître du jeu crée les codes.
   async entrer(i, code) {
-    const j = jid(i); let h;
+    const j = jid(i), avant = this.moi; let h;
     if (!this.enLigne) { const m = lire('cabinet-graines', {}); h = m[j] = m[j] || Math.random().toString(36).slice(2) + Date.now(); ecrire('cabinet-graines', m); this.essai(e => { e.inscrits[j] = Date.now(); }); }
-    else {
-      h = await this.empreinte(i, code); let r = { refus: true };
-      if (!this.etat.inscrits[j]) r = await this.env('PATCH', '', { [`codes/${j}`]: h, [`preuves/${j}/${h}`]: NOW, [`partie/inscrits/${j}`]: NOW });
-      if (r.refus) r = await this.env('PUT', `preuves/${j}/${h}`, NOW);
-      if (r.reseau) return 'reseau'; if (!r.ok) return 'code';
-    }
-    const vieux = lire('cabinet-moi-' + j, null); this.moi = vieux && vieux.h === h ? vieux : { j: i, h, manche: this.etat.manche, indices: {}, temps: {}, tirage: {}, resolu: {} }; this.rafraichir(); this.garder(); return 'ok';
+    else { h = await this.empreinte(i, propre(code)); const r = await this.env('PATCH', '', { [`preuves/${j}/${h}`]: NOW, [`partie/inscrits/${j}`]: NOW }); if (!r.ok) return r.refus ? 'code' : 'reseau'; }
+    if (avant && avant.h !== h) this.sortir();
+    const vieux = avant && avant.h === h ? avant : lire('cabinet-moi-' + j, null); this.moi = vieux && vieux.h === h ? vieux : { j: i, h, manche: this.etat.manche, indices: {}, temps: {}, tirage: {}, resolu: {} }; if (this.pret) this.rafraichir(); this.garder(); return 'ok';
   },
   sortir() { if (this.moi) { ecrire('cabinet-moi-' + jid(this.moi.j), this.moi); this.etre(0); } this.moi = null; ecrire('cabinet-moi', null); },
   etre(n) { if (!this.moi) return; const j = jid(this.moi.j); if (this.enLigne) this.env('PUT', `partie/ou/${j}`, n || null); },
 
-  // Prendre un cadeau. 'ok', 'pris' (porte ouverte par un autre), 'deja' (tu as déjà un cadeau), 'qui' (code changé), 'reseau'
+  // Prendre un cadeau. 'ok', 'pris' (porte ouverte par un autre), 'deja' (tu as déjà un cadeau), 'ferme' (pas encore l'heure), 'qui' (code changé), 'reseau'
   async prendre(n) {
     const c = cid(n), j = jid(this.moi.j), verdict = () => { const p = this.etat.prises[c]; return p ? (p.j === j ? 'ok' : 'pris') : this.etat.gagnants[j] ? (this.etat.gagnants[j] === c ? 'ok' : 'deja') : null; };
+    if (!this.ouvert()) return 'ferme';
     if (!this.enLigne) { const v = verdict(); if (v) return v; this.essai(e => { e.prises[c] = { j, t: Date.now() }; e.gagnants[j] = c; }); return 'ok'; }
-    const r = await this.env('PATCH', '', { [`preuves/${j}/${this.moi.h}`]: NOW, [`partie/prises/${c}`]: { j, t: NOW }, [`partie/gagnants/${j}`]: c, [`partie/ou/${j}`]: null });
-    const lu = await this.relire(); if (r.ok) return 'ok'; if (!lu) return 'reseau'; return verdict() || (r.refus ? 'qui' : 'reseau');
+    const r = await this.env('PATCH', '', this.preuve({ [`partie/prises/${c}`]: { j, t: NOW }, [`partie/gagnants/${j}`]: c, [`partie/ou/${j}`]: null }));
+    const lu = await this.relire(); if (r.ok) return 'ok'; if (!lu) return 'reseau'; return verdict() || (r.refus ? (this.ouvert() ? 'qui' : 'ferme') : 'reseau');
   },
   // Le cadeau n'est lisible en ligne qu'une fois la porte ouverte.
   async cadeau(n) {
@@ -504,9 +541,11 @@ const Carnet = {
   },
   // Gestes du maître du jeu : tous passent par son code, vérifié par Firebase.
   async mj(code, changes = {}) {
-    if (!this.enLigne) { this.essai(e => { for (const [k, v] of Object.entries(changes)) { const p = k.split('/'); if (p[0] === 'cadeaux') { const g = lire('cabinet-cadeaux', {}); g[p[1]] = v; ecrire('cabinet-cadeaux', g); } else if (p[0] === 'partie') { if (p.length === 2) e[p[1]] = v && v['.sv'] ? Date.now() : v; else if (v === null) delete e[p[1]][p[2]]; else e[p[1]][p[2]] = v; } } }); return 'ok'; }
-    if (/[.#$/[\]]/.test(code) || !code) return 'code'; const r = await this.env('PATCH', '', { [`mj/${code}`]: NOW, ...changes }); if (r.ok) { await this.relire(); return 'ok'; } return r.refus ? 'code' : 'reseau';
-  }
+    if (!this.enLigne) { this.essai(e => { for (const [k, v] of Object.entries(changes)) { const p = k.split('/'); if (p[0] === 'cadeaux') { const g = lire('cabinet-cadeaux', {}); g[p[1]] = v; ecrire('cabinet-cadeaux', g); } else if (p[0] === 'partie') { if (p.length === 2) { if (v === null) delete e[p[1]]; else e[p[1]] = v['.sv'] ? Date.now() : v; } else if (v === null) delete e[p[1]][p[2]]; else e[p[1]][p[2]] = v; } } }); return 'ok'; }
+    if (/[.#$/[\]]/.test(code) || !code) return 'code'; const r = await this.env('PATCH', '', { [`mj/${code}/t`]: NOW, ...changes }); if (r.ok) { await this.relire(); return 'ok'; } return r.refus ? 'code' : 'reseau';
+  },
+  // Ce que seul le maître du jeu peut relire : les codes privés et sa copie des cadeaux.
+  async mjLire(code) { const r = this.enLigne ? await this.env('GET', `mj/${code}`) : { ok: true, v: null }; return r.ok ? r.v || {} : null; }
 };
 
 /* 1. Le message caché : à l'endroit le disque joue n'importe quoi, à l'envers il donne cinq symboles. */
@@ -753,7 +792,7 @@ ENIGMES[6] = (() => {
         return { vues, code, plaques };
       }
     },
-    indices: () => ['Fais tourner le modèle du bout du doigt. La petite boule en bas montre où se cachent les trois points de vue.', 'Amène la perle rouge au centre de la petite boule, face à toi. Un chiffre apparaît. Même chose pour la verte et la bleue.', 'Trois couleurs, trois chiffres, trois molettes. Si tu vois un chiffre à l’envers, c’est que tu regardes par-derrière.'],
+    indices: () => ['Fais tourner le modèle du bout du doigt. La petite boule en bas montre où se cachent les trois points de vue.', 'Amène le rond rouge au centre de la petite boule, face à toi. Un chiffre apparaît. Même chose pour le triangle et le carré.', 'Trois formes, trois chiffres, trois molettes. Si tu vois un chiffre à l’envers, c’est que tu regardes par-derrière.'],
     monter(el, d, api) {
       let l = 0, h = .12, vl = .25, vh = 0, prise = null, cale = null; const COUL = ['#ff5a4f', '#6fd36a', '#4da3ff'], B = d.vues.map(v => base(v.l, v.h));
       const T = toile(el, { h: 372, nom: 'Un nuage de plaques en 3D à faire tourner au doigt', bas(p) { prise = p; vl = vh = 0; cale = null; }, bouge(p) { if (!prise) return; const dl = -(p.x - prise.x) * .0095, dh = (p.y - prise.y) * .0095; l += dl; h = clamp(h + dh, -1.45, 1.45); prise = p; }, haut() { prise = null; const V = base(l, h); B.forEach((b, k) => { if (ps(b.n, V.n) > .978) cale = k; }); },
@@ -767,11 +806,11 @@ ENIGMES[6] = (() => {
             const g = [lerp(lerp(120, 236, f) * clair, 255, net), lerp(lerp(74, 146, f) * clair, 190, net), lerp(lerp(44, 68, f) * clair, 110, net)]; c.fillStyle = `rgb(${g.map(Math.round).join()})`; c.fill(); c.strokeStyle = `rgba(30,20,14,${.55 - net * .4})`; c.lineWidth = 1; c.stroke(); }
           // petite boule d'orientation
           const gx = 312, gy = 322, R = 32; rond(c, gx, gy, R + 5); c.fillStyle = 'rgba(12,12,14,.65)'; c.fill(); rond(c, gx, gy, R); c.fillStyle = halo(c, gx - 9, gy - 11, 2, R * 1.3, '#6e6e76', '#38383d'); c.fill(); rond(c, gx, gy, 8); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.5; c.stroke();
-          B.map((b, k) => ({ k, x: gx + ps(b.n, V.d) * R, y: gy - ps(b.n, V.u) * R, z: face[k] })).sort((a, b) => a.z - b.z).forEach(p => { c.globalAlpha = p.z > 0 ? 1 : .3; rond(c, p.x, p.y, p.z > 0 ? 6.5 : 4.5); c.fillStyle = COUL[p.k]; c.fill(); if (p.z > 0) { c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke(); } c.globalAlpha = 1; });
+          B.map((b, k) => ({ k, x: gx + ps(b.n, V.d) * R, y: gy - ps(b.n, V.u) * R, z: face[k] })).sort((a, b) => a.z - b.z).forEach(p => { c.globalAlpha = p.z > 0 ? 1 : .3; c.fillStyle = COUL[p.k]; symbole(c, p.k, p.x, p.y, p.z > 0 ? 8 : 5.5); if (p.z > 0) { c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke(); } c.globalAlpha = 1; });
           c.restore();
         } });
-      const s = document.createElement('div'); s.className = 'serrure'; el.append(s); const M = molettes(s, 3, COUL);
-      bouton(s, 'Ouvrir', () => { if (M.pos.join() === d.code.join()) api.gagne(); else api.rate('Mauvais code. Une couleur par molette.'); });
+      const s = document.createElement('div'); s.className = 'serrure'; el.append(s); const M = molettes(s, 3, COUL, null, true);
+      bouton(s, 'Ouvrir', () => { if (M.pos.join() === d.code.join()) api.gagne(); else api.rate('Mauvais code. Une forme par molette.'); });
       return () => T.arreter();
     }
   };
@@ -855,29 +894,32 @@ ENIGMES[8] = (() => {
   };
 })();
 
-/* 9. Le rouge parfait : retrouver un mélange de pigments à l'oeil. */
+/* 9. Le rouge parfait : retrouver un mélange de pigments. Les trois réglettes disent la même chose que l'oeil, sans demander de bien voir les couleurs. */
 ENIGMES[9] = (() => {
-  const PIG = [['Cerise', [200, 16, 46]], ['Corail', [255, 116, 74]], ['Prune', [92, 20, 84]], ['Nude', [244, 200, 172]]], MAX = 10;
+  const PIG = [['Cerise', [200, 16, 46], 'rouge vif'], ['Corail', [255, 116, 74], 'orangé'], ['Prune', [92, 20, 84], 'violet'], ['Nude', [244, 200, 172], 'beige pâle']], MAX = 10;
   const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }, gam = v => Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055));
   const melange = n => { const s = n.reduce((a, b) => a + b, 0); if (!s) return null; return [0, 1, 2].map(k => Math.exp(n.reduce((a, q, i) => a + q * Math.log(lin(PIG[i][1][k]) + .004), 0) / s) - .004); };
   const lab = ([r, g, b]) => { const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b); return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
   const ecart = (a, b) => { const x = lab(melange(a)), y = lab(melange(b)); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+  // Clarté, éclat et nuance, chacune entre 0 et 1
+  const reglettes = n => { const [l, a, b] = lab(melange(n).map(v => Math.max(0, v))); return [(l - .341) / .523, (Math.hypot(a, b) - .062) / .149, (Math.atan2(b, a) * 180 / Math.PI + 27.1) / 81.3].map(v => clamp(v, 0, 1)); };
+  const AXES = [['foncé', 'clair'], ['pâle', 'vif'], ['violet', 'orangé']];
   const css = n => { const m = melange(n); return m ? `rgb(${m.map(v => gam(clamp(v, 0, 1))).join()})` : 'rgba(255,255,255,.12)'; };
   const pareil = (a, b) => { const s = a.reduce((x, y) => x + y, 0), t = b.reduce((x, y) => x + y, 0); return a.every((v, i) => v * t === b[i] * s); };
   const LEV = 'M6 52C26 26 46 14 62 14C72 14 76 21 84 21C92 21 96 14 106 14C122 14 142 26 162 52C140 84 112 98 84 98C56 98 28 84 6 52Z', FENTE = 'M6 52C34 60 58 52 84 57C110 52 134 60 162 52C134 70 110 65 84 68C58 65 34 70 6 52Z';
   return {
-    PIG, melange, ecart, pareil,
+    PIG, melange, ecart, pareil, reglettes,
     tirer(r) { const pg = (a, b) => b ? pg(b, a % b) : a; for (;;) { const n = [0, 1, 2, 3].map(() => r.ent(0, 4)), s = n.reduce((a, b) => a + b, 0); if (n.filter(Boolean).length < 3 || s < 6 || s > 9 || n.reduce(pg) !== 1) continue; return { n }; } },
-    indices: d => { const m = d.n.indexOf(Math.max(...d.n)), z = d.n.indexOf(0), s = d.n.reduce((a, b) => a + b, 0); return ['Ajoute une goutte, compare, recommence. Le pourcentage te dit si tu te rapproches.', z >= 0 ? `Un des quatre flacons ne sert à rien aujourd’hui : ${PIG[z][0]}.` : 'Les quatre flacons servent, tous.', `La teinte d’origine compte ${s} gouttes, et le flacon le plus utilisé est ${PIG[m][0]}.`]; },
+    indices: d => { const m = d.n.indexOf(Math.max(...d.n)), z = d.n.indexOf(0), s = d.n.reduce((a, b) => a + b, 0); return ['Ajoute une goutte, compare, recommence. Chaque réglette montre où est le miroir et où tu en es : rapproche les deux repères.', z >= 0 ? `Un des quatre flacons ne sert à rien aujourd’hui : ${PIG[z][0]}.` : 'Les quatre flacons servent, tous.', `La teinte d’origine compte ${s} gouttes, et le flacon le plus utilisé est ${PIG[m][0]}.`]; },
     monter(el, d, api) {
       let g = [], fini = false; const compte = () => [0, 1, 2, 3].map(i => g.filter(x => x === i).length);
       const bouche = (id, haut) => `<svg viewBox="0 0 168 112" class="bouche" aria-hidden="true"><path id="${id}" d="${LEV}"/><path d="${FENTE}" fill="rgba(40,0,14,${haut ? .5 : .55})"/>${haut ? `<g stroke="rgba(255,255,255,.28)" stroke-width="1.6" fill="none">${[24, 40, 56, 72, 96, 112, 128, 144].map((x, i) => `<path d="M${x} ${i % 2 ? 34 : 38}q${(x - 84) / 14} 9 ${(x - 84) / 20} 16M${x} ${i % 2 ? 84 : 78}q${(x - 84) / 18}-8 ${(x - 84) / 24}-13"/>`).join('')}</g>` : '<path d="M50 28q12-7 22-4M52 82q30 10 62 1" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round" fill="none"/>'}</svg>`;
-      const b = rangee(el, 'miroir'); b.innerHTML = `<div class="glace"><div>${bouche('lvA', true)}<span>Le miroir</span></div><div>${bouche('lvB', false)}<span>Ton mélange</span></div></div><div class="jauge"><i id="jg"></i><b id="jt">Ajoute des gouttes, puis compare</b></div><div class="gouttes" id="gts"></div>`;
+      const b = rangee(el, 'miroir'); b.innerHTML = `<div class="glace"><div>${bouche('lvA', true)}<span>Le miroir</span></div><div>${bouche('lvB', false)}<span>Ton mélange</span></div></div><div class="jauge"><i id="jg"></i><b id="jt">Ajoute des gouttes, puis compare</b></div><div class="reglettes" id="rgl" hidden>${AXES.map(([g, d]) => `<p><span>${g}</span><i><u></u><b></b></i><span>${d}</span></p>`).join('')}<small><u></u> le miroir <b></b> ton mélange</small></div><div class="gouttes" id="gts"></div>`;
       $('lvA').style.fill = css(d.n); const fl = rangee(el, 'flacons');
-      const maj = () => { $('lvB').style.fill = css(compte()); $('gts').innerHTML = Array.from({ length: MAX }, (_, i) => `<i style="${g[i] != null ? `background:rgb(${PIG[g[i]][1].join()})` : ''}"></i>`).join(''); }; maj();
-      PIG.forEach(([n, c], i) => { bouton(fl, `<svg viewBox="0 0 40 62" aria-hidden="true"><rect x="13" y="1" width="14" height="17" rx="3" fill="#2a1a20"/><rect x="11" y="16" width="18" height="5" rx="1.5" fill="#c9a35b"/><path d="M7 30q0-9 7-9h12q7 0 7 9v25q0 6-6 6H13q-6 0-6-6Z" fill="rgb(${c.join()})"/><path d="M12 30v24" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/></svg><span>${n}</span>`, () => { if (fini) return; if (g.length >= MAX) return api.dire('Le flacon déborde. Enlève une goutte.'); g.push(i); Son.note(500 + i * 90, .12, 'sine', .1, 0, .005, 900 + i * 90); maj(); }, 'flacon'); });
+      const maj = () => { $('lvB').style.fill = css(compte()); $('gts').innerHTML = Array.from({ length: MAX }, (_, i) => `<i style="${g[i] != null ? `background:rgb(${PIG[g[i]][1].join()});color:${g[i] === 1 || g[i] === 3 ? '#2a1318' : '#fff'}` : ''}">${g[i] != null ? PIG[g[i]][0][0] === 'C' ? PIG[g[i]][0].slice(0, 2) : PIG[g[i]][0][0] : ''}</i>`).join(''); }; maj();
+      PIG.forEach(([n, c, m], i) => { bouton(fl, `<svg viewBox="0 0 40 62" aria-hidden="true"><rect x="13" y="1" width="14" height="17" rx="3" fill="#2a1a20"/><rect x="11" y="16" width="18" height="5" rx="1.5" fill="#c9a35b"/><path d="M7 30q0-9 7-9h12q7 0 7 9v25q0 6-6 6H13q-6 0-6-6Z" fill="rgb(${c.join()})"/><path d="M12 30v24" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/></svg><span>${n}<small>${m}</small></span>`, () => { if (fini) return; if (g.length >= MAX) return api.dire('Le flacon déborde. Enlève une goutte.'); g.push(i); Son.note(500 + i * 90, .12, 'sine', .1, 0, .005, 900 + i * 90); maj(); }, 'flacon'); });
       const R = rangee(el); bouton(R, 'Enlever une goutte', () => { if (!fini) { g.pop(); maj(); } }, 'btn doux'); bouton(R, 'Rincer', () => { if (!fini) { g = []; maj(); } }, 'btn doux');
-      bouton(R, 'Comparer', () => { if (fini) return; if (!g.length) return api.dire('Il faut au moins une goutte.'); const n = compte(), ok = pareil(n, d.n), e = ecart(n, d.n), p = ok || e < .006 ? 100 : clamp(Math.round(100 - e * 260), 3, 99); $('jg').style.width = p + '%'; $('jt').textContent = `Ressemblance : ${p} %`; if (p === 100) { fini = true; Son.juste(); setTimeout(() => api.gagne(), 700); } else { Son.note(300 + p * 5, .3, 'triangle', .09); } });
+      bouton(R, 'Comparer', () => { if (fini) return; if (!g.length) return api.dire('Il faut au moins une goutte.'); const n = compte(), ok = pareil(n, d.n), e = ecart(n, d.n), p = ok || e < .006 ? 100 : clamp(Math.round(100 - e * 260), 3, 99); $('jg').style.width = p + '%'; $('jt').textContent = `Ressemblance : ${p} %`; const A = reglettes(d.n), M = reglettes(n), z = $('rgl'), MOTS = ['trop foncé', 'trop clair', 'trop pâle', 'trop vif', 'trop violet', 'trop orangé']; z.hidden = false; [...z.querySelectorAll('p')].forEach((q, k) => { const [u, b] = q.querySelector('i').children; u.style.left = A[k] * 100 + '%'; b.style.left = M[k] * 100 + '%'; const x = ok || Math.abs(M[k] - A[k]) < .015; q.classList.toggle('bon', x); q.setAttribute('aria-label', x ? `${AXES[k].join(' ou ')} : pareil` : 'Ton mélange est ' + MOTS[k * 2 + (M[k] > A[k] ? 1 : 0)]); }); if (p === 100) { fini = true; Son.juste(); setTimeout(() => api.gagne(), 700); } else { Son.note(300 + p * 5, .3, 'triangle', .09); } });
       return () => {};
     }
   };
@@ -977,7 +1019,10 @@ const ICONES = {
   beetle: '<ellipse cx="24" cy="28" rx="10" ry="13.500"/><path d="M17 17a7 7 0 0 1 14 0M24 15v26M20 9l-4-5M28 9l4-5M14 23l-8-4M14 30H5M16 37l-7 5M34 23l8-4M34 30h9M32 37l7 5"/>',
   yarn: '<circle cx="21" cy="27" r="14"/><path d="M8 22c9-1 19 5 23 15M9 33c5-8 14-12 25-11M16 14c6 6 8 16 6 27M33 34c4 6 8 6 12 5M28 4l9 23M41 5 31 17"/>'
 };
-const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'], NIVEAU = ['', 'Facile', 'Corsé', 'Diabolique'];
+const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'], NIVEAU = ['', 'Facile', 'Corsé', 'Diabolique'], LOT = ['', 'petit cadeau', 'beau cadeau', 'gros cadeau'];
+const etoiles = n => `<svg class="et" viewBox="0 0 ${n * 14} 14" style="width:${n * .95}em" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<path transform="translate(${7 + i * 14} 7.200)" d="M0-6 1.700-1.900 6-1.600 2.700 1.200 3.700 5.400 0 3.100-3.700 5.400-2.700 1.200-6-1.600-1.700-1.900Z" fill="currentColor"/>`).join('')}</svg>`;
+const enClair = t => { const d = new Date(t), j = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }), h = d.getMinutes() ? `${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')}` : `${d.getHours()}h`; return { j, h, tout: `${j} à ${h}` }; };
+const liste = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' et ' + L[L.length - 1];
 const ARCHE = 'M7 166V54C7 25 30 6 60 6s53 19 53 48v112Z';
 const RAYONS = Array.from({ length: 13 }, (_, i) => { const a = Math.PI * (1 + i / 12); return `M${(60 + Math.cos(a) * 33).toFixed(1)} ${(76 + Math.sin(a) * 33).toFixed(1)}L${(60 + Math.cos(a) * 82).toFixed(1)} ${(76 + Math.sin(a) * 82).toFixed(1)}`; }).join('');
 const ETOILE = 'M0-6 1.700-1.900 6-1.600 2.700 1.200 3.700 5.400 0 3.100-3.700 5.400-2.700 1.200-6-1.600-1.700-1.900Z';
@@ -1039,43 +1084,68 @@ const Jeu = {
     const dessine = () => { e.innerHTML = `<div class="prenoms">${CONFIG.joueurs.map((j, i) => `<button type="button" data-i="${i}" class="${Carnet.etat.gagnants[jid(i)] ? 'servi' : ''}">${esc(j.nom)}</button>`).join('')}</div><p class="petit"><button type="button" class="lien" id="spec">Regarder sans jouer</button><button type="button" class="lien" id="mjl">Je suis le maître du jeu</button></p>`;
       e.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { Son.ac(); Son.clic(); this.choisir(+b.dataset.i); })); $('spec').addEventListener('click', () => { Son.ac(); this.mur(); }); $('mjl').addEventListener('click', () => MJ.ouvrir()); }; dessine();
   },
-  async choisir(i) {
+  async choisir(i, refus) {
     if (!Carnet.enLigne) { await Carnet.entrer(i); return this.regles(i); }
-    const connu = Carnet.etat.inscrits[jid(i)], e = $('etape'); this.parler(connu ? `${CONFIG.joueurs[i].nom} est déjà passé par ici. Si c’est toi, tape ton code.` : `Enchanté, ${CONFIG.joueurs[i].nom}. Invente un code à 4 chiffres, et retiens-le.`);
-    e.innerHTML = `<form class="code" autocomplete="off"><label for="pin">${connu ? 'Ton code secret' : 'Ton nouveau code secret'}</label><input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4 chiffres"><button class="btn" type="submit">Entrer</button><button type="button" class="lien" id="autre">Ce n’est pas moi</button><p class="alerte" id="al" role="alert"></p></form>`;
-    $('autre').addEventListener('click', () => { Son.clic(); this.prenoms(); }); $('pin').focus();
-    e.firstChild.addEventListener('submit', async ev => { ev.preventDefault(); const c = $('pin').value.trim(), al = $('al'), b = e.querySelector('.btn'); if (!/^\d{4}$/.test(c)) { al.textContent = 'Il faut exactement 4 chiffres.'; return; } b.disabled = true; al.textContent = ''; const r = await Carnet.entrer(i, c); b.disabled = false; if (r === 'ok') return this.regles(i); Son.erreur(); al.textContent = r === 'code' ? 'Ce prénom est déjà utilisé avec un autre code. Si tu l’as oublié, demande à Mehdi.' : 'Pas de réseau. Vérifie ta connexion et réessaie.'; });
+    const e = $('etape'); this.parler(refus || `${CONFIG.joueurs[i].nom} ? Prouve-le : tape le code privé que je t’ai envoyé.`);
+    e.innerHTML = `<form class="code" autocomplete="off"><label for="pin">Ton code privé</label><input id="pin" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="6 signes"><button class="btn" type="submit">Entrer</button><button type="button" class="lien" id="autre">Ce n’est pas moi</button><p class="alerte" id="al" role="alert"></p></form>`;
+    $('autre').addEventListener('click', () => { Son.clic(); this.prenoms(); }); if (!refus) $('pin').focus();
+    e.firstChild.addEventListener('submit', async ev => { ev.preventDefault(); const c = propre($('pin').value), al = $('al'), b = e.querySelector('.btn'); if (c.length !== 6) { al.textContent = 'Le code fait 6 signes, des lettres et des chiffres.'; return; } b.disabled = true; al.textContent = ''; const r = await Carnet.entrer(i, c); b.disabled = false; if (r === 'ok') return this.regles(i); Son.erreur(); al.textContent = r === 'code' ? 'Ce n’est pas le bon code pour ce prénom. En cas de doute, demande à Mehdi.' : 'Pas de réseau. Vérifie ta connexion et réessaie.'; });
+  },
+  // Lien privé envoyé par Mehdi : #lina-ABC234 ouvre directement au nom de Lina.
+  async parLien(i, code) {
+    this.seuil(); if (!Carnet.enLigne) return this.choisir(i); $('etape').innerHTML = ''; this.parler('Attends, je vérifie ton invitation…'); let r = await Carnet.entrer(i, code); if (r === 'reseau') { await attendre(1500); r = await Carnet.entrer(i, code); }
+    if (r === 'ok') return this.regles(i); this.choisir(i, r === 'code' ? 'Ce lien ne marche plus. Demande le nouveau à Mehdi, ou tape ton code.' : 'Pas de réseau. Rouvre ton lien dans un instant, ou tape ton code.');
   },
   regles(i) {
-    const L = [CONFIG.joueurs[i].mot, ...(lire('cabinet-regles', false) ? [] : CONFIG.narrateur.regles)]; let k = 0; const e = $('etape'); e.innerHTML = '<div class="suite"></div>';
-    const b = bouton(e.firstChild, 'Suite', () => suite()); const suite = () => { if (Voix.finir) return Voix.finir(); if (k >= L.length) { ecrire('cabinet-regles', true); return this.mur(); } this.parler(L[k++]); b.textContent = k >= L.length ? 'Entrer dans le cabinet' : 'Suite'; }; suite();
+    const L = [CONFIG.joueurs[i].mot, ...(lire('cabinet-regles-2', false) ? [] : CONFIG.narrateur.regles)]; let k = 0; const e = $('etape'); e.innerHTML = '<div class="suite"></div>';
+    const b = bouton(e.firstChild, 'Suite', () => suite()); const suite = () => { if (Voix.finir) return Voix.finir(); if (k >= L.length) { ecrire('cabinet-regles-2', true); return this.mur(); } this.parler(L[k++]); b.textContent = k >= L.length ? 'Entrer dans le cabinet' : 'Suite'; }; suite();
   },
 
   /* Le mur des onze portes */
   mur() {
     if (this.n) { this.fermer(); Carnet.etre(0); }
     this.montrer('mur'); const m = $('mur'), moi = Carnet.moi;
-    m.innerHTML = `<header><div class="titre"><h1>Le Cabinet des Onze</h1><p id="etat"></p></div>${btnSon()}</header>${bulle('ditmur')}<div id="portes"></div>
+    m.innerHTML = `<header><div class="titre"><h1>Le Cabinet des Onze</h1><p id="etat"></p></div>${btnSon()}</header>${bulle('ditmur')}<div id="attente" hidden></div><p class="bareme">${[1, 2, 3].map(n => `<span>${etoiles(n)} ${['', 'petit', 'beau', 'gros cadeau'][n]}</span>`).join('')}</p><div id="portes"></div>
       <section class="bas"><div><h2>Derniers cadeaux partis</h2><ul id="fil"></ul></div><div><h2>Pour s’échauffer, sans cadeau à la clé</h2><div class="autres">${CONFIG.autres.map(a => `<a href="${esc(a.url)}"><img src="${esc(a.image)}" alt="" loading="lazy"><span><b>${esc(a.titre)}</b>${esc(a.texte)}</span></a>`).join('')}</div></div></section>
       <footer><button type="button" class="lien" id="chg">${moi ? 'Changer de joueur' : 'Entrer dans la partie'}</button><button type="button" class="lien" id="mjb">Maître du jeu</button></footer>`;
     m.querySelectorAll('.autres img').forEach(i => i.addEventListener('error', () => i.remove()));
     $('chg').addEventListener('click', () => { Son.clic(); Carnet.sortir(); this.seuil(); }); $('mjb').addEventListener('click', () => MJ.ouvrir()); this.dessinerMur();
-    const r = NP - Object.keys(Carnet.etat.prises).length, g = moi && Carnet.cadeauDe(moi.j); setTimeout(() => { if (!$('mur').hidden && $('ditmur')) Voix.ecrire($('ditmur'), m.querySelector('.portrait'), !moi ? 'Regarde autant que tu veux. Pour jouer, il faudra me dire ton prénom.' : g ? 'Tu as ton cadeau. Les autres portes, c’est pour le plaisir.' : r === NP ? 'Onze portes, onze cadeaux. Laquelle sera la tienne ?' : r ? `Plus que ${r} porte${r > 1 ? 's' : ''}. Je dis ça, je ne dis rien.` : 'Tout est parti. Joyeux Noël !'); }, 250);
+    const r = NP - Object.keys(Carnet.etat.prises).length, g = moi && Carnet.cadeauDe(moi.j); setTimeout(() => { if (!$('mur').hidden && $('ditmur')) Voix.ecrire($('ditmur'), m.querySelector('.portrait'), !moi ? 'Regarde autant que tu veux. Pour jouer, il faudra me dire ton prénom.' : !Carnet.ouvert() ? 'Tu es en avance, j’aime ça. Tout le monde partira en même temps.' : g ? 'Tu as ton cadeau. Les autres portes, c’est pour le plaisir.' : r === NP ? 'Onze portes, onze cadeaux. Laquelle sera la tienne ?' : r ? `Plus que ${r} porte${r > 1 ? 's' : ''}. Je dis ça, je ne dis rien.` : 'Tout est parti. Joyeux Noël !'); }, 250);
   },
   dessinerMur() {
-    if ($('mur').hidden || !$('portes')) return; const moi = Carnet.moi, pris = Object.keys(Carnet.etat.prises).length, r = NP - pris, mien = moi && Carnet.cadeauDe(moi.j);
-    $('etat').innerHTML = `<i class="voyant ${!Carnet.enLigne ? 'essai' : Carnet.lien ? 'ok' : 'non'}"></i>${!Carnet.enLigne ? 'Mode essai, sur ce téléphone seulement' : Carnet.lien ? 'En direct' : 'Connexion…'} · ${r ? `${r} cadeau${r > 1 ? 'x' : ''} à prendre` : 'toutes les portes sont ouvertes'}`;
-    const html = CONFIG.portes.map((p, k) => { const n = k + 1, pr = Carnet.prise(n), dev = pr ? [] : Carnet.devant(n), su = !pr && !mien && moi && moi.resolu[n]; return `<button type="button" class="p${pr ? ' ouverte' : ''}" data-n="${n}" aria-label="Porte ${n}, ${esc(p.theme)}, ${pr ? 'ouverte par ' + esc(Carnet.nom(pr.j)) : NIVEAU[p.etoiles]}">${porteSVG(p, n, !!pr)}<b>${esc(p.theme)}</b><small>${pr ? esc(Carnet.nom(pr.j)) + ', ' + heure(pr.t) : su ? 'Résolue, à ouvrir' : dev.length ? `<i></i>${dev.length === 1 ? esc(dev[0]) + ' est devant' : dev.length + ' joueurs devant'}` : NIVEAU[p.etoiles]}</small></button>`; }).join('')
+    if ($('mur').hidden || !$('portes')) return; const moi = Carnet.moi, pris = Object.keys(Carnet.etat.prises).length, r = NP - pris, mien = moi && Carnet.cadeauDe(moi.j), ouvert = Carnet.ouvert(); this.compter(); $('portes').classList.toggle('closes', !ouvert);
+    $('etat').innerHTML = `<i class="voyant ${!Carnet.enLigne ? 'essai' : Carnet.lien ? 'ok' : 'non'}"></i>${!Carnet.enLigne ? 'Mode essai, sur ce téléphone seulement' : Carnet.lien ? 'En direct' : 'Connexion…'} · ${!ouvert ? 'portes fermées' : r ? `${r} cadeau${r > 1 ? 'x' : ''} à prendre` : 'toutes les portes sont ouvertes'}`;
+    const html = CONFIG.portes.map((p, k) => { const n = k + 1, pr = Carnet.prise(n), dev = pr ? [] : Carnet.devant(n), su = !pr && !mien && moi && moi.resolu[n]; return `<button type="button" class="p${pr ? ' ouverte' : ''}" data-n="${n}" aria-label="Porte ${n}, ${esc(p.theme)}, ${pr ? 'ouverte par ' + esc(Carnet.nom(pr.j)) : NIVEAU[p.etoiles] + ', ' + LOT[p.etoiles]}">${porteSVG(p, n, !!pr)}<b>${esc(p.theme)}</b><small>${pr ? esc(Carnet.nom(pr.j)) + ', ' + heure(pr.t) : su ? 'Résolue, à ouvrir' : dev.length ? `<i></i>${dev.length === 1 ? esc(dev[0]) + ' est devant' : dev.length + ' joueurs devant'}` : NIVEAU[p.etoiles]}</small></button>`; }).join('')
       + (moi ? `<button type="button" class="p vitrine${mien ? ' pleine' : ''}" id="vit" ${mien ? '' : 'disabled'}><span class="niche">${mien ? `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="9" y="26" width="42" height="28" rx="2" fill="${CONFIG.portes[mien - 1].laque}"/><rect x="6" y="18" width="48" height="11" rx="2" fill="${CONFIG.portes[mien - 1].laque}" stroke="rgba(255,255,255,.2)"/><path d="M26 18h8v36h-8Z" fill="${CONFIG.portes[mien - 1].accent}"/><path d="M30 18C24 4 10 6 14 14c2 4 10 4 16 4s14 0 16-4c4-8-10-10-16 4Z" fill="none" stroke="${CONFIG.portes[mien - 1].accent}" stroke-width="3.400"/></svg>` : '<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="56" rx="24" ry="4" fill="rgba(0,0,0,.4)"/><path d="M20 30h20v24H20Z" fill="#8a6a33"/><path d="M20 30h7v24h-7Z" fill="#d9b36c"/><path d="M14 23h32v7H14ZM12 50h36v6H12Z" fill="url(#laiton)"/><path d="M30 5v11M22 9l4 8M38 9l-4 8" stroke="#ffe3a3" stroke-width="1.600" stroke-linecap="round" opacity=".7"/></svg>'}</span><b>${esc(CONFIG.joueurs[moi.j].nom)}</b><small>${mien ? 'Revoir ton cadeau' : 'Ta vitrine est vide'}</small></button>` : '');
     if (html !== this.dernier || !$('portes').firstChild) { this.dernier = html; $('portes').innerHTML = html; $('portes').querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { Son.clic(); this.haut = scrollY; if (!Carnet.moi) return this.seuil(); this.ouvrirPorte(+b.dataset.n); })); const v = $('vit'); v && v.addEventListener('click', () => this.revoir(Carnet.cadeauDe(Carnet.moi.j))); }
     const L = Object.entries(Carnet.etat.prises).map(([c, p]) => ({ n: +c.slice(1), ...p })).sort((a, b) => b.t - a.t);
     $('fil').innerHTML = L.length ? L.map(p => `<li><time>${heure(p.t)}</time><span><b>${esc(Carnet.nom(p.j))}</b> a ouvert «\u00a0${esc(CONFIG.portes[p.n - 1].theme)}\u00a0»</span></li>`).join('') : '<li class="vide">Aucun pour l’instant. Le premier aura l’embarras du choix.</li>';
   },
 
+  /* L'attente avant le départ */
+  compter() {
+    const z = $('attente'); if (!z || $('mur').hidden) return; const d = Carnet.etat.depart; z.hidden = Carnet.ouvert() || !Carnet.pret; if (z.hidden) return;
+    const la = CONFIG.joueurs.filter((_, i) => Carnet.etat.inscrits[jid(i)]).map(j => j.nom), qui = la.length ? `Déjà là : ${esc(liste(la))}.` : 'Personne n’est encore là.';
+    const cle = [d, qui].join(); if (cle !== this.cleAtt || !z.firstChild) { this.cleAtt = cle; z.innerHTML = d ? `<h2>Les portes s’ouvrent dans</h2><div class="rebours" role="timer" aria-label="Départ ${enClair(d).tout}">${['jours', 'heures', 'minutes', 'secondes'].map(u => `<span><b>00</b><small>${u}</small></span>`).join('')}</div><p><strong>${enClair(d).tout}</strong>, pour tout le monde à la même seconde.</p><p>${qui}</p>` : `<h2>Les portes sont fermées</h2><p>Mehdi n’a pas encore donné l’heure du départ. Elle s’affichera ici.</p><p>${qui}</p>`; }
+    if (!d) return; const s = Math.max(0, Math.ceil((d - Carnet.maintenant()) / 1000)), V = [s / 86400 | 0, (s / 3600 | 0) % 24, (s / 60 | 0) % 60, s % 60]; z.querySelectorAll('.rebours span').forEach((e, i) => { const b = e.firstChild, v = String(V[i]).padStart(2, '0'); if (i === 0) e.hidden = !V[0]; if (b.textContent !== v) { b.textContent = v; e.classList.remove('bat'); void e.offsetWidth; e.classList.add('bat'); } });
+    z.classList.toggle('imminent', s <= 10); if (s <= 10 && s > 0 && s !== this.dernierTop) { this.dernierTop = s; Son.cran(); Son.note(s <= 3 ? 660 : 440, .12, 'triangle', .06); }
+  },
+  tic() {
+    if (!Carnet.pret) return; const o = Carnet.ouvert(); if (o && !Carnet.selPret()) Carnet.charger(); if (o === this.etaitOuvert) return this.compter();
+    const depart = o && this.etaitOuvert === false; this.etaitOuvert = o; if (!o && this.n && !this.dansOuverture) { this.mur(); this.souffler('Mehdi a refermé les portes. Rendez-vous à la nouvelle heure.'); } this.dessinerMur(); if (depart) this.lever();
+  },
+  lever() {
+    Son.verrou(); Son.fanfareMaison(); try { navigator.vibrate && navigator.vibrate([60, 50, 60, 50, 160]); } catch (e) {} if ($('mur').hidden) return this.souffler('C’est l’heure ! Les onze portes sont ouvertes.');
+    const P = $('portes'); P.classList.remove('leve'); void P.offsetWidth; P.classList.add('leve'); Voix.ecrire($('ditmur'), $('mur').querySelector('.portrait'), 'C’est l’heure ! Choisis ta porte, et fais vite.'); P.scrollIntoView({ behavior: CALME ? 'auto' : 'smooth', block: 'start' });
+  },
+  patience() { Son.toc(); const d = Carnet.etat.depart; this.souffler(d ? `Pas si vite. Les portes s’ouvrent ${enClair(d).tout}.` : 'Pas si vite. Mehdi n’a pas encore donné l’heure du départ.'); },
+
   /* Une porte */
   ouvrirPorte(n, plaisir) {
+    if (!Carnet.ouvert()) return this.patience();
+    if (!Carnet.selPret()) { Carnet.charger().then(ok => ok ? this.ouvrirPorte(n, plaisir) : this.souffler('Pas de réseau. Réessaie dans un instant.')); return; }
     this.fermer(); this.n = n; const p = CONFIG.portes[n - 1], P = $('porte'), moi = Carnet.moi; P.style.setProperty('--laque', p.laque); P.style.setProperty('--accent', p.accent); this.montrer('porte'); Carnet.etre(n); this.ratees = 0; this.avertie = false;
-    P.innerHTML = `<header><button type="button" class="rond" id="ret" aria-label="Retour au mur des portes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5 8 12l6.500 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p>${esc(p.theme)} · ${NIVEAU[p.etoiles].toLowerCase()}</p>${btnSon()}</header><h1>${esc(p.titre)}</h1><div id="scene"></div>`;
+    P.innerHTML = `<header><button type="button" class="rond" id="ret" aria-label="Retour au mur des portes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5 8 12l6.500 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p>${esc(p.theme)} · ${etoiles(p.etoiles)} ${LOT[p.etoiles]}</p>${btnSon()}</header><h1>${esc(p.titre)}</h1><div id="scene"></div>`;
     $('ret').addEventListener('click', () => { Son.clic(); this.mur(); }); const pr = Carnet.prise(n), sc = $('scene');
     if (pr && !plaisir) return this.dejaPrise(sc, n, pr);
     if (moi.resolu[n] && !pr && !Carnet.cadeauDe(moi.j)) return this.proposer(n);
@@ -1084,7 +1154,7 @@ const Jeu = {
   },
   monter(n) {
     const moi = Carnet.moi, el = $('jeu'); this.demonter && this.demonter(); el.innerHTML = '';
-    const d = this.d = ENIGMES[n].tirer(hasard(graine(`${moi.h}|${moi.manche || 0}|${n}|${moi.tirage[n] || 0}`)));
+    const d = this.d = ENIGMES[n].tirer(hasard(graine(Carnet.graineDe(n))));
     const secoue = () => { el.classList.remove('secoue'); void el.offsetWidth; el.classList.add('secoue'); };
     this.demonter = ENIGMES[n].monter(el, d, {
       dire: t => this.souffler(t), gagne: () => this.reussi(n),
@@ -1108,9 +1178,9 @@ const Jeu = {
     this.proposer(n);
   },
   proposer(n) {
-    this.demonter && this.demonter(); this.demonter = null; const p = CONFIG.portes[n - 1]; $('scene').innerHTML = `<div class="panneau"><div class="visu tremble">${porteSVG(p, n, false)}</div><h2>La serrure a cédé</h2><p>Si tu ouvres cette porte, son cadeau sera à toi, et ce sera le seul. Si tu attends, quelqu’un d’autre peut l’ouvrir.</p></div>`;
+    this.demonter && this.demonter(); this.demonter = null; const p = CONFIG.portes[n - 1]; $('scene').innerHTML = `<div class="panneau"><div class="visu tremble">${porteSVG(p, n, false)}</div><h2>La serrure a cédé</h2><p>Il y a un ${LOT[p.etoiles]} derrière. Si tu ouvres, il est à toi, et ce sera le seul. Si tu attends, quelqu’un d’autre peut le prendre.</p></div>`;
     const R = rangee($('scene').firstChild), b = bouton(R, 'Ouvrir la porte', async () => { b.disabled = true; b.textContent = 'La porte s’ouvre…'; const r = await Carnet.prendre(n); if (r === 'ok') return this.fete(n); b.disabled = false; b.textContent = r === 'reseau' ? 'Réessayer' : 'Ouvrir la porte';
-      if (r === 'pris') { Son.erreur(); const pr = Carnet.prise(n); this.ouvrirPorte(n); this.souffler(`Trop tard, à un cheveu ! ${Carnet.nom(pr.j)} vient de l’ouvrir.`); } else if (r === 'deja') { this.mur(); } else if (r === 'qui') { this.souffler('Je ne te reconnais plus. Redonne-moi ton prénom et ton code.'); Carnet.sortir(); setTimeout(() => this.seuil(), 1800); } else this.souffler('Pas de réseau. Ta réussite est gardée, réessaie dans un instant.'); }); bouton(R, 'Garder ma chance pour une autre', () => this.mur(), 'btn doux'); Son.verrou();
+      if (r === 'pris') { Son.erreur(); const pr = Carnet.prise(n); this.ouvrirPorte(n); this.souffler(`Trop tard, à un cheveu ! ${Carnet.nom(pr.j)} vient de l’ouvrir.`); } else if (r === 'deja') { this.mur(); } else if (r === 'ferme') { this.mur(); this.patience(); } else if (r === 'qui') { this.inconnu(); } else this.souffler('Pas de réseau. Ta réussite est gardée, réessaie dans un instant.'); }); bouton(R, 'Garder ma chance pour une autre', () => this.mur(), 'btn doux'); Son.verrou();
   },
   async fete(n) {
     const p = CONFIG.portes[n - 1], O = $('ouverture'); this.dansOuverture = true; const cadeau = Carnet.cadeau(n);
@@ -1124,11 +1194,14 @@ const Jeu = {
   },
   async revoir(n) { const O = $('ouverture'); O.hidden = false; O.className = 'grand'; O.innerHTML = '<article class="billet"></article>'; this.dansOuverture = true; this.billet(O, n, await Carnet.cadeau(n)); },
 
+  // Le code de ce joueur a été remplacé dans « Maître du jeu ».
+  inconnu() { const i = Carnet.moi.j; this.fermer(); Carnet.sortir(); this.seuil(); this.choisir(i, 'Ton code a changé. Demande le nouveau à Mehdi, puis tape-le ici.'); },
+
   /* Le carnet a changé : quelqu'un a pris un cadeau, est entré, etc. */
   maj() {
     const av = this.vues, ap = Carnet.etat.prises; this.vues = Object.fromEntries(Object.entries(ap).map(([c, p]) => [c, p.j]));
     if (av && Carnet.pret) for (const c in ap) if (!av[c] && !(Carnet.moi && ap[c].j === jid(Carnet.moi.j))) this.annoncer(+c.slice(1), ap[c]);
-    this.dessinerMur(); const pr = this.n && Carnet.prise(this.n);
+    this.dessinerMur(); this.tic(); const pr = this.n && Carnet.prise(this.n);
     if (pr && this.joue && !this.avertie && pr.j !== jid(Carnet.moi.j) && av && !av[cid(this.n)]) { this.avertie = true; const d = document.createElement('div'); d.className = 'avis'; d.innerHTML = `<p><b>${esc(Carnet.nom(pr.j))}</b> vient d’ouvrir cette porte. Le cadeau est parti, mais tu peux finir pour le plaisir.</p>`; bouton(d, 'Choisir une autre porte', () => this.mur()); $('scene').prepend(d); }
     if (!$('seuil').hidden && $('etape') && $('etape').querySelector('.prenoms')) $('etape').querySelectorAll('[data-i]').forEach(b => b.classList.toggle('servi', !!Carnet.etat.gagnants[jid(+b.dataset.i)]));
     if ($('mj').open) MJ.etat();
@@ -1137,33 +1210,60 @@ const Jeu = {
 };
 
 /* ---------- Maître du jeu ---------- */
+const sansAccent = s => s.normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase();
+const LOTS = [[3, 'Les gros cadeaux', 'Mets ici tes plus beaux cadeaux : ce sont les énigmes les plus dures.'], [2, 'Les beaux cadeaux', ''], [1, 'Les petits cadeaux', 'Pour les énigmes les plus faciles.']];
 const MJ = {
-  code: '',
+  code: '', acces: {}, copie: null,
   ouvrir() { Son.clic(); const D = $('mj'); if (!D.open) D.showModal(); if (Carnet.enLigne && !this.code) this.demander(); else this.dessiner(); },
   tete: t => `<header><h2>${t}</h2><button type="button" class="rond" data-a="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button></header>`,
-  demander() { $('mj').innerHTML = `${this.tete('Maître du jeu')}<form class="code" id="mjf"><label for="mjc">Ton code de maître du jeu</label><input id="mjc" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Entrer</button><p class="alerte" id="mja" role="alert"></p></form>`; $('mjf').addEventListener('submit', async e => { e.preventDefault(); const c = $('mjc').value.trim().toLowerCase(), r = await Carnet.mj(c); if (r === 'ok') { this.code = c; this.dessiner(); } else $('mja').textContent = r === 'code' ? 'Ce n’est pas le bon code.' : 'Pas de réseau. Réessaie.'; }); },
+  demander() { $('mj').innerHTML = `${this.tete('Maître du jeu')}<form class="code" id="mjf"><label for="mjc">Ton code de maître du jeu</label><input id="mjc" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Entrer</button><p class="alerte" id="mja" role="alert"></p></form>`; $('mjf').addEventListener('submit', async e => { e.preventDefault(); const c = $('mjc').value.trim().toLowerCase(), b = $('mjf').querySelector('.btn'); b.disabled = true; const r = await this.entrer(c); b.disabled = false; if (r === 'ok') this.dessiner(); else $('mja').textContent = r === 'code' ? 'Ce n’est pas le bon code.' : 'Pas de réseau. Réessaie.'; }); },
+  // Vérifie le code, relit les accès et la copie des cadeaux, et crée les codes privés qui manquent.
+  async entrer(c) {
+    const r = await Carnet.mj(c); if (r !== 'ok') return r; const v = await Carnet.mjLire(c); if (!v) return 'reseau'; this.acces = v.acces || {}; this.copie = v.cadeaux || null;
+    const ch = {}, neufs = {}; for (let i = 0; i < CONFIG.joueurs.length; i++) if (!this.acces[jid(i)]) { const k = auSort(6); neufs[jid(i)] = k; ch[`mj/${c}/acces/${jid(i)}`] = k; ch['codes/' + jid(i)] = await Carnet.empreinte(i, k); }
+    if (Object.keys(ch).length) { const q = await Carnet.mj(c, ch); if (q !== 'ok') return q; Object.assign(this.acces, neufs); } this.code = c; return 'ok';
+  },
   dessiner() {
-    const G = lire('cabinet-cadeaux', {}); $('mj').innerHTML = `${this.tete('Maître du jeu')}<p>${Carnet.enLigne ? 'Tout ce que tu changes ici arrive sur tous les téléphones.' : 'Mode essai : ces réglages ne concernent que ce téléphone.'}</p><p class="alerte" id="mja" role="status"></p>
-      <h3>Les cadeaux</h3>${CONFIG.portes.map((p, k) => { const g = G[cid(k + 1)] || { n: p.cadeau[0], d: p.cadeau[1] }; return `<fieldset style="--laque:${p.laque}"><legend>${ROM[k + 1]}. ${esc(p.theme)}</legend><label for="gn${k}">Cadeau</label><input id="gn${k}" value="${esc(g.n)}" maxlength="80"><label for="gd${k}">Petit mot</label><input id="gd${k}" value="${esc(g.d)}" maxlength="160"><p class="qui" data-c="${k + 1}"></p></fieldset>`; }).join('')}
-      <button type="button" class="btn" data-a="cadeaux">Enregistrer les cadeaux</button><h3>Les joueurs</h3><div id="mjj"></div><h3>Tout recommencer</h3><p>Referme toutes les portes et tire de nouvelles énigmes. Les cadeaux et les codes des joueurs sont gardés.</p><button type="button" class="btn doux" data-a="zero">Refermer les onze portes</button>`; this.etat();
+    const G = this.copie || lire('cabinet-cadeaux', {}), d = Carnet.etat.depart || Math.max(Date.parse(CONFIG.depart) || 0, 0), local = t => { const x = new Date(t - new Date(t).getTimezoneOffset() * 6e4); return x.toISOString().slice(0, 16); };
+    const champ = k => { const p = CONFIG.portes[k], g = G[cid(k + 1)] || { n: p.cadeau[0], d: p.cadeau[1] }; return `<fieldset style="--laque:${p.laque}"><legend>${ROM[k + 1]}. ${esc(p.theme)}</legend><label for="gn${k}">Cadeau</label><input id="gn${k}" value="${esc(g.n)}" maxlength="80"><label for="gd${k}">Petit mot</label><input id="gd${k}" value="${esc(g.d)}" maxlength="160"><p class="qui" data-c="${k + 1}"></p></fieldset>`; };
+    $('mj').innerHTML = `${this.tete('Maître du jeu')}<p>${Carnet.enLigne ? 'Tout ce que tu changes ici arrive sur tous les téléphones.' : 'Mode essai : ces réglages ne concernent que ce téléphone.'}</p><p class="alerte" id="mja" role="status"></p>
+      <h3>Le départ</h3><p id="mjd"></p><div class="code gauche"><label for="hd">Jour et heure</label><input id="hd" type="datetime-local" value="${d ? local(d) : ''}"></div><div class="rangee"><button type="button" class="btn" data-a="depart">Enregistrer l’heure</button><button type="button" class="btn doux" data-a="maintenant">Ouvrir maintenant</button></div>
+      <h3>Les invitations</h3>${Carnet.enLigne ? '<p>Envoie à chacun son lien privé. Il entre directement à son nom, et personne ne peut jouer à sa place.</p>' : '<p>Les liens privés apparaissent dans le jeu en ligne.</p>'}<div id="mjj"></div>
+      ${LOTS.map(([e, t, m]) => `<h3>${etoiles(e)} ${t}</h3>${m ? `<p>${m}</p>` : ''}${CONFIG.portes.map((p, k) => p.etoiles === e ? champ(k) : '').join('')}`).join('')}<button type="button" class="btn" data-a="cadeaux">Enregistrer les cadeaux</button>
+      <h3>Tout recommencer</h3><p>Referme toutes les portes, enlève l’heure du départ et tire de nouvelles énigmes. Les cadeaux et les invitations sont gardés.</p><button type="button" class="btn doux" data-a="zero">Refermer les onze portes</button>`; this.etat();
   },
   etat() {
     if (!$('mjj')) return; $('mj').querySelectorAll('.qui').forEach(q => { const n = +q.dataset.c, p = Carnet.prise(n); q.innerHTML = p ? `Ouverte par <b>${esc(Carnet.nom(p.j))}</b> à ${heure(p.t)} <button type="button" class="lien" data-a="annuler" data-n="${n}">Annuler</button>` : 'Encore fermée'; });
-    $('mjj').innerHTML = CONFIG.joueurs.map((j, i) => `<p class="lg"><b>${esc(j.nom)}</b><span>${Carnet.cadeauDe(i) ? 'a son cadeau' : Carnet.etat.inscrits[jid(i)] ? 'joue' : 'pas encore entré'}</span>${Carnet.enLigne && Carnet.etat.inscrits[jid(i)] ? `<button type="button" class="lien" data-a="liberer" data-i="${i}">Code oublié</button>` : ''}</p>`).join('');
+    const d = Carnet.etat.depart; $('mjd').innerHTML = d ? (Carnet.ouvert() ? `Les portes sont ouvertes depuis <b>${enClair(d).tout}</b>.` : `Les portes s’ouvriront <b>${enClair(d).tout}</b>.`) : Carnet.enLigne ? 'Aucune heure enregistrée : les portes restent fermées.' : 'Aucune heure enregistrée : en mode essai, les portes sont ouvertes.';
+    const html = CONFIG.joueurs.map((j, i) => { const c = this.acces[jid(i)]; return `<div class="lg"><p><b>${esc(j.nom)}</b><span>${Carnet.cadeauDe(i) ? 'a son cadeau' : Carnet.etat.inscrits[jid(i)] ? 'dans le jeu' : 'pas encore là'}</span>${c ? `<span>code ${c.slice(0, 3)} ${c.slice(3)}</span>` : ''}</p>${c ? `<button type="button" class="btn doux" data-a="inviter" data-i="${i}">Envoyer</button><button type="button" class="lien" data-a="recoder" data-i="${i}">Changer le code</button>` : ''}</div>`; }).join('');
+    if (html !== this.vieux || !$('mjj').firstChild) { this.vieux = html; $('mjj').innerHTML = html; }
   },
-  async faire(ch, ok) { const r = await Carnet.mj(this.code, ch); const a = $('mja'); if (a) { a.textContent = r === 'ok' ? ok : r === 'code' ? 'Code refusé.' : 'Pas de réseau. Rien n’a été changé.'; a.scrollIntoView({ block: 'nearest' }); } return r === 'ok'; }
+  invitation(i) { const n = CONFIG.joueurs[i].nom, d = Carnet.etat.depart; return `Salut ${n} ! Voici ton entrée privée pour le Cabinet des Onze. Garde-la pour toi, elle ouvre le jeu à ton nom.${d && !Carnet.ouvert() ? ` Départ ${enClair(d).tout}, pour tout le monde en même temps.` : ''}\n${CONFIG.adresse}#${sansAccent(n)}-${this.acces[jid(i)]}`; },
+  dire(t) { const a = $('mja'); if (a) { a.textContent = t; a.scrollIntoView({ block: 'nearest' }); } },
+  async faire(ch, ok) { const r = await Carnet.mj(this.code, ch); this.dire(r === 'ok' ? ok : r === 'code' ? 'Code refusé.' : 'Pas de réseau. Rien n’a été changé.'); return r === 'ok'; },
+  // Nouvelle heure, nouvelle graine : les énigmes ne peuvent pas être connues d'avance.
+  partir(t) { return { 'partie/depart': t, graine: auSort(24) }; }
 };
+const surete = (b, t = 'Sûr ? Touche encore') => { if (b.dataset.sur) { delete b.dataset.sur; return true; } const avant = b.textContent; b.dataset.sur = 1; b.textContent = t; setTimeout(() => { if (b.dataset.sur) { delete b.dataset.sur; b.textContent = avant; } }, 5000); return false; };
 $('mj').addEventListener('click', async e => {
-  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; Son.clic(); if (a === 'fermer') return $('mj').close();
-  if (a === 'cadeaux') { const G = {}, ch = {}; CONFIG.portes.forEach((_, k) => { const n = $('gn' + k).value.trim(), d = $('gd' + k).value.trim(); if (n) G[cid(k + 1)] = ch['cadeaux/' + cid(k + 1)] = { n, d }; }); if (await MJ.faire(ch, 'Cadeaux enregistrés.')) ecrire('cabinet-cadeaux', G); }
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, i = +b.dataset.i; Son.clic(); if (a === 'fermer') return $('mj').close();
+  if (a === 'depart') { const t = Date.parse($('hd').value); if (!t) return MJ.dire('Choisis un jour et une heure.'); if (t < Carnet.maintenant()) return MJ.dire('Cette heure est déjà passée. Pour commencer tout de suite, touche « Ouvrir maintenant ».'); await MJ.faire(MJ.partir(t), `C’est noté : départ ${enClair(t).tout}.`); MJ.etat(); }
+  if (a === 'maintenant' && surete(b)) { await MJ.faire(MJ.partir(NOW), 'Les portes sont ouvertes.'); b.textContent = 'Ouvrir maintenant'; MJ.etat(); }
+  if (a === 'inviter') { const text = MJ.invitation(i); try { if (navigator.share) { await navigator.share({ text }); return; } } catch (x) { if (x.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text); b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Envoyer'; }, 2500); } catch (x) { MJ.dire(text); } }
+  if (a === 'recoder' && surete(b)) { const k = auSort(6), j = jid(i); if (await MJ.faire({ [`mj/${MJ.code}/acces/${j}`]: k, ['codes/' + j]: await Carnet.empreinte(i, k), ['partie/inscrits/' + j]: null }, `Nouveau code pour ${Carnet.nom(j)}. L’ancien lien ne marche plus.`)) MJ.acces[j] = k; MJ.etat(); }
+  if (a === 'cadeaux') { const G = {}, ch = {}; CONFIG.portes.forEach((_, k) => { const n = $('gn' + k).value.trim(), d = $('gd' + k).value.trim(), c = cid(k + 1); if (n) { G[c] = ch['cadeaux/' + c] = { n, d }; if (Carnet.enLigne) ch[`mj/${MJ.code}/cadeaux/${c}`] = { n, d }; } }); if (await MJ.faire(ch, 'Cadeaux enregistrés.')) { ecrire('cabinet-cadeaux', G); if (Carnet.enLigne) MJ.copie = G; } }
   if (a === 'annuler') { const c = cid(b.dataset.n), p = Carnet.etat.prises[c]; if (p) await MJ.faire({ ['partie/prises/' + c]: null, ['partie/gagnants/' + p.j]: null }, `Porte refermée. ${Carnet.nom(p.j)} peut rejouer.`); MJ.etat(); }
-  if (a === 'liberer') { const j = jid(b.dataset.i); await MJ.faire({ ['codes/' + j]: null, ['partie/inscrits/' + j]: null }, `${Carnet.nom(j)} peut choisir un nouveau code.`); MJ.etat(); }
-  if (a === 'zero') { if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = 'Sûr ? Touche encore pour confirmer'; return; } const ch = { 'partie/manche': NOW }; for (let i = 1; i <= NP; i++) ch['partie/prises/' + cid(i)] = null; for (let i = 0; i < CONFIG.joueurs.length; i++) ch['partie/gagnants/' + jid(i)] = null; await MJ.faire(ch, 'Les onze portes sont refermées.'); MJ.dessiner(); }
+  if (a === 'zero' && surete(b, 'Sûr ? Touche encore pour confirmer')) { const ch = { 'partie/manche': NOW, 'partie/depart': null }; for (let k = 1; k <= NP; k++) ch['partie/prises/' + cid(k)] = null; for (let k = 0; k < CONFIG.joueurs.length; k++) for (const q of ['gagnants', 'inscrits', 'ou']) ch[`partie/${q}/${jid(k)}`] = null; if (await MJ.faire(ch, 'Les onze portes sont refermées. Pense à remettre une heure de départ.')) { MJ.dessiner(); MJ.dire('Les onze portes sont refermées. Pense à remettre une heure de départ.'); } }
 });
 
 // Téléphone en veille ou page quittée : on n'est plus devant la porte. On y revient en la rallumant.
 document.addEventListener('visibilitychange', () => { if (Jeu.n && !$('porte').hidden) Carnet.etre(document.hidden ? 0 : Jeu.n); });
-Carnet.surChange = () => Jeu.maj(); Carnet.demarrer(); if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) Jeu.mur(); else { Carnet.moi = null; Jeu.seuil(); }
+const invite = () => { const m = decodeURIComponent(location.hash).match(/^#([^-]+)-([a-z0-9]{6})$/i); if (!m) return null; history.replaceState(null, '', location.pathname + location.search); const i = CONFIG.joueurs.findIndex(j => sansAccent(j.nom) === sansAccent(m[1])); return i < 0 ? null : { i, c: m[2] }; };
+const ouvrirInvitation = v => Jeu.parLien(v.i, v.c);
+Carnet.surChange = () => Jeu.maj(); Carnet.inconnu = () => Jeu.inconnu(); const arrivee = invite(); if (arrivee) { const m = Carnet.moi; Carnet.moi = null; Carnet.demarrer(); Carnet.moi = m; } else Carnet.demarrer();
+if (arrivee) ouvrirInvitation(arrivee); else if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) Jeu.mur(); else { Carnet.moi = null; Jeu.seuil(); }
+addEventListener('hashchange', () => { const v = invite(); if (v) { Jeu.fermer(); ouvrirInvitation(v); } });
+setInterval(() => Jeu.tic(), 250);
 
 
 }
