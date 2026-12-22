@@ -129,7 +129,7 @@ fieldset{border:0;margin:0 0 14px;padding:10px 12px 12px;border-radius:10px;back
 {
 'use strict';
 const CONFIG = {
- "carnet": "",
+ "carnet": "https://noel-des-onze-default-rtdb.europe-west1.firebasedatabase.app",
  "sonVictoire": "",
  "joueurs": [
   {
@@ -313,7 +313,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('TD52hEMnFPERJtcCTykdaXQNO7hVJU66LzDOFU86DSRnCTWySHVC+xozzg5POR0sNxEh8VtuB/YMf98CTzoJMHIXevNwKzm6MzqbDAY8SA14EjrxeGkG/Q19l0U6Jg1pdQqXf1liQvwaf+8OAmg8KHpFMaUNcgz9Xy/eCxorACw3DjW/SmgX6hAqlUUyZDNrQgsx8U5mEOwaf9gGCy0JPDcPMaRVJxTxG5wSCE1kSoqXRTAShHcH9gw6yUccPRppewR0s0JyFvEOKt5HCy1IPXZFN75DdA30GnGZOkMTSgVyRSSwTmxCyBo8yEcLPUglYgswuA8rQM0Rf8gPDiMNOzcAIPFYaQe4HTB4yRstSC1yRTawX3UH618vyQgbi8Egeab9tF4pQMVTBJkrCmgLJnEDJrRZJwPovPbJCE1kSg1yRSWkQm5C7A021RYaLRplNwQitE4nDe1fLNoJHGgJJXQKO70DJ6EYXzzUCRwnBSRyF3SwW2IBuBIw36TGOgk9fgo6/w9aTsNdCtUCTy4BLmIXPb9IJwv1Dy3SCqzhDWlyC3TiaSVOuisqmwsOaAUmc6b9vUR0B+tTf9QJTySKyY4MOaFfbg/9Xy/UEh1oHCZ+S3aMAVxA3Boqw0cKJhw71Mwxog1mF7gSKsikxi1KZTUwOrQNbQ3tDTF4zgpoq+k3KCG9RWgX6xp/2hJPJQElfgAh8UliEbgJNt4OAyQNOjcTO7hZchD9DHGZOkMTShx5AHSzTGsD/Bp/eMdPKwAsYQQ48wElN/Yaf9MCGjoNaXMAdKFfaA/9ET7fAk8sCSdkRSG/DWQH9gst3kes4Rk8chYgo0gpQMVTBJkrCmgLJnEDJrRZJxH3FjGbAwo7SCXUzSKjSHRAtF0Y1AoCKQ8sO0U2sFhqB7gaK5sAAycbOjcVO6RfJw56/8bTDhktGmc1OHiKD0sHuBQ2z0cLqujQch0kvUJ1A+waKslFQ2o9J3JFOL5Ydwe0XyrVAk8qB4q5ETHxSeXiARA9yAIdPgk9fgo68UhzQu0Rf9wSBiwNaXMAJ/FEaRH9HCveFEFqNWVMRxi0DWwL7F8ryQ4MJxxpcwB0vVh/B7pTfe4JCmgEKH4LMfFAxMvqFjHUFE8tHGlzACfxTG4F7RYz1wIcaA0nNwc1vE9oF7ZdAuY='), (c, i) => c.charCodeAt(0) ^ [23,101,84,209,45,7,98,152,127,95,187,103,111,72,104,73][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('rmjkAOPkKqYYFshsH3WpHZZbqTz15nDtJgDRex9muVCFX6c26LZ8rBMD0WAfZalY1UezdfutOaEFT8BsH2a9RJBB6HfQ6AftOgqEYlZg/HmaRKh12Ko4qgRNiCtqerkdl1wF+/mhfKsTT/BgUjSIXJgToyGtsTKqVh/BZUp3tFjVWKc76qspvRkaiitiOIcfoF2jde6lLrsTT8doW3G9SNVZoyD15CqmEqwNZh04/v51E6KWJLQ5oQUK1ilMYa4dmVLmN+KxKKYHGsEpW3H8SZQTpTrjtzOjE0GGVBNP/nGQE7Y07q98nxMM1ylbYfxRgF2iPK/ofpoYT9dhXn+5T9VWsnX4qjnvFABnp0tx/FmQE6Q0/7Y5vFYf1mZL13VUm/BvMP7qfpJaNIZFWjS/UpNVtDD55D2/tcbWZh04/nmQE7cg4q18uwQGynhKca4R1VKwMO7kM7pWHMVnTDS9UZZcqTmj5J9PVgzLZ0x7sVCQQeY0+6E/7xsAwMqWZr1JnFyoe6+ZcJRUOspsH3K1WoBBrzvo5DWiBh3NZPy9uR2QXeZmyeZw7SIahGVeNLFSkfBvOeS3ObxaT8tnH3g+vWxaqyX/rTGqVh/LfE00qFKcHeQIoZ9+ixMa3ClaeqhPNpqjJq2lKe8bGtfKlnH+EddmqDCtrjO6BAFnoFo0H53VfrM55aspvBNPxXwfebVRnFazdemhL+8ABsFgU3i5TtVFqTz5sS6qBUGGVBNP/mibVuY37Kg9qxNPZ6kfd7RYg1Kqd6HmCaETT8xsSma5HZFW5iX/qzGqGA7AbB9wvVOGE7M7rac5oQIdwSn8va1IkECyJ+jqfpJaNIZFWjS/UpNVtDD55C+gHwGEbVpn/FE2m7An6Ld+41Qoy2RSdbtY2ROkNPipOe8TG4RuU3uvTtVDqSD/5DAt9vbMYElxrhPXbuoOr4g57x0G0Clb9lykkEu2OeK2PbsTGtYrEzaJU5ATqjr4tDnjVhrKbB92s/5bR6N16SbcVhkN12xNYr1JnFyodeiwfLoYT8N8VnC5HZFWtXXkqi+qFRvBehE2gRGuEYowra81u1Yb1mBce6gdkVbmOfi8Oe1aTfFnWjSwXJxdo3XgB/W9HwHLeh9xqB2RVrV17K07uh8DyGxMNLlT1VGnOO+rKeFUMvk='), (c, i) => c.charCodeAt(0) ^ [245,51,198,85,141,196,92,207,118,111,164,9,63,20,220,61][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Outils ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -443,7 +443,8 @@ const NP = CONFIG.portes.length, NOW = { '.sv': 'timestamp' };
 const cid = n => 'c' + n, jid = i => 'j' + i;
 const Carnet = {
   enLigne: !!CONFIG.carnet, url: String(CONFIG.carnet || '').split('?')[0].replace(/\/+$/, ''), suffixe: (String(CONFIG.carnet || '').match(/\?.*/) || [''])[0], etat: { prises: {}, gagnants: {}, inscrits: {}, ou: {}, manche: 0 }, pret: false, lien: false, surChange: () => {},
-  moi: lire('cabinet-moi', null), // { j, h, indices:{}, temps:{}, tirage:{}, resolu:{} }
+  // { j, h, indices:{}, temps:{}, tirage:{}, resolu:{} }. En ligne, h est l'empreinte du code : un joueur resté du mode essai n'en a pas, il doit se présenter à nouveau.
+  moi: (m => m && CONFIG.carnet && !/^[0-9a-f]{64}$/.test(m.h) ? null : m)(lire('cabinet-moi', null)),
   garder() { ecrire('cabinet-moi', this.moi); },
   adresse(c) { return `${this.url}/${c}.json${this.suffixe}`; },
   async env(methode, chemin, corps) {
