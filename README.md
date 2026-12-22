@@ -13,3 +13,11 @@ Version exploration en point & clic : un bureau de départ et onze pièces à vi
 Jeu : https://last64.github.io/Noel-Fit-And-Feat/portes/
 
 Les coffres sont encodés de la même façon que pour le Cabinet.
+
+## La Nuit des Onze
+
+Vol en traîneau 3D en musique : onze boules à neige à livrer, et tout le paysage change à chaque livraison.
+
+Jeu : https://last64.github.io/Noel-Fit-And-Feat/traineau/
+
+Aucune énigme et aucune réponse dans ce jeu : il est indépendant des deux autres.
