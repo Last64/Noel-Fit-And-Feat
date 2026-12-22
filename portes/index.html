@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#14100e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#f6eee3; --ink2:#cdbfae; --dim:#8f8273; --bg:#120e0c; --glass:rgba(22,17,14,.78); --line:rgba(246,238,227,.14);
@@ -39,6 +39,28 @@ button{font:inherit;color:inherit}
   background:radial-gradient(circle calc(var(--sw) * .15) at var(--fx,50%) var(--fy,55%),rgba(255,240,200,.08) 0,rgba(255,240,200,0) 30%,rgba(2,5,10,.4) 62%,rgba(1,3,7,.965) 100%)}
 #dark.on{opacity:1}
 #spots{position:absolute;inset:0}
+#scene{position:absolute;inset:0;pointer-events:none}
+#scene .ov{position:absolute;display:flex;align-items:center;justify-content:center;transition:opacity .9s}
+#scene .ov.dimonly{opacity:0}
+#cam.dim #scene .ov.dimonly{opacity:1}
+#scene .hand{font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;font-weight:700;line-height:1.08;text-align:center;white-space:pre-line;opacity:.88}
+#scene .drops{gap:9%}
+#scene .drops i{display:block;width:calc(var(--sw) * .022);aspect-ratio:3/4;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:dropglow 2.4s ease-in-out infinite}
+@keyframes dropglow{50%{filter:brightness(1.35)}}
+#show{position:absolute;pointer-events:none;display:none}
+#show.on{display:block}
+#show i{position:absolute;inset:0;opacity:0}
+#show.lights{background:rgba(14,4,26,.88);border-radius:4px;box-shadow:0 0 30px rgba(0,0,0,.5)}
+#show.lights i{background:radial-gradient(ellipse 70% 90% at 50% 50%,var(--c) 0,var(--c) 38%,transparent 80%);box-shadow:0 0 60px var(--c)}
+#show.glyphs{border-radius:8px}
+#show.glyphs i{display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-weight:500;font-size:calc(var(--sw) * .055);color:#fff;background:rgba(6,10,40,.82);text-shadow:0 0 12px #7ff3ff,0 0 26px #36b6ff;border-radius:8px}
+#show i.pop{animation:showpop var(--t,900ms) ease-out forwards}
+@keyframes showpop{0%{opacity:0;transform:scale(.92)}14%{opacity:1;transform:scale(1)}72%{opacity:1}100%{opacity:0}}
+#show.stomp i{inset:auto;width:auto;height:auto;font-family:var(--serif);font-weight:800;font-size:calc(var(--sw) * .026);color:#fff3dc;text-shadow:0 2px 0 #3a210f,0 0 18px rgba(255,200,120,.7);transform:translate(-50%,-50%)}
+#show.stomp i.pop{animation:tocpop .5s ease-out forwards}
+@keyframes tocpop{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
+#stage.thud{animation:thud .18s ease-out}
+@keyframes thud{40%{transform:translateY(3px)}}
 .spot{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:14px;outline:none}
 .spot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px rgba(255,236,205,0),0 0 30px rgba(255,214,160,0);transition:box-shadow .25s,background .25s}
 .spot:hover::after,.spot:focus-visible::after{box-shadow:0 0 0 2px rgba(255,236,205,.55),0 0 34px rgba(255,214,160,.35);background:rgba(255,240,220,.06)}
@@ -137,6 +159,9 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold)}
 .hints{display:grid;gap:8px;margin:0 0 20px}
 .hint{font-size:14.5px;line-height:1.45;padding:10px 13px;border-radius:12px;background:rgba(233,194,122,.1);border:1px solid rgba(233,194,122,.3);color:#ffe3ad}
 .hint.locked{background:rgba(255,255,255,.03);border:1px dashed var(--line);color:var(--dim)}
+.notes h4{margin:0 0 8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.helprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 18px}
+.helprow .hint{flex:1 1 100%;background:rgba(217,119,87,.1);border-color:rgba(217,119,87,.35);color:#ffd2c2}
 .box{border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line);padding:18px}
 .box h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
 .field{display:flex;gap:10px;flex-wrap:wrap}
@@ -169,6 +194,8 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold)}
 .tile b{display:block;font-size:16px}.tile small{display:block;color:var(--ink2);font-size:12.5px;margin-top:3px}
 .tile:hover{background:rgba(217,119,87,.14)}
 .tile.used{opacity:.3}
+.tile .sw{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 14px currentColor}
+.seqslots i.c{border-color:transparent}
 .tile.hit,.pad button.hit{transform:scale(.93)}
 .pad{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
 .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
@@ -242,7 +269,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold)}
 </head>
 <body>
 <div id="backdrop"></div>
-<div id="scroller"><div id="stage"><div id="cam"><img id="bg" alt=""><div id="bugs"></div><canvas id="amb"></canvas><div id="dark"></div><div id="spots"></div></div></div></div>
+<div id="scroller"><div id="stage"><div id="cam"><img id="bg" alt=""><div id="scene"></div><div id="bugs"></div><canvas id="amb"></canvas><div id="show"></div><div id="dark"></div><div id="spots"></div></div></div></div>
 
 <header id="bar" hidden>
   <button class="pill" id="back" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span class="lbl">Bureau</span></button>
@@ -298,7 +325,7 @@ const CONFIG = {
     intro: [
       'Salut {nom} ! Bienvenue dans le bureau. Oui, la casquette orange sur la table, c’est la mienne.',
       'Derrière la porte du fond, il y a onze pièces. Une pour chacun de vous, avec sa passion.',
-      'Dans chaque pièce dort un coffre fermé par une énigme. Fouille bien : trois objets par pièce cachent un indice.',
+      'Dans chaque pièce dort un coffre fermé par une énigme. La réponse est toujours cachée dans la pièce : fouille les objets, regarde, écoute.',
       'Règle d’or : un seul cadeau par personne. Le premier qui ouvre un coffre gagne ce qu’il y a dedans.',
       'Tu peux entrer partout, même chez les autres. Allez, la porte est au fond, à droite du sapin… enfin, à gauche. Bref, au fond.'
     ]
@@ -310,16 +337,22 @@ const CONFIG = {
   // Synchronisation entre téléphones (optionnelle) : colle ici l’objet firebaseConfig de ton projet Firebase. null = un seul appareil.
   firebase: null,
 
-  /* Les 11 coffres (mêmes champs que le Cabinet).
-     type : 'text' | 'dial' | 'terminal' | 'flashlight' | 'sequence'. difficulty : 1 Accessible, 2 Corsé, 3 Diabolique. */
+  /* Les 11 coffres. Aucune réponse ne se trouve dans le texte de l'énigme : tout est caché dans la pièce.
+     type : 'text' | 'dial' | 'terminal' | 'flashlight' | 'sequence'. difficulty : 1 Accessible, 2 Corsé, 3 Diabolique.
+     clues : ce que révèle chaque objet de la pièce (clé = champ clue de l'objet dans ROOMS), noté dans le carnet du joueur.
+     shows : petits spectacles à observer (lights = projecteurs, glyphs = écran, stomp = coups de sabot).
+     scene : ce qui est dessiné dans le décor (écriture, gouttes…). when: 'dim' = visible seulement lumière éteinte.
+     help : coups de pouce, sans jamais donner la réponse. */
   // Coffres encodés (la version lisible est gardée hors ligne par l'organisateur)
   gifts: ((s, k) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s), (c, i) => c.charCodeAt(0) ^ k[i % k.length]))))(
-    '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', [115,230,161,171,17,72,91,216,225,145,143,221,172,10,40,35])
+    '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', [144,79,65,20,3,134,0,127,177,12,232,248,19,155,220,201])
 };
 
 /* =====================================================================
    PIÈCES : décors et objets cliquables (r = [gauche, haut, largeur, hauteur] en % de l'image).
-   hint: true = l'objet donne l'indice suivant. chest: true = le coffre. puzzle: true = ouvre aussi l'énigme.
+   clue: 'x' = l'objet révèle l'indice x du coffre (voir gifts[].clues). show: 'x' = lance le spectacle x.
+   get: 'x' = le joueur ramasse l'objet x. act: 'light' = allume ou éteint la pièce.
+   chest: true = le coffre. puzzle: true = ouvre aussi l'énigme.
    ===================================================================== */
 const ROOMS = {
   bureau: {
@@ -334,7 +367,7 @@ const ROOMS = {
       { r: [76, 20, 13, 45], label: 'Le sapin', say: ['Un sapin décoré de tranches d’orange séchées. Ça sent Noël et la cannelle.', 'Sous le sapin, rien. Les cadeaux sont dans les coffres, évidemment.'] },
       { r: [30, 10, 35, 33], label: 'La fenêtre', say: ['La ville brille sous la neige. Quelque part, onze personnes cherchent des coffres.', 'Il neige. Parfait pour rester à l’intérieur et fouiller des pièces.'] },
       { r: [0, 2, 18, 66], label: 'La bibliothèque', say: ['Des livres, des vases et une plante qui pousse un peu trop. Rien à voir ici… pour l’instant.', 'Tu trouves un livre « Comment cacher onze coffres ». Il est vide. Malin.'] },
-      { r: [46, 35, 6, 16], label: 'La lampe', act: 'lamp' }
+      { r: [46, 35, 6, 16], label: 'La lampe', act: 'light' }
     ]
   },
   1: {
@@ -342,12 +375,12 @@ const ROOMS = {
     fx: { beams: [[21, 2], [38, 3], [61, 3], [78, 2]], sparkle: [22, 58, 60, 12, 40] },
     spots: [
       { r: [69, 45, 12, 17], label: 'Le coffre', chest: true },
-      { r: [20, 39, 18, 23], label: 'Le piano blanc', hint: true, say: ['Un piano à queue tout blanc. Sur le pupitre, une partition griffonnée.'] },
-      { r: [48, 41, 5, 21], label: 'Le micro', hint: true, say: ['Tu tapotes le micro. « Un, deux… un, deux. » Ça résonne dans toute la salle.'] },
-      { r: [34, 61, 30, 9], label: 'Les pochettes', hint: true, low: true, say: ['Des pochettes de vinyles éparpillées sur la scène. Le régisseur va pleurer.'] },
+      { r: [20, 39, 18, 23], label: 'Le piano blanc', show: 'piano' },
+      { r: [48, 41, 5, 21], label: 'Le micro', clue: 'micro', say: ['Tu tapotes le micro. « Un, deux… un, deux. » Ça résonne dans toute la salle.'] },
+      { r: [34, 61, 30, 9], label: 'Les pochettes', clue: 'pochettes', low: true, say: ['Des pochettes de vinyles éparpillées sur la scène. Le régisseur va pleurer.'] },
+      { r: [6, 86, 12, 12], label: 'Le bâton lumineux', clue: 'baton', low: true, say: ['Un bâton lumineux oublié au premier rang. Tu le secoues et il change de couleur.'] },
       { r: [18, 24, 64, 21], label: 'L’écran géant', say: ['L’écran géant est tout rose. Il n’attend plus que la star.'] },
       { r: [9, 9, 10, 13], label: 'La boule géante', say: ['Une boule de Noël grande comme une voiture. Ne demande pas comment ils l’ont accrochée.'] },
-      { r: [6, 86, 12, 12], label: 'Le bâton lumineux', low: true, say: ['Un bâton lumineux oublié au premier rang. Tu le secoues : il brille un peu plus fort.'] },
       { r: [26, 74, 48, 14], label: 'Les sièges', low: true, say: ['Vingt mille sièges vides. Pour une fois, tu as la meilleure place.'] }
     ]
   },
@@ -356,14 +389,14 @@ const ROOMS = {
     fx: { sparkle: [16, 38, 84, 18, 34] },
     spots: [
       { r: [65, 66, 35, 33], label: 'Le coffre', chest: true, low: true },
-      { r: [25, 82, 11, 9], label: 'La carte postale', hint: true, low: true, say: ['Une carte postale de Sydney. Au dos : « Joyeux Noël ! Il fait 34 degrés. »'] },
-      { r: [45, 24, 13, 11], label: 'L’opéra', hint: true, say: ['L’opéra de Sydney et ses toits en forme de voiles. Magnifique. Mais est-ce bien la capitale ?'] },
-      { r: [4, 44, 23, 18], label: 'Le kangourou', hint: true, say: ['Le kangourou fait la sieste à l’ombre. Il entrouvre un œil, l’air de savoir des choses.'] },
-      { r: [5, 76, 20, 17], label: 'Le boomerang', low: true, say: ['Tu lances le boomerang. Il revient. Évidemment.'] },
-      { r: [57, 12, 10, 56], label: 'La planche de surf', say: ['Une planche de surf avec un bonnet de Père Noël. Noël à 35 °C, c’est ça l’Australie.'] },
+      { r: [25, 82, 11, 9], label: 'La carte postale', clue: 'carte', low: true, say: ['Une carte postale de Sydney. Devant : « Joyeux Noël ! Il fait 34 degrés. »'] },
+      { r: [4, 44, 23, 18], label: 'Le kangourou', clue: 'kangourou', say: ['Le kangourou fait la sieste à l’ombre. Il entrouvre un œil, l’air de savoir des choses.'] },
+      { r: [5, 76, 20, 17], label: 'Le boomerang', clue: 'boomerang', low: true, say: ['Tu lances le boomerang. Il revient. Évidemment.'] },
+      { r: [57, 12, 10, 56], label: 'La planche de surf', clue: 'planche', say: ['Une planche de surf avec un bonnet de Père Noël. Noël à 35 °C, c’est ça l’Australie.'] },
+      { r: [18, 17, 22, 18], label: 'Le parasol', clue: 'parasol', say: ['Un parasol. Indispensable : le 25 décembre, là-bas, c’est l’été.'] },
+      { r: [45, 24, 13, 11], label: 'L’opéra', say: ['L’opéra de Sydney et ses toits en forme de voiles. Magnifique, mais il ne cache rien.'] },
       { r: [33, 17, 18, 56], label: 'Le sapin', say: ['Un sapin décoré de coquillages. Les boules sont presque brûlantes au soleil.'] },
-      { r: [68, 19, 30, 16], label: 'Le pont', say: ['Le Harbour Bridge. Les gens du coin l’appellent « le cintre ».'] },
-      { r: [18, 17, 22, 18], label: 'Le parasol', say: ['Un parasol. Indispensable : le 25 décembre, là-bas, c’est l’été.'] }
+      { r: [68, 19, 30, 16], label: 'Le pont', say: ['Le Harbour Bridge. Les gens du coin l’appellent « le cintre ».'] }
     ]
   },
   3: {
@@ -371,13 +404,13 @@ const ROOMS = {
     fx: { glow: [[9, 30, 9, '#4d7cff'], [25, 34, 7, '#ff5fb0'], [55, 33, 14, '#7a6bff']], twinkle: [[0, 0, 80, 8, 30], [78, 16, 13, 46, 18]] },
     spots: [
       { r: [43, 62, 26, 29], label: 'Le coffre', chest: true, low: true },
-      { r: [13, 73, 11, 9], label: 'La manette', hint: true, low: true, say: ['Une vieille manette rétro. Une croix, un B, un A. Rien d’autre. Tout est possible.'] },
-      { r: [0, 12, 18, 52], label: 'La borne d’arcade', hint: true, say: ['Une borne d’arcade. Sur l’écran clignote « INSERT COIN ». Un vieux papier est scotché dessous.'] },
-      { r: [39, 26, 30, 19], label: 'L’écran', hint: true, say: ['Un écran géant incurvé. En fond d’écran, un message défile en boucle.'] },
-      { r: [19, 19, 12, 45], label: 'La deuxième borne', say: ['Une deuxième borne. Le meilleur score est au nom de MEHDI. Bizarre, il ne joue jamais.'] },
+      { r: [13, 73, 11, 9], label: 'La manette', puzzle: true, low: true },
+      { r: [0, 12, 18, 52], label: 'La borne d’arcade', show: 'borne' },
+      { r: [0, 62, 12, 36], label: 'Le pouf', clue: 'pouf', get: 'jeton', low: true, say: ['Un pouf géant. Tu t’assois dedans… et quelque chose de dur te rentre dans le dos.'] },
+      { r: [39, 26, 30, 19], label: 'L’écran', clue: 'ecran', say: ['Un écran géant incurvé. Un message défile en boucle.'] },
+      { r: [19, 19, 12, 45], label: 'La deuxième borne', clue: 'borne2', say: ['Une deuxième borne, couverte de poussière.'] },
       { r: [36, 13, 36, 8], label: 'Les consoles', say: ['Une étagère de consoles, une par génération. Celyia les a toutes finies, évidemment.'] },
       { r: [77, 15, 15, 50], label: 'Le sapin', say: ['Un sapin décoré de champignons et de cœurs en pixels. Tu entends presque la musique.'] },
-      { r: [0, 62, 12, 36], label: 'Le pouf', low: true, say: ['Un pouf géant. Tu t’assois dedans… et tu ne veux plus jamais te relever.'] },
       { r: [91, 0, 9, 44], label: 'La fenêtre', say: ['Dehors, la neige tombe en gros flocons. En vrai, pas en pixels.'] }
     ]
   },
@@ -387,11 +420,11 @@ const ROOMS = {
     spots: [
       { r: [76, 56, 15, 20], label: 'Le coffre', chest: true },
       { r: [91, 35, 5, 10], label: 'Le cadenas', puzzle: true },
-      { r: [31, 22, 40, 20], label: 'La barre olympique', hint: true, say: ['La barre est chargée des deux côtés. Les disques sont bien rangés, du plus lourd au plus léger.'] },
-      { r: [69, 17, 15, 27], label: 'Le tableau blanc', hint: true, say: ['Le tableau blanc. Quelqu’un a écrit un truc à la va-vite, à moitié effacé.'] },
-      { r: [66, 76, 12, 10], label: 'La magnésie', hint: true, low: true, say: ['Un bol de magnésie. Tu en mets sur tes mains. Tu te sens soudain capable de tout soulever.'] },
-      { r: [3, 64, 13, 22], label: 'Le bonnet', low: true, say: ['Un bonnet de Père Noël sur un banc. Même le Père Noël fait sa séance avant la tournée.'] },
-      { r: [0, 42, 30, 22], label: 'Les haltères', say: ['Des haltères rangés du plus léger au plus lourd. Timéo serait fier.'] },
+      { r: [69, 17, 15, 27], label: 'Le tableau blanc', clue: 'tableau', say: ['Le tableau blanc. Timéo y écrit tout ce qu’il ne veut pas oublier.'] },
+      { r: [66, 76, 12, 10], label: 'La magnésie', clue: 'magnesie', low: true, say: ['Un bol de magnésie. Tu en mets sur tes mains. Tu te sens soudain capable de tout soulever.'] },
+      { r: [3, 64, 13, 22], label: 'Le bonnet', clue: 'bonnet', low: true, say: ['Un bonnet de Père Noël sur un banc. Même le Père Noël fait sa séance avant la tournée.'] },
+      { r: [0, 42, 30, 22], label: 'Les haltères', clue: 'halteres', say: ['Des haltères rangés du plus léger au plus lourd. Timéo serait fier.'] },
+      { r: [31, 22, 40, 20], label: 'La barre olympique', say: ['La barre est chargée des deux côtés. Tu essaies de la soulever. Elle ne bouge pas d’un millimètre.'] },
       { r: [0, 0, 44, 16], label: 'La guirlande', say: ['Une guirlande sur le miroir. Pour soulever avec l’esprit de Noël.'] }
     ]
   },
@@ -400,14 +433,14 @@ const ROOMS = {
     fx: { bubbles: [[34.5, 37], [37.8, 37]], flicker: [[12.5, 72, 5], [66, 54, 3], [77, 66, 4], [52, 45, 3]] },
     spots: [
       { r: [41, 71, 20, 29], label: 'Le coffre', chest: true, low: true },
-      { r: [23, 27, 11, 20], label: 'Le seau à glace', hint: true, say: ['Une bouteille au frais dans un seau à glace. L’étiquette est tournée vers le mur, évidemment.'] },
-      { r: [33, 34, 6, 16], label: 'Les flûtes', hint: true, say: ['Deux flûtes en cristal. Les bulles montent sans jamais s’arrêter.'] },
-      { r: [42, 30, 14, 22], label: 'Le fond de la cave', hint: true, say: ['La cave s’enfonce sous la ville sur des kilomètres. Quelque part au nord-est de Paris…'] },
+      { r: [33, 34, 6, 16], label: 'Les flûtes', clue: 'flutes', say: ['Deux flûtes en cristal. Les bulles montent sans jamais s’arrêter.'] },
+      { r: [23, 27, 11, 20], label: 'Le seau à glace', clue: 'seau', say: ['Une bouteille au frais dans un seau à glace. L’étiquette est tournée vers le mur, évidemment.'] },
+      { r: [74, 55, 7, 18], label: 'La lanterne', clue: 'lanterne', say: ['Une lanterne. La flamme danse sur les vieilles pierres.'] },
+      { r: [42, 30, 14, 22], label: 'Le fond de la cave', say: ['La cave s’enfonce sous la ville sur des kilomètres. Tu préfères ne pas t’y perdre.'] },
       { r: [16, 52, 28, 46], label: 'Le tonneau', low: true, say: ['Un vieux tonneau qui sert de table. Il sent le bois et la fête.'] },
       { r: [44, 0, 11, 17], label: 'Le lustre', say: ['Un lustre en cristal dans une cave. La grande classe.'] },
       { r: [3, 0, 14, 35], label: 'Les ballons', say: ['Des ballons dorés. Quelqu’un prépare déjà le réveillon du 31.'] },
-      { r: [0, 36, 9, 50], label: 'Les bouteilles', say: ['Des milliers de bouteilles couchées. Interdiction d’y toucher : c’est la réserve de Thibault.'] },
-      { r: [74, 55, 7, 18], label: 'La lanterne', say: ['Une lanterne. La flamme danse sur les vieilles pierres.'] }
+      { r: [0, 36, 9, 50], label: 'Les bouteilles', say: ['Des milliers de bouteilles couchées. Interdiction d’y toucher : c’est la réserve de Thibault.'] }
     ]
   },
   6: {
@@ -416,10 +449,10 @@ const ROOMS = {
     spots: [
       { r: [80, 60, 19, 28], label: 'Le coffre', chest: true },
       { r: [26, 30, 17, 23], label: 'L’ordinateur', puzzle: true },
-      { r: [83, 19, 8, 13], label: 'Le donut', hint: true, say: ['Un donut en 3D. Tous les artistes Blender sont passés par là, c’est un rite.'] },
-      { r: [60, 30, 15, 22], label: 'L’imprimante 3D', hint: true, say: ['L’imprimante 3D termine une petite figurine de dragon. Elle ronronne comme un chat.'] },
-      { r: [8, 30, 17, 24], label: 'L’écran du dragon', hint: true, say: ['Un dragon en fil de fer. Chaque polygone est à sa place. Un post-it est collé sur le bord.'] },
-      { r: [0, 20, 9, 15], label: 'La lampe', say: ['Une lampe d’architecte. David bosse tard, très tard.'] },
+      { r: [8, 30, 17, 24], label: 'L’écran du dragon', clue: 'postit', say: ['Un dragon en fil de fer. Chaque polygone est à sa place. Un post-it est collé sur le bord.'] },
+      { r: [60, 30, 15, 22], label: 'L’imprimante 3D', clue: 'imprimante', say: ['L’imprimante 3D ronronne comme un chat. Elle vient de finir une petite figurine.'] },
+      { r: [0, 20, 9, 15], label: 'La lampe', clue: 'lampe', say: ['Une lampe d’architecte. David bosse tard, très tard.'] },
+      { r: [83, 19, 8, 13], label: 'Le donut', say: ['Un donut en 3D. Tous les artistes Blender sont passés par là, c’est un rite.'] },
       { r: [9, 0, 43, 28], label: 'La fenêtre', say: ['Dehors, un village sous la neige. On dirait un rendu 3D, mais non.'] },
       { r: [73, 2, 25, 14], label: 'Les sculptures', say: ['Des sculptures low-poly : un chien, un buste, un cerf. Que des triangles.'] },
       { r: [43, 30, 16, 24], label: 'L’écran de droite', say: ['Une pagode en fil de fer. Le rendu est à 3 % : encore quarante heures.'] }
@@ -430,13 +463,13 @@ const ROOMS = {
     fx: { twinkle: [[55, 6, 15, 46, 40], [0, 34, 16, 30, 14]] },
     spots: [
       { r: [0, 62, 25, 38], label: 'Le coffre', chest: true, low: true },
-      { r: [32, 73, 12, 16], label: 'La vieille plaque', hint: true, low: true, say: ['Une vieille plaque d’immatriculation émaillée, appuyée contre une roue. Les chiffres sont presque effacés.'] },
-      { r: [87, 31, 13, 18], label: 'Le tram miniature', hint: true, say: ['Une maquette du tram de Mulhouse, rouge et brillante. Elle porte une petite étiquette.'] },
-      { r: [5, 37, 31, 45], label: 'La Bugatti bleue', hint: true, say: ['Une Bugatti bleue des années 30. Quatre roues, un capot interminable et pas une rayure.'] },
+      { r: [32, 73, 12, 16], label: 'La vieille plaque', clue: 'plaque', low: true, say: ['Une vieille plaque d’immatriculation émaillée, appuyée contre une roue. Il y a un papier collé derrière.'] },
+      { r: [5, 37, 31, 45], label: 'La Bugatti bleue', clue: 'bugatti', say: ['Une Bugatti bleue. Un capot interminable et pas une rayure.'] },
+      { r: [69, 40, 13, 18], label: 'La voiture rouge', clue: 'rouge', say: ['Une décapotable rouge. Interdit de s’asseoir dedans. Tu y penses quand même très fort.'] },
+      { r: [87, 31, 13, 18], label: 'Le tram miniature', clue: 'tram', say: ['Une maquette du tram de Mulhouse, rouge et brillante.'] },
+      { r: [10, 12, 8, 24], label: 'Les photos', clue: 'photos', say: ['Des photos de courses d’époque. Les pilotes avaient des lunettes énormes.'] },
       { r: [54, 4, 17, 46], label: 'Le sapin', say: ['Un sapin immense au milieu des voitures. Mulhouse fait toujours les choses en grand à Noël.'] },
-      { r: [10, 12, 8, 24], label: 'Les photos', say: ['Des photos de courses d’époque. Les pilotes avaient des lunettes énormes.'] },
-      { r: [33, 0, 9, 20], label: 'Les lampadaires', say: ['Des lampadaires à l’ancienne. On se croirait en 1930.'] },
-      { r: [69, 40, 13, 18], label: 'La voiture rouge', say: ['Une décapotable rouge. Interdit de s’asseoir dedans. Tu y penses quand même très fort.'] }
+      { r: [33, 0, 9, 20], label: 'Les lampadaires', say: ['Des lampadaires à l’ancienne. On se croirait en 1930.'] }
     ]
   },
   8: {
@@ -444,10 +477,10 @@ const ROOMS = {
     fx: { snow: [80, 8, 20, 54], flicker: [[5, 17, 6], [73.5, 30, 5]] },
     spots: [
       { r: [58, 70, 25, 30], label: 'Le coffre', chest: true, low: true },
-      { r: [13, 12, 23, 37], label: 'Le cheval', hint: true, say: ['Le cheval te regarde et hennit doucement. Il a hâte de sortir… mais pas forcément au grand galop.'] },
-      { r: [25, 0, 5, 8], label: 'Le fer à cheval', hint: true, say: ['Un fer à cheval cloué au-dessus de la porte, pour la chance.'] },
-      { r: [55, 23, 19, 30], label: 'Les selles', hint: true, say: ['Des selles et des tapis bien cirés. Prêts pour toutes les allures.'] },
-      { r: [19, 48, 16, 32], label: 'La couronne', say: ['Une couronne de Noël sur le box. Le cheval en a déjà grignoté une branche.'] },
+      { r: [13, 12, 23, 37], label: 'Éclair, le cheval', show: 'cheval' },
+      { r: [25, 0, 5, 8], label: 'Le fer à cheval', clue: 'fer', say: ['Un fer à cheval cloué au-dessus de la porte, pour la chance. Quelque chose est gravé dedans.'] },
+      { r: [55, 23, 19, 30], label: 'Les selles', clue: 'selles', say: ['Des selles et des tapis bien cirés.'] },
+      { r: [19, 48, 16, 32], label: 'La couronne', clue: 'couronne', say: ['Une couronne de Noël sur le box. Le cheval en a déjà grignoté une branche.'] },
       { r: [50, 56, 24, 16], label: 'Le foin', say: ['Des bottes de foin. Ça gratte, mais ça sent bon.'] },
       { r: [79, 12, 21, 56], label: 'La porte de la grange', say: ['La porte s’ouvre sur la neige. Il fait un froid de canard dehors.'] },
       { r: [0, 0, 9, 24], label: 'La lanterne', say: ['Une lanterne. Sa lumière fait briller le pelage du cheval.'] },
@@ -459,9 +492,10 @@ const ROOMS = {
     fx: { sparkle: [24, 10, 16, 48, 26], flicker: [[93.5, 82, 4]] },
     spots: [
       { r: [67, 60, 21, 27], label: 'Le coffre', chest: true, low: true },
-      { r: [60, 1, 20, 40], label: 'Le miroir', hint: true, say: ['Le miroir lumineux. Ton reflet a l’air reposé. Trop reposé. Pas une seule ride.'] },
-      { r: [39, 1, 14, 50], label: 'Les flacons', hint: true, say: ['Des dizaines de flacons. Sérums, crèmes, lotions… Un flacon tout au fond n’a pas d’étiquette.'] },
-      { r: [0, 45, 9, 40], label: 'Le chariot', hint: true, say: ['Un chariot de soins. Une petite seringue rangée dans une boîte, avec écrit « front » au feutre.'] },
+      { r: [5, 15, 13, 10], label: 'La lampe loupe', act: 'light' },
+      { r: [0, 45, 9, 40], label: 'Le chariot', clue: 'chariot', say: ['Un chariot de soins, rangé au millimètre. Un papier plié dépasse d’un tiroir.'] },
+      { r: [39, 1, 14, 50], label: 'Les flacons', clue: 'flacons', say: ['Des dizaines de flacons. Sérums, crèmes, lotions… Trois d’entre eux n’ont pas d’étiquette.'] },
+      { r: [60, 1, 20, 40], label: 'Le miroir', clue: 'miroir', say: ['Le grand miroir lumineux.'] },
       { r: [9, 35, 37, 60], label: 'Le fauteuil de soin', low: true, say: ['Le fauteuil de soin. Tu t’allonges deux secondes. Danger : on s’endort direct.'] },
       { r: [51, 25, 10, 20], label: 'Les pivoines', say: ['Des pivoines roses. Elles sentent incroyablement bon.'] },
       { r: [25, 12, 14, 48], label: 'Le sapin blanc', say: ['Un sapin blanc avec des boules roses. Tout est assorti, même les guirlandes.'] },
@@ -474,9 +508,9 @@ const ROOMS = {
     fx: { fireflies: 18 },
     spots: [
       { r: [52, 59, 22, 30], label: 'Le coffre', chest: true, low: true },
-      { r: [80, 0, 18, 40], label: 'Les papillons', hint: true, say: ['Une collection de papillons épinglés. Chacun a ses pattes bien alignées, tu peux les compter.'] },
-      { r: [25, 77, 10, 9], label: 'La loupe', hint: true, low: true, say: ['Une loupe. Parfaite pour compter les pattes de près.'] },
-      { r: [0, 68, 24, 22], label: 'Le carnet', hint: true, low: true, say: ['Le carnet d’un explorateur, plein de croquis de bestioles.'] },
+      { r: [80, 0, 18, 40], label: 'Les papillons', clue: 'papillons', say: ['Une collection de papillons épinglés dans une vitrine. Une étiquette est collée dessous.'] },
+      { r: [25, 77, 10, 9], label: 'La loupe', clue: 'loupe', low: true, say: ['Une loupe. Parfaite pour compter les pattes de près.'] },
+      { r: [0, 68, 24, 22], label: 'Le carnet', clue: 'carnet', low: true, say: ['Le carnet de Nolan, plein de croquis de bestioles.'] },
       { r: [28, 32, 9, 19], label: 'Le terrarium', say: ['Un terrarium. Quelque chose bouge dedans. Ou alors c’est ton imagination.'] },
       { r: [71, 33, 8, 20], label: 'La cloche en verre', say: ['Une cloche en verre posée sur de la mousse. Un petit monde à part.'] },
       { r: [31, 3, 6, 9], label: 'La lune', say: ['La lune éclaire la serre. Pas assez pour lire, hélas.'] },
@@ -488,9 +522,9 @@ const ROOMS = {
     fx: { snow: [2, 0, 32, 28], flicker: [[80, 45, 14], [4, 30, 5], [12, 44, 4], [97, 52, 5]] },
     spots: [
       { r: [57, 56, 13, 24], label: 'Le coffre', chest: true },
-      { r: [0, 53, 31, 47], label: 'Le panier de pelotes', hint: true, low: true, say: ['Un panier rempli de pelotes de toutes les couleurs. Douces comme un mouton.'] },
-      { r: [25, 18, 30, 40], label: 'Le pull en cours', hint: true, say: ['Un pull de Noël à moitié tricoté, avec des rennes. Les aiguilles sont encore plantées dedans.'] },
-      { r: [76, 72, 22, 18], label: 'Le chat', hint: true, low: true, say: ['Le chat dort en boule. Il a sûrement déjà joué avec une pelote ce soir.'] },
+      { r: [76, 72, 22, 18], label: 'Le chat', clue: 'chat', low: true, say: ['Le chat dort en boule. Tu le soulèves doucement : il était couché sur un papier.'] },
+      { r: [25, 18, 30, 40], label: 'Le pull en cours', clue: 'pull', say: ['Un pull de Noël à moitié tricoté. Les aiguilles sont encore plantées dedans, avec une feuille épinglée.'] },
+      { r: [0, 53, 31, 47], label: 'Le panier de pelotes', clue: 'panier', low: true, say: ['Un panier rempli de pelotes de toutes les couleurs. Douces comme un mouton.'] },
       { r: [67, 5, 28, 24], label: 'Les chaussettes', say: ['Des chaussettes de Noël tricotées main. L’une d’elles a un trou. Le chat, sans doute.'] },
       { r: [72, 30, 18, 28], label: 'Le feu', say: ['Le feu crépite. Tu pourrais rester là des heures.'] },
       { r: [2, 0, 32, 20], label: 'La fenêtre', say: ['Dehors, il neige sur le village. Parfait pour sortir une écharpe.'] },
@@ -512,6 +546,7 @@ const DIFF = ['', 'Accessible', 'Corsé', 'Diabolique'];
 const KEY = 'onze-portes-v1';
 const fmt = iso => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const gift = id => CONFIG.gifts.find(g => g.id === +id);
+const de = n => (/^[aeiouyhéèêàâîôû]/i.test(n) ? 'd’' : 'de ') + n;
 const X = '<svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2"/></svg>';
 
 function lev(a, b) {
@@ -530,7 +565,7 @@ const fresh = () => ({ v: 1, players: CONFIG.players.map(n => ({ name: n })), cl
 let S = fresh();
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) S = Object.assign(fresh(), s); } catch (e) {}
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const freshD = () => ({ me: null, intro: false, found: {}, mute: false });
+const freshD = () => ({ me: null, intro: false, found: {}, items: {}, help: {}, mute: false });
 let D = freshD();
 try { const d = JSON.parse(localStorage.getItem(KEY + '-moi')); if (d) D = Object.assign(freshD(), d); } catch (e) {}
 const saveD = () => { try { localStorage.setItem(KEY + '-moi', JSON.stringify(D)); } catch (e) {} };
@@ -581,6 +616,9 @@ const Snd = {
   tick() { this.noise(.018, .22, 4500); this.tone(1600, .025, 'square', .012); },
   key() { this.noise(.015, .07, 6000); },
   error() { this.tone(98, .32, 'sawtooth', .06, 0, .01); this.tone(104, .32, 'sawtooth', .05, 0, .01); },
+  thud() { this.tone(120, .22, 'sine', .32, 0, .002, 45); this.noise(.09, .2, 420, 0, 'lowpass'); },
+  note(id) { const f = { or: 392, rose: 523.3, violet: 659.3, bleu: 784 }[id] || 440; this.tone(f, 1.1, 'triangle', .07, 0, .004); this.tone(f * 2, .7, 'sine', .025, 0, .004); },
+  chip(g) { const f = { '↑': 880, '→': 988, '↓': 659.3, '←': 740, A: 1174.7, B: 1046.5 }[g] || 900; this.tone(f, .16, 'square', .045); this.tone(f / 2, .16, 'square', .02); },
   hint() { this.tone(660, .25, 'sine', .05); this.tone(990, .35, 'sine', .045, .08); this.tone(1320, .5, 'sine', .03, .16); },
   door() { this.noise(.5, .12, 500, 0, 'lowpass'); this.tone(150, .5, 'sawtooth', .02, .05, .1, 110); this.noise(.15, .25, 300, .48, 'lowpass'); this.tone(70, .25, 'sine', .25, .48); },
   unlock() { this.noise(.25, .3, 900, 0, 'lowpass'); this.tone(70, .4, 'sine', .3, 0, .005, 40); this.tone(2400, .08, 'square', .025, .02); },
@@ -799,11 +837,17 @@ const Puzzles = {
     const rot13 = s => s.replace(/[a-z]/gi, c => String.fromCharCode((c <= 'Z' ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26));
     const ls = (dir, all) => { const p = dir ? dir.replace(/\/?$/, '/') : ''; const set = new Set(); names.filter(n => n.startsWith(p)).forEach(n => { const rest = n.slice(p.length), top = rest.split('/')[0] + (rest.includes('/') ? '/' : ''); if (all || !top.startsWith('.')) set.add(top); }); return [...set].sort(); };
     const cmds = {
-      help: () => line('Commandes : help, ls, ls -a, cat <fichier>, decrypt <fichier>, unlock <mot de passe>, whoami, clear'),
+      help: () => line('Commandes : help, ls, ls -a, cat <fichier>, decrypt <fichier> <clé>, unlock <mot de passe>, whoami, clear'),
       whoami: () => line(g.user), clear: () => { out.innerHTML = ''; },
       ls: a => { const all = a.includes('-a'), d = a.find(x => !x.startsWith('-')); const r = ls(d, all); r.length ? line((all ? ['.', '..'] : []).concat(r).join('   ')) : line(`ls: ${d}: dossier introuvable`, 'e'); },
       cat: a => { const f = a[0]; if (!f) return line('cat: quel fichier ?', 'e'); const v = files[f]; if (v == null) return line(ls(f).length ? `cat: ${f}: c'est un dossier` : `cat: ${f}: fichier introuvable`, 'e'); line(typeof v === 'string' ? v : '░▒▓ contenu chiffré ▓▒░  ' + v.text); },
-      decrypt: a => { const v = files[a[0]]; if (!a[0]) return line('decrypt: quel fichier ?', 'e'); if (v == null) return line(`decrypt: ${a[0]}: fichier introuvable`, 'e'); if (typeof v === 'string') return line('decrypt: ce fichier n’est pas chiffré.', 'e'); line('Analyse… chiffrement ' + v.cipher.toUpperCase() + ' détecté.'); line('Contenu déchiffré : ' + rot13(v.text), 'ok'); },
+      decrypt: a => { const v = files[a[0]]; if (!a[0]) return line('decrypt: quel fichier ?', 'e'); if (v == null) return line(`decrypt: ${a[0]}: fichier introuvable`, 'e'); if (typeof v === 'string') return line('decrypt: ce fichier n’est pas chiffré.', 'e');
+        if (v.cipher === 'cesar') {
+          if (a[1] == null) return line('decrypt: il manque la clé. Usage : decrypt <fichier> <clé>', 'e');
+          const k = parseInt(a[1], 10); if (isNaN(k)) return line('decrypt: la clé doit être un nombre.', 'e');
+          line(`Déchiffrement César avec la clé ${k}…`); return line('Résultat : ' + v.text.replace(/[a-z]/g, c => String.fromCharCode(((c.charCodeAt(0) - 97 - k) % 26 + 26) % 26 + 97)));
+        }
+        line('Analyse… chiffrement ' + v.cipher.toUpperCase() + ' détecté.'); line('Contenu déchiffré : ' + rot13(v.text), 'ok'); },
       unlock: a => { if (!a[0]) return line('unlock: il manque le mot de passe.', 'e'); if (matchText(a.join(' '), [g.answer])) { line('ACCÈS AUTORISÉ. Ouverture du coffre…', 'ok'); api.solve(); } else { line('ACCÈS REFUSÉ.', 'e'); api.fail(); } },
       sudo: () => line("Bien essayé. Ce n'est pas comme ça que ça marche ici.", 'e')
     };
@@ -819,14 +863,15 @@ const Puzzles = {
     return () => $('tin').focus();
   },
   sequence(el, g, api) {
-    const N = g.answer.length, seq = [], pad = g.variant === 'pad', lab = id => (g.items.find(i => i.id === id) || {}).label || id;
+    const N = g.answer.length, seq = [], pad = g.variant === 'pad', it = id => g.items.find(i => i.id === id) || {}, lab = id => it(id).label || id;
     const body = pad
       ? `<div class="pad"><div class="dpad"><button type="button" class="u" data-id="U" aria-label="Haut">↑</button><button type="button" class="lft" data-id="L" aria-label="Gauche">←</button><span></span><button type="button" class="r" data-id="R" aria-label="Droite">→</button><button type="button" class="d" data-id="D" aria-label="Bas">↓</button></div><div class="ab"><button type="button" data-id="B">B</button><button type="button" data-id="A">A</button></div></div>`
-      : `<div class="tiles">${g.items.map(i => `<button type="button" class="tile" data-id="${esc(i.id)}"><b>${esc(i.label)}</b>${i.sub ? `<small>${esc(i.sub)}</small>` : ''}</button>`).join('')}</div>`;
+      : `<div class="tiles">${g.items.map(i => `<button type="button" class="tile" data-id="${esc(i.id)}">${i.color ? `<span class="sw" style="background:${esc(i.color)};color:${esc(i.color)}"></span>` : ''}<b>${esc(i.label)}</b>${i.sub ? `<small>${esc(i.sub)}</small>` : ''}</button>`).join('')}</div>`;
     el.innerHTML = `<h3>${pad ? 'La manette' : 'Dans le bon ordre'}</h3><div class="seqslots" id="slots"></div>${body}<div class="seqctl"><button class="btn ghost small" type="button" id="sclr">Recommencer</button></div><p class="msg" id="pmsg" role="status"></p>`;
-    const draw = () => { $('slots').innerHTML = Array.from({ length: N }, (_, k) => `<i class="${k < seq.length ? 'f' : ''}">${k < seq.length ? esc(pad ? lab(seq[k]) : k + 1) : ''}</i>`).join(''); if (!pad) el.querySelectorAll('.tile').forEach(t => t.classList.toggle('used', seq.includes(t.dataset.id))); };
+    const slot = k => { if (k >= seq.length) return '<i></i>'; const c = it(seq[k]).color; return c ? `<i class="f c" style="background:${esc(c)}"></i>` : `<i class="f">${esc(pad ? lab(seq[k]) : k + 1)}</i>`; };
+    const draw = () => { $('slots').innerHTML = Array.from({ length: N }, (_, k) => slot(k)).join(''); if (!pad && !g.repeat) el.querySelectorAll('.tile').forEach(t => t.classList.toggle('used', seq.includes(t.dataset.id))); };
     el.querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.id; if (!pad && seq.includes(id)) return; if (seq.length >= N) return;
+      const id = b.dataset.id; if (!pad && !g.repeat && seq.includes(id)) return; if (seq.length >= N) return;
       seq.push(id); Snd.tone(pad ? 440 + seq.length * 40 : 330 + seq.length * 70, .09, 'square', .035); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 120); draw();
       if (seq.length === N) setTimeout(() => { if (seq.join() === g.answer.join()) api.solve(); else { api.fail(); seq.length = 0; draw(); } }, 250);
     }));
@@ -861,17 +906,18 @@ addEventListener('resize', () => Layout.fit());
 $('scroller').addEventListener('scroll', () => { if (!Layout.swiped && Game.view !== 'title') { Layout.swiped = true; setTimeout(() => { $('rotate').hidden = true; }, 1200); } }, { passive: true });
 
 /* ---------- Le jeu ---------- */
+const clueSpots = id => ROOMS[id].spots.map((s, i) => s.clue ? i : -1).filter(i => i >= 0);
 const Game = {
-  room: null, view: 'title', cur: null, solved: false, lampOff: false,
+  room: null, view: 'title', cur: null, solved: false, dimmed: {}, showTok: 0, showing: false,
   async go(id, instant) {
     const R = ROOMS[id]; if (!R) return;
     if (!instant) { $('fade').classList.add('on'); Snd.door(); await wait(480); }
-    this.room = id; Say.hide(); this.close();
+    this.room = id; this.showTok++; this.showing = false; $('show').className = ''; Say.hide(); this.close();
     const img = $('bg'); img.classList.remove('on');
     await new Promise(res => { img.onload = res; img.onerror = res; img.src = R.img; if (img.complete && img.naturalWidth) res(); });
     $('backdrop').style.backgroundImage = `url("${R.img}")`;
-    img.classList.add('on'); $('cam').classList.toggle('dim', id === 'bureau' && this.lampOff);
-    this.drawSpots(); this.drawBar(); FXR.set(R.fx); Amb.play(R.ambient);
+    img.classList.add('on'); $('cam').classList.toggle('dim', !!this.dimmed[id]);
+    this.drawScene(); this.drawSpots(); this.drawBar(); FXR.set(R.fx); Amb.play(R.ambient);
     $('dark').classList.toggle('on', !!R.dark);
     $('bugs').innerHTML = R.dark ? (gift(id).creatures || []).map(bugSVG).join('') : '';
     const sc = $('scroller'); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
@@ -891,16 +937,26 @@ const Game = {
     const g = id === 'bureau' ? null : gift(id);
     $('rsub').textContent = g ? `${g.theme} · ${DIFF[g.difficulty]}` : (R.sub || '');
     $('back').hidden = id === 'bureau'; $('hwrap').hidden = !g;
-    if (g) { const n = (D.found[id] || []).length; $('hdots').innerHTML = [0, 1, 2].map(k => `<i class="${k < n ? 'on' : ''}"></i>`).join(''); $('hwrap').title = `Indices trouvés : ${n} sur 3`; }
+    if (g) { const cl = clueSpots(id), n = cl.filter(i => (D.found[id] || []).includes(i)).length; $('hdots').innerHTML = cl.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join(''); $('hwrap').title = `Indices trouvés : ${n} sur ${cl.length}`; }
     const cl = D.me != null ? claimOf(D.me) : null;
     $('me').innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 17c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lbl">${esc(meName())}</span>${cl ? '<span class="gift" title="Tu as ton cadeau">★</span>' : ''}`;
     $('mute').innerHTML = D.mute ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="m13 8 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8"/></svg>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.5 6.5 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
     $('mute').setAttribute('aria-label', D.mute ? 'Remettre le son' : 'Couper le son');
   },
+  // Ce qui est dessiné dans le décor (écriture au tableau, gouttes sur le miroir…)
+  drawScene() {
+    const id = this.room, sc = id === 'bureau' ? null : gift(id).scene;
+    $('scene').innerHTML = (sc || []).map(o => {
+      const pos = `left:${o.r[0]}%;top:${o.r[1]}%;width:${o.r[2]}%;height:${o.r[3]}%;${o.rot ? `transform:rotate(${o.rot}deg);` : ''}`;
+      const inner = o.drops ? o.drops.map(c => `<i style="background:${esc(c)};box-shadow:0 0 10px ${esc(c)},0 0 26px ${esc(c)}"></i>`).join('')
+        : `<div class="hand" style="color:${esc(o.color || '#222')};font-size:calc(var(--sw) * ${(o.size || 1.4) / 100})">${esc(o.text)}</div>`;
+      return `<div class="ov${o.drops ? ' drops' : ''}${o.when === 'dim' ? ' dimonly' : ''}" style="${pos}">${inner}</div>`;
+    }).join('');
+  },
   drawSpots() {
     const id = this.room, R = ROOMS[id], box = $('spots'), found = D.found[id] || [];
     const order = R.spots.map((s, i) => i).sort((a, b) => R.spots[b].r[2] * R.spots[b].r[3] - R.spots[a].r[2] * R.spots[a].r[3]);
-    box.innerHTML = order.map(i => [R.spots[i], i]).map(([s, i]) => `<button class="spot${s.chest ? ' chest' : ''}${s.r[1] < 13 ? ' low' : ''}" type="button" data-i="${i}" style="left:${s.r[0]}%;top:${s.r[1]}%;width:${s.r[2]}%;height:${s.r[3]}%" aria-label="${esc(s.label)}"><span class="tag">${esc(s.label)}</span>${s.hint && found.includes(i) ? '<span class="found">✓</span>' : ''}</button>`).join('');
+    box.innerHTML = order.map(i => [R.spots[i], i]).map(([s, i]) => `<button class="spot${s.chest ? ' chest' : ''}${s.r[1] < 13 ? ' low' : ''}" type="button" data-i="${i}" style="left:${s.r[0]}%;top:${s.r[1]}%;width:${s.r[2]}%;height:${s.r[3]}%" aria-label="${esc(s.label)}"><span class="tag">${esc(s.label)}</span>${s.clue && found.includes(i) ? '<span class="found">✓</span>' : ''}</button>`).join('');
     box.querySelectorAll('.spot').forEach(b => {
       b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') Snd.hover(); });
       b.addEventListener('click', () => this.act(+b.dataset.i));
@@ -913,28 +969,70 @@ const Game = {
     if (s.act === 'board') return this.board();
     if (s.act === 'notebook') return this.notebook();
     if (s.act === 'tips') return Say.run([pick(TIPS)]);
-    if (s.act === 'lamp') { this.lampOff = !this.lampOff; $('cam').classList.toggle('dim', this.lampOff); Snd.tick(); return Say.line(this.lampOff ? 'Clic. Ambiance cinéma.' : 'Clic. On y voit plus clair.'); }
-    if (s.hint) {
-      const g = gift(id), f = D.found[id] = D.found[id] || [];
-      if (!f.includes(i)) {
-        const k = f.length; f.push(i); saveD(); this.drawSpots(); this.drawBar();
-        return Say.run([{ text: pick(s.say), hint: `Indice ${k + 1} sur 3 : ${g.hints[k]}` }]);
-      }
-      return Say.run([pick(s.say) + ' (Tu as déjà trouvé l’indice caché ici.)']);
+    if (s.act === 'light') {
+      const off = this.dimmed[id] = !this.dimmed[id]; $('cam').classList.toggle('dim', off); Snd.tick();
+      const sec = id !== 'bureau' && (gift(id).scene || []).some(o => o.when === 'dim');
+      if (off && sec) setTimeout(() => Snd.hint(), 500);
+      return Say.line(off ? (sec ? 'Clic. La lumière s’éteint… et quelque chose se met à briller dans la pénombre.' : 'Clic. Ambiance cinéma.') : 'Clic. On y voit plus clair.');
+    }
+    if (s.show) return this.playShow(id, s.show);
+    if (s.clue) {
+      const t = (gift(id).clues || {})[s.clue] || '', f = D.found[id] = D.found[id] || [];
+      if (!f.includes(i)) { f.push(i); if (s.get) { D.items = D.items || {}; D.items[s.get] = true; } saveD(); this.drawSpots(); this.drawBar(); }
+      return Say.run([{ text: pick(s.say), hint: t }]);
     }
     Say.run([pick(s.say)]);
   },
+  // Petits spectacles à observer : projecteurs, écran d'arcade, coups de sabot
+  async playShow(id, key) {
+    const g = gift(id), sh = (g.shows || {})[key]; if (!sh || this.showing) return;
+    if (sh.need && !(D.items || {})[sh.need]) return Say.line(sh.locked || 'Rien ne se passe.');
+    const tok = ++this.showTok, live = () => this.showTok === tok && this.room === id, t = sh.tempo || 900, L = $('show');
+    this.showing = true; L.className = 'on ' + sh.kind; L.innerHTML = '';
+    L.style.cssText = `left:${sh.r[0]}%;top:${sh.r[1]}%;width:${sh.r[2]}%;height:${sh.r[3]}%`;
+    if (sh.intro) { Say.line(sh.intro); await wait(Math.max(2400, sh.intro.length * 34)); if (!live()) return; }
+    Say.hide(); await wait(450);
+    if (sh.kind === 'stomp') {
+      for (const n of sh.steps) {
+        for (let k = 0; k < n; k++) {
+          if (!live()) return;
+          const e = document.createElement('i'); e.textContent = 'TOC'; e.style.left = (22 + Math.random() * 56) + '%'; e.style.top = (30 + Math.random() * 45) + '%';
+          L.appendChild(e); void e.offsetWidth; e.classList.add('pop'); setTimeout(() => e.remove(), 600);
+          Snd.thud(); const st = $('stage'); st.classList.remove('thud'); void st.offsetWidth; st.classList.add('thud');
+          await wait(t);
+        }
+        await wait(t * 2.8);
+      }
+    } else {
+      const e = document.createElement('i'); L.appendChild(e); e.style.setProperty('--t', Math.round(t * .9) + 'ms');
+      for (const st of sh.steps) {
+        if (!live()) return;
+        if (sh.kind === 'lights') { const it = (g.items || []).find(x => x.id === st) || {}; e.style.setProperty('--c', it.color || st); Snd.note(st); }
+        else { e.textContent = st; Snd.chip(st); }
+        e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop');
+        await wait(t);
+      }
+    }
+    if (!live()) return;
+    L.className = ''; this.showing = false;
+    Say.line(sh.outro || 'C’est fini. Tu peux relancer quand tu veux.');
+  },
   // Coffre
   openChest(id) {
-    this.cur = id; this.solved = false; const g = gift(id), c = S.claims[id], n = (D.found[id] || []).length;
+    this.cur = id; this.solved = false; const g = gift(id), c = S.claims[id], R = ROOMS[id], cl = clueSpots(id), f = D.found[id] || [];
+    const got = cl.filter(i => f.includes(i)), hn = (D.help || {})[id] || 0, help = g.help || [];
     const P = $('cpanel'); P.style.setProperty('--acc', g.accentColor);
-    let html = `<button class="x" type="button" id="cx" aria-label="Fermer">${X}</button><div class="ctheme">${esc(g.theme)} · coffre de ${esc(g.owner)} · ${DIFF[g.difficulty]}</div><h2>${esc(g.title)}</h2>`;
+    let html = `<button class="x" type="button" id="cx" aria-label="Fermer">${X}</button><div class="ctheme">${esc(g.theme)} · coffre ${esc(de(g.owner))} · ${DIFF[g.difficulty]}</div><h2>${esc(g.title)}</h2>`;
     if (c) {
       html += `<div class="taken"><p>Ce coffre a été ouvert par <b style="font-size:inherit;color:var(--ink)">${esc(pname(c.player))}</b> le ${fmt(c.at)}. Il contenait :</p><b>${esc(g.giftName)}</b><p style="color:var(--ink2)">${esc(g.giftDescription)}</p></div>`;
     } else {
-      html += `<p class="enigma">${esc(g.enigma)}</p><div class="hints">${g.hints.map((h, k) => k < n ? `<div class="hint"><b>Indice ${k + 1}.</b> ${esc(h)}</div>` : `<div class="hint locked">Indice ${k + 1} caché quelque part dans la pièce</div>`).join('')}</div><div class="box" id="pbox"></div>`;
+      html += `<p class="enigma">${esc(g.enigma)}</p>
+        <div class="notes"><h4>Ton carnet · ${got.length} indice${got.length > 1 ? 's' : ''} sur ${cl.length}</h4><div class="hints">${got.map(i => `<div class="hint"><b>${esc(R.spots[i].label)}.</b> ${esc(g.clues[R.spots[i].clue])}</div>`).join('')}${cl.length - got.length ? `<div class="hint locked">${cl.length - got.length === 1 ? 'Encore un indice caché' : `Encore ${cl.length - got.length} indices cachés`} dans la pièce. Fouille, regarde, écoute.</div>` : ''}</div></div>
+        ${help.length ? `<div class="helprow">${help.slice(0, hn).map(h => `<div class="hint">${esc(h)}</div>`).join('')}${hn < help.length ? `<button class="btn ghost small" type="button" id="phelp">Un coup de pouce ?</button>` : ''}</div>` : ''}
+        <div class="box" id="pbox"></div>`;
     }
     P.innerHTML = html; $('cx').addEventListener('click', () => this.close());
+    if ($('phelp')) $('phelp').addEventListener('click', () => { D.help = D.help || {}; D.help[id] = hn + 1; saveD(); Snd.hint(); const y = $('chest').scrollTop; this.openChest(id); $('chest').scrollTop = y; });
     this.show('chest');
     if (!c) {
       const api = {
@@ -963,7 +1061,7 @@ const Game = {
         s.claims[id] = { player: D.me, at: new Date().toISOString() };
       });
       this.afterReveal = `Bien joué ${pname(D.me)} ! Ce cadeau est à toi. Les autres coffres restent pour tes amis.`;
-      done(g.giftName, g.giftDescription, g.owner === pname(D.me) ? `${pname(D.me)} ouvre son propre coffre` : `${pname(D.me)} ouvre le coffre de ${g.owner}`);
+      done(g.giftName, g.giftDescription, g.owner === pname(D.me) ? `${pname(D.me)} ouvre son propre coffre` : `${pname(D.me)} ouvre le coffre ${de(g.owner)}`);
     } catch (e) {
       this.solved = false;
       Say.line(e.message === 'pris' ? 'Quelqu’un vient d’ouvrir ce coffre juste avant toi. Trop tard, désolé !' : 'Tu as déjà un cadeau. Un seul par personne !');
@@ -993,10 +1091,10 @@ const Game = {
     $('bx').addEventListener('click', () => this.close()); this.show('board'); Say.hide();
   },
   notebook() {
-    const cl = D.me != null ? claimOf(D.me) : null, total = Object.values(D.found).reduce((a, f) => a + f.length, 0);
+    const cl = D.me != null ? claimOf(D.me) : null, nf = id => clueSpots(id).filter(i => (D.found[id] || []).includes(i)).length, total = CONFIG.gifts.reduce((a, g) => a + nf(g.id), 0);
     $('bpanel').innerHTML = `<button class="x" type="button" id="bx" aria-label="Fermer">${X}</button><div class="kicker">Ton carnet</div><h2>${esc(meName())}</h2>
       <p class="sub">${cl ? `Ton cadeau : <b style="color:var(--gold)">${esc(gift(cl[0]).giftName)}</b>, trouvé dans ${esc(ROOMS[cl[0]].name.toLowerCase())}.` : D.me == null ? 'Tu joues en visiteur : tu peux tout explorer, mais pas gagner de cadeau.' : 'Pas encore de cadeau. Les coffres t’attendent derrière la porte.'} ${total} indice${total > 1 ? 's' : ''} trouvé${total > 1 ? 's' : ''} en tout.</p>
-      <div class="board">${CONFIG.gifts.map(g => { const k = (D.found[g.id] || []).length; return `<div class="row" style="--acc:${g.accentColor}"><span class="ic"></span><span class="t"><b>${esc(ROOMS[g.id].name)}</b><span>${k ? g.hints.slice(0, k).map(esc).join(' · ') : 'Aucun indice trouvé'}</span></span><span class="s">${k}/3</span></div>`; }).join('')}</div>
+      <div class="board">${CONFIG.gifts.map(g => { const k = nf(g.id), N = clueSpots(g.id).length; return `<div class="row" style="--acc:${g.accentColor}"><span class="ic"></span><span class="t"><b>${esc(ROOMS[g.id].name)}</b><span>${k ? (k === N ? 'Tous les indices trouvés' : `${k} indice${k > 1 ? 's' : ''} trouvé${k > 1 ? 's' : ''}`) : 'Aucun indice trouvé'}</span></span><span class="s">${k}/${N}</span></div>`; }).join('')}</div>
       <div class="actions"><button class="btn small" type="button" id="nbchg">Changer de joueur</button><button class="btn ghost small" type="button" id="nbintro">Revoir l’intro</button></div>`;
     $('bx').addEventListener('click', () => this.close());
     $('nbchg').addEventListener('click', () => { this.close(); this.who(); });
@@ -1030,10 +1128,11 @@ const Game = {
 
 const TIPS = [
   'Astuce : la loupe en haut à droite montre tous les objets cliquables de la pièce.',
-  'Chaque pièce cache trois indices. Les points dorés en haut te disent combien tu en as trouvé.',
+  'Les points dorés en haut te disent combien d’indices tu as trouvés dans la pièce. Ils sont tous notés dans ton carnet, au coffre.',
   'Si tu as déjà ton cadeau, tu peux continuer à résoudre des coffres pour le plaisir. Mais motus.',
   'L’ordinateur du bureau affiche tous les coffres déjà ouverts.',
-  'Les indices sont dans l’ordre : le troisième est presque la réponse. Presque.',
+  'Inutile de demander à une IA : les réponses ne sont écrites nulle part ailleurs que dans les pièces.',
+  'Certains objets s’allument, jouent de la musique ou font du bruit. Regarde et écoute jusqu’au bout.',
   'Dans la serre de Nolan, il fait nuit. Promène ta lampe partout, vraiment partout.',
   'Ma casquette ? Elle reste ici. Elle porte chance au bureau.',
   'Tu bloques ? Va voir une autre pièce et reviens plus tard. Ça marche à tous les coups.'
