@@ -1,6 +1,6 @@
 # Le Cabinet des Onze
 
-Jeu d'énigmes de Noël pour onze amis : onze portes, onze cadeaux, un seul par personne. Chacun joue sur son téléphone.
+Jeu d'énigmes de Noël pour onze amis : onze portes, onze cadeaux, un seul par personne. Chacun joue de son côté, sur PC ou sur téléphone.
 
 Site : https://last64.github.io/Noel-Fit-And-Feat/
 
