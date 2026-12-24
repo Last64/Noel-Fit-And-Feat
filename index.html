@@ -261,6 +261,9 @@ dialog>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 14px}.code
 #film.ouvre{background:none}#film.ouvre .drap,#film.ouvre .salle{opacity:0;transition:opacity .4s}
 @media(max-aspect-ratio:1/1){#film .drap{top:42%}#film .dit{bottom:auto;top:calc(42vh + 28.125vw + 22px);font-size:27px}#film .salle{display:block}#film.film .rideau{transform:scaleX(.040)}#film .gestes{bottom:max(40px,calc(env(safe-area-inset-bottom) + 20px))}#film.attente .gestes,#film.charge .gestes{right:0;left:0;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#film .rideau,#film .fronton{transition:opacity .4s}#film.film .rideau,#film.film .fronton,#film.ouvre .rideau,#film.ouvre .fronton{transform:none!important;opacity:0}#film.fin .affiche{animation:none}}
+
+/* Le lot de consolation, sous les étoiles du mur */
+.lot-ami{margin-top:10px;text-align:center;font-size:16px;line-height:1.35;color:var(--papier);text-wrap:balance}.lot-ami b{color:var(--clair)}#cote>.lot-ami{order:3}
 </style>
 </head>
 <body>
@@ -364,6 +367,7 @@ const CONFIG = {
    "essai": "Ici, c’est la répétition. Tout est ouvert, rien ne compte, et tes énigmes du 24 seront différentes. Un bug, une idée ? Touche « Un avis ? », ça m’arrive directement."
   }
  },
+ "consolation": "1 item au choix à l’amicale",
  "papiers": [
   "Ticket de caisse : 14 paquets de guimauves. Aucun regret.",
   "Mot de passe du wifi : noel. Non, ça ne marche plus.",
@@ -551,7 +555,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('jjbDXn1MLhC7Y3CAYTDbX7YFjmJrTnRbhXVpl2EjyxKlAYBodh54GrB2aYxhINsa9RmUK2UFPRemOniAYSPPBrAfzylOQANbmX88jigljju6Go8rRgI8HKc4MMcUP8tftwIipWcJeB2wOkiMLHH6HrhNhH8zGTYc9Wp5iTQyxhr1BoBldAMtC7pvMsccffVdgAOEK3ANKg2wOn+EJTTPCvUHhH5rTC4Qsdm1imN9jLxVTYXIuhw9F6Z/bsUyJNxfuQzBaXwZLBCkb3nFJTSOC7RNgmR9HzcVsDQ+uG0KjDOwTZFqcAd4KbB5b8UlJI4ToAOFYjFAeiy7Om+NIDrLDfUIlStmAj1Zt3XfSzU0jhuwTYNqYR49CvVqboo1kgcWu65IbmBCeiT5QT6pJHHNELMLk25nTDkJFrNuimN9jDuwTZB+fAV4DadzcpQ0NNxT9QyXbnBMNwz1aX2LMnHPE7YCjmc9TJv59XlzizI+wxKwH8FqZQk7Wbh1eCboI88LvAKPJTExdCL3Tn3FJzjJCqcEj24zC5vQtHRogGE0wF/mKcMnMTgtWbl7PIguNW3WuQSSbmBAeBa7OnAHwcjHEqUfiGZ2TD0X9X1uhC81jg+6GJMrZwMxV/dHML5jFcsKrU2EZWcem9CwaTyENHHDCqauSG4xQHosu388jy4k3BEWxIQr0Mx4NKB2dIo0IstftBjBZnoAMRygOniAMnHYFrAEjWd2H3gPunNokDM03VH3MM1QMTk2HPV4fYkgNctfFs3BaHsJLhi5ODDHFD/LX70IlHl2TDwc9Wpuiiw0wB6xCMFvcgIrWaB0PIYkP9oNsE0iomIZPQqhaHnLYwyCJPchhCtwAz4fp39oxTI+xxH1CYR4MwCb0aNoeZZjfYw4ugCManQJdFm3e2mIJHHLC/UKjWRgH3gJum9uxS2zLua9BJduYUJ6JPlBPqkkccMWth+OeHADKBz1fv5l2DTWD7kCk2pnCS0L9zY+pDc0zV+mDMFpfK/2DbA6eAfByMEdpgiTfXIYMRa7OnmRYSTAX7IYiG92TDwcpjp1izI0zQuwHs8pTkADW5l/PIIzMMAb9Q6ObXUePQ31bm6MIj7aXflPpWJrTCgcuXVogDJxyhr1ACKiYQU2FqY6eZFhNcsM9QyIbGYFNBWwaTyAL3HMHrgPjn49TgUk'), (c, i) => c.charCodeAt(0) ^ [213,109,225,11,19,108,88,121,213,26,28,229,65,81,174,127][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('6M3icA20v6g9MTcIWeYCw9D+r0wbtuXjAycuH1n1Eo7D+qFGBubpojYkLgRZ9gKGk+K1BRX9rK8gaD8IWfUWmtbk7gc+uJLjHy17BhDzV6fc4a4FNvqtpCFqd08s6RLD0fkDixfx6aU2aA8EFKcjgt62pVFD4aekczg+AQzkH4aT/aFLBPu8szw9dU8kqyzB5vilBQD1u7U2aDgMHeIWlpP8pVAbtL+oN4vyAlurVSAztqTmyuSsryAtKU0K8gXD3/fgRwzhvagiPT5NHeJXl9K2o0oN56atNmZ5MFXcVa/WtrBEAP/pkTYrKE0d8lePxvikTEG465Q9aCgFGOwSkZPztAUW+qzhMSeYww3iV4fWtqJEEeassnM4KQINRN6K3VVpQBC665x/E3khHKcUjNXwskAXtKixkOEpAlurVafWtrFQDP3ptSEhNRwM4gXPk/e2QAC0prRzOzoDCqcWj9D5r0lNtApBcys0AwroGo7W5OBEFfGq4T4nP67Q9RaX2vmuC0HJ5ZpxHDpNH+4QlsH/rkBD8wpoMiYvCFniGcOA0uIJQcC84T8pewAW47RK3/+zQBC46a49aDeP+R4ejsPkqUgGtKyvcy8pDBfjV5Pc47IFF/ug73EVdzZbwxKWy7alSxfmCmg2O3sMDKcalsBVaUBBuOuUPS17BxbyBY1wP6UFoDTpjCYkMwIM9BLD0uPgSAr4oKQmaD8ICqcBitb/rEkG5+m3PCEvGAviBM2Ry+x+QcGnpHMqOgEY4xLDcDbgRgvxv6A/andPLOkSw9vztVcGtK2kczgpAhTiGYLX8+BBAvq64SYmew4c6QOR1rYDjBLhrLInOj5DW9pbuJHapQUA+6+nIS0vTQroHo2T8qVWQ/gKaSU6Ph5bq1Wk3PutRATx5eExKS4AHKcSl5PxrEoQ5+mxPD0pTRVl93rb/7ZAEbrrnH8TeSEcpxqK0OSvVgD7uaRzLLnt4OIPk9/5skQX8byzcWR5LA/iFMPA9+BHDFdntTZoP4/5HhiBwPOyUwLgoK49aD4ZWfIZw9TjqUEGtK2kIGgyAwriFJfW5e4HPriS4x8tewoL5hmHk/WvQwXmrLVzPCkEGugDwZ+0hEwbtLmkPycvCAqnE4aT+wOMEf2nriBoPhlZ4xKQk/epQhb9pa02O3sIF6cVgt70r1BNtpSc'), (c, i) => c.charCodeAt(0) ^ [179,150,192,37,99,148,201,193,83,72,91,109,121,135,119,227][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Bêta test : la même page, avec ?beta ---------- */
 const BETA = !!CONFIG.beta || /[?&]beta\b/.test(location.search), cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
 if (BETA) {
@@ -2482,17 +2486,18 @@ addEventListener('pointerdown', e => { Xinxing.souris = { x: e.clientX, y: e.cli
 document.addEventListener('click', e => { const x = Xinxing; if (e.target.closest && !e.target.closest('button,a,input,textarea,summary,dialog,.toile,.console,#souffle,#ouverture') && x.dans(x.page, e)) x.toucher(x.page); });
 addEventListener('resize', () => Xinxing.placer());
 
-/* ---------- Le film d'entrée : « Un mot du PDG de Noël » ----------
+/* ---------- Le film d'entrée : « Un mot d'Akhy Christmas » ----------
    Un petit cinéma devant le jeu. Montré une fois par appareil, avant tout le reste, puis à la demande avec « Revoir la vidéo ».
    Il faut toucher l'écran pour le lancer : sans ça, les navigateurs coupent le son. S'il ne se charge pas, on entre dans le jeu, sans attendre. */
 const FILM = {
-  fichier: 'film/pdg-de-noel.mp4',
+  fichier: 'film/akhy-christmas.mp4',
   // Ce qui est dit, et quand (en secondes)
-  paroles: [[3.35, 4.75, 'Onze portes.'], [4.8, 6.15, 'Un seul cadeau chacun.'], [6.3, 8, 'Bonne chance.']]
+  paroles: [[3.5, 5.1, 'Akhy, onze portes,'], [5.1, 6.75, 'un seul cadeau chacun.'], [6.75, 8.3, 'Sois pas gourmand.']]
 };
 const Film = {
   z: null, v: null, suite: null, phase: '',
-  vu() { return lire(cle('cabinet-film'), false); },
+  // Nouvelle vidéo : changer le numéro de la clé, pour que tout le monde la voie
+  vu() { return lire(cle('cabinet-film-2'), false); },
   // Avant le jeu : « suite » installe le premier écran derrière le rideau
   entree(suite) { if (this.vu() || !document.createElement('video').canPlayType) return suite(); this.monter(suite); },
   revoir() { this.monter(null); this.lancer(); },
@@ -2501,9 +2506,9 @@ const Film = {
     const e = enClair(d), jour = t => new Date(t).toDateString(); return jour(d) === jour(Carnet.maintenant()) ? `${new Date(d).getHours() >= 18 ? 'Ce soir' : 'Aujourd’hui'} à ${e.h}` : e.tout[0].toUpperCase() + e.tout.slice(1);
   },
   monter(suite) {
-    if (this.z) return; this.suite = suite; const z = this.z = document.createElement('div'); z.id = 'film'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', 'Vidéo : un mot du PDG de Noël');
+    if (this.z) return; this.suite = suite; const z = this.z = document.createElement('div'); z.id = 'film'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', 'Vidéo : un mot d’Akhy Christmas');
     const tete = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-9-15a9 10 0 0 1 18 0c0 5-3 9-4 11 9 2 13 6 14 14h-38c1-8 5-12 14-14-1-2-4-6-4-11Z"/><path d="M-24 40V13q0-9 9-9h30q9 0 9 9v27Z"/></g>`;
-    z.innerHTML = `<div class="drap"><video playsinline preload="auto" src="${FILM.fichier}" aria-label="Mehdi, casquette Claude et veste noire, assis à son bureau de PDG de Noël. Il dit : ${FILM.paroles.map(p => p[2]).join(' ')} Puis il se lève : il est en short."></video></div><p class="dit" aria-hidden="true"></p>
+    z.innerHTML = `<div class="drap"><video playsinline preload="auto" src="${FILM.fichier}" aria-label="Mehdi, qamis crème et bonnet de Père Noël, sert le thé à la menthe de très haut dans un salon marocain. Il dit : ${FILM.paroles.map(p => p[2]).join(' ')} Puis il lève son verre, tout fier."></video></div><p class="dit" aria-hidden="true"></p>
       <svg class="salle" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => tete(39 + k * 78, 62, 1.15)).join('')}<g class="pres">${[0, 1, 2, 3, 4, 5].map(k => tete(k * 78, 104, 1.45)).join('')}</g></svg>
       <div class="rideau g"></div><div class="rideau d"></div><div class="fronton" aria-hidden="true"></div>
       <div class="affiche"><p class="sur"></p><h2></h2><p class="sous"></p><div class="rangee"><button type="button" class="btn" data-f="go"></button></div></div>
@@ -2514,7 +2519,7 @@ const Film = {
     this.touche = e => { if (e.key === 'Escape') { e.preventDefault(); this.ouvrir(); } }; addEventListener('keydown', this.touche);
     v.addEventListener('playing', () => { if (this.phase === 'charge') this.passer('film'); z.classList.remove('arret'); }); v.addEventListener('pause', () => { if (this.phase === 'film' && !v.ended) z.classList.add('arret'); });
     v.addEventListener('ended', () => this.fin()); v.addEventListener('error', () => { if (this.phase === 'charge' || this.phase === 'film') this.ouvrir(); else this.rate = true; });
-    if (!suite) $('mur').inert = true; document.body.append(z); this.ecrire('Le Cabinet des Onze présente', 'Un mot du PDG de Noël', 'Dix secondes, et c’est mieux avec le son.', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500Z" fill="currentColor"/></svg>Lancer la vidéo'); this.passer('attente'); z.querySelector('.btn').focus({ preventScroll: true });
+    if (!suite) $('mur').inert = true; document.body.append(z); this.ecrire('Le Cabinet des Onze présente', 'Un mot d’Akhy Christmas', 'Dix secondes, et c’est mieux avec le son.', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500Z" fill="currentColor"/></svg>Lancer la vidéo'); this.passer('attente'); z.querySelector('.btn').focus({ preventScroll: true });
   },
   passer(p) { this.z.classList.remove(this.phase || 'x'); this.phase = p; this.z.classList.add(p); },
   ecrire(sur, titre, sous, btn) { const a = this.z.querySelector('.affiche'); a.children[0].textContent = sur; a.children[1].textContent = titre; a.children[2].textContent = sous; a.querySelector('.btn').innerHTML = btn; },
@@ -2528,7 +2533,7 @@ const Film = {
   // Le rideau se referme sur le titre, puis se rouvre sur le jeu
   fin() { if (this.phase !== 'film' && this.phase !== 'charge') return; clearInterval(this.garde); this.dit.textContent = ''; this.ecrire('', 'Le Noël des Onze', this.quand(), this.suite ? 'Entrer' : 'Retour au jeu'); this.passer('fin'); Son.souffle(1, .05, 700, 0, 'lowpass'); this.z.querySelector('.btn').focus({ preventScroll: true }); this.minute = setTimeout(() => this.ouvrir(), 6000); },
   ouvrir() {
-    if (!this.z || this.phase === 'ouvre') return; clearTimeout(this.minute); clearInterval(this.garde); ecrire(cle('cabinet-film'), true); const z = this.z, ferme = this.phase !== 'film'; this.dit.textContent = ''; this.v.pause(); this.passer('ouvre'); removeEventListener('keydown', this.touche); $('mur').inert = false;
+    if (!this.z || this.phase === 'ouvre') return; clearTimeout(this.minute); clearInterval(this.garde); ecrire(cle('cabinet-film-2'), true); const z = this.z, ferme = this.phase !== 'film'; this.dit.textContent = ''; this.v.pause(); this.passer('ouvre'); removeEventListener('keydown', this.touche); $('mur').inert = false;
     const suite = this.suite; this.suite = null; if (suite) suite(); else $('rfilm') && $('rfilm').focus({ preventScroll: true }); Son.souffle(1.1, .05, 700, 0, 'lowpass'); setTimeout(() => { z.style.pointerEvents = 'none'; }, 500); // un double appui sur « Entrer » ne doit rien toucher derrière
     setTimeout(() => { z.remove(); if (this.z === z) { this.v.removeAttribute('src'); this.v.load(); this.z = this.v = null; this.phase = ''; this.rate = false; } }, ferme && !CALME ? 1500 : 600);
   }
@@ -2664,7 +2669,7 @@ const Jeu = {
   mur() { Ambiance.vers(0);
     if (this.n) { this.fermer(); Carnet.etre(0); }
     this.montrer('mur'); const m = $('mur'), moi = Carnet.moi;
-    m.innerHTML = `${onglets()}<header><div class="titre"><h1>Le Cabinet des Onze</h1><p id="etat"></p></div><button type="button" class="rond" id="aide" aria-label="Comment on joue" title="Comment on joue">?</button>${btnSon()}</header><div id="cote">${bulle('ditmur')}${BETA ? '<div id="atelier"></div>' : ''}<div id="attente" hidden></div><a id="apres" hidden></a><section id="chasse" hidden></section><div id="curio" hidden></div><p class="bareme">${[1, 2, 3].map(n => `<span>${etoiles(n)} ${['', 'petit', 'beau', 'gros cadeau'][n]}</span>`).join('')}</p></div><div id="portes"></div>
+    m.innerHTML = `${onglets()}<header><div class="titre"><h1>Le Cabinet des Onze</h1><p id="etat"></p></div><button type="button" class="rond" id="aide" aria-label="Comment on joue" title="Comment on joue">?</button>${btnSon()}</header><div id="cote">${bulle('ditmur')}${BETA ? '<div id="atelier"></div>' : ''}<div id="attente" hidden></div><a id="apres" hidden></a><section id="chasse" hidden></section><div id="curio" hidden></div><p class="bareme">${[1, 2, 3].map(n => `<span>${etoiles(n)} ${['', 'petit', 'beau', 'gros cadeau'][n]}</span>`).join('')}</p>${BETA || !CONFIG.consolation ? '' : `<p class="lot-ami"><b>Lot de consolation</b> si tu repars sans cadeau : ${esc(CONFIG.consolation)}</p>`}</div><div id="portes"></div>
       <section class="bas"><div><h2>Derniers cadeaux partis</h2><ul id="fil"></ul></div><div><h2>Pour s’échauffer, sans cadeau à la clé</h2><div class="autres">${CONFIG.autres.map(a => `<a href="${esc(a.url)}${BETA && a.url.endsWith('bataille/') ? '?beta' : ''}"><img src="${esc(a.image)}" alt="" loading="lazy"><span><b>${esc(a.titre)}</b>${esc(a.texte)}</span></a>`).join('')}</div></div></section>
       <footer><button type="button" class="lien" id="chg">${moi ? 'Changer de joueur' : 'Entrer dans la partie'}</button>${BETA ? '' : '<button type="button" class="lien" id="mjb">Maître du jeu</button>'}<button type="button" class="lien" id="rfilm">Revoir la vidéo</button></footer>`;
     m.querySelectorAll('.autres img').forEach(i => i.addEventListener('error', () => i.remove()));
