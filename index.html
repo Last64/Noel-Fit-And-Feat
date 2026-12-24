@@ -261,6 +261,9 @@ dialog>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 14px}.code
 #film.ouvre{background:none}#film.ouvre .drap,#film.ouvre .salle{opacity:0;transition:opacity .4s}
 @media(max-aspect-ratio:1/1){#film .drap{top:42%}#film .dit{bottom:auto;top:calc(42vh + 28.125vw + 22px);font-size:27px}#film .salle{display:block}#film.film .rideau{transform:scaleX(.040)}#film .gestes{bottom:max(40px,calc(env(safe-area-inset-bottom) + 20px))}#film.attente .gestes,#film.charge .gestes{right:0;left:0;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#film .rideau,#film .fronton{transition:opacity .4s}#film.film .rideau,#film.film .fronton,#film.ouvre .rideau,#film.ouvre .fronton{transform:none!important;opacity:0}#film.fin .affiche{animation:none}}
+
+/* Le lot de consolation, sous les étoiles du mur */
+.lot-ami{margin-top:10px;text-align:center;font-size:16px;line-height:1.35;color:var(--papier);text-wrap:balance}.lot-ami b{color:var(--clair)}#cote>.lot-ami{order:3}
 </style>
 </head>
 <body>
@@ -364,6 +367,7 @@ const CONFIG = {
    "essai": "Ici, c’est la répétition. Tout est ouvert, rien ne compte, et tes énigmes du 24 seront différentes. Un bug, une idée ? Touche « Un avis ? », ça m’arrive directement."
   }
  },
+ "consolation": "1 item au choix à l’amicale",
  "papiers": [
   "Ticket de caisse : 14 paquets de guimauves. Aucun regret.",
   "Mot de passe du wifi : noel. Non, ça ne marche plus.",
@@ -551,7 +555,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('o1QXL8r1xEdq8TnGtKfwrZtnWhPc954MVOcg0bS04OCIY1QZwaeSTWHkIMq0t/Do2HtAWtK810B3qDHGtLTk9J19G1j5+ekMSO11yP2ypcmXeFta8bvWS3aqeYHBqOCtmmD21NCwkkphqAHK+ebR7JUvUA6EoNxLJPgwz+Gl7ejYZFQUw7rHXGv9e4HJ6t6vrWFQWse0wFphqDbC8KPk+NhlUA/c9cRHYEv8zLbqp054L1G5DaXXQHftJ4Pns/etlG4VGMugxkd1/TCD8KOl+ZkvVhXKpt1CYaZ3/ridp8GdL0Ubx76SfmHrJoPws6XhjWFRE4b5kHtqqCbL9a3g/9hqQVrRu9cOZueWDeCjpemdL1cb1qfXXST4J8zgBSzklsycH9f7kHMo03fv8ebm4p5pRx/Q9dNexyEnzLbqp8mdL0QPy7ySWnbhO9Lho/eh2G5DH8f13Vsk+zTN5+bk4ZtgWhaK9XGuJOs6zeep6OCdfRUb0rDRDmnnMWA9tOT5kWBbVIaInnUm3DSD8q/i+IpmWx+EsnGHZeYhxrSj663LSxdWhoHHDmjpdc77okYklGZGH9f5kkFqqDlBFF/s4Ih9XBfB9ddAJO8nwvqipf2Xekda0LrbACbVefi2guD4gC9QFNCncYdh+3XC4ebo+IvMnB+G+ZB7au11yfuz9+M7plBaZ3WSY3HkPczhteCtmXoVF82520txqDHG5+bz5J1mWRbBppJYa+Eh1uaj9qPaUhkhhoDcSyTqNM/1ouCtO68VGcywxE9oqnmBwajgrZBqQAjB9dZLJPgnzPmj6+ycahUexbvBDnHmdcDxqPH/nS/209Wg111w+jCNtpup1tpDUFrHutRIdu0hg+ep7OPYa1AJhLlxhnL6MNC26qfKl2JYG8Owng5m6SDO8ebg+dhoWRXXppJea/0ng/gkBRSQZkMf1vuQcyjTd+/x5ujkm31aCce6wksk7LcjDaP9/ZRgRxvQsMdcJqR34uKj5q2LbhUYyxYcWmGoMUEUX+rvi2pHDMWh20FqqDDXtLPrrZ96XB7B9dZLd6g8zeej5vmdfBtY+fnpDEjtdcTmp+vp2GxaHMKn11ok/CfK96nxr9QtcRPc9cJLaOchxufm4ejYYvbT1rzcQXeoMNe0ouD+2G5cHdG83kJh+3XG+ubn7JVtWg+K9+9z'), (c, i) => c.charCodeAt(0) ^ [248,15,53,122,164,213,178,46,4,136,85,163,148,198,133,141][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('6M3icA20v6g9MTcIWeYCw9D+r0wbtuXjAycuH1n1Eo7D+qFGBubpojYkLgRZ9gKGk+K1BRX9rK8gaD8IWfUWmtbk7gc+uJLjHy17BhDzV6fc4a4FNvqtpCFqd08s6RLD0fkDixfx6aU2aA8EFKcjgt62pVFD4aekczg+AQzkH4aT/aFLBPu8szw9dU8kqyzB5vilBQD1u7U2aDgMHeIWlpP8pVAbtL+oN4vyAlurVSAztqTmyuSsryAtKU0K8gXD3/fgRwzhvagiPT5NHeJXl9K2o0oN56atNmZ5MFXcVa/WtrBEAP/pkTYrKE0d8lePxvikTEG465Q9aCgFGOwSkZPztAUW+qzhMSeYww3iV4fWtqJEEeassnM4KQINRN6K3VVpQBC665x/E3khHKcUjNXwskAXtKixkOEpAlurVafWtrFQDP3ptSEhNRwM4gXPk/e2QAC0prRzOzoDCqcWj9D5r0lNtApBcys0AwroGo7W5OBEFfGq4T4nP67Q9RaX2vmuC0HJ5ZpxHDpNH+4QlsH/rkBD8wpoMiYvCFniGcOA0uIJQcC84T8pewAW47RK3/+zQBC46a49aDeP+R4ejsPkqUgGtKyvcy8pDBfjV5Pc47IFF/ug73EVdzZbwxKWy7alSxfmCmg2O3sMDKcalsBVaUBBuOuUPS17BxbyBY1wP6UFoDTpjCYkMwIM9BLD0uPgSAr4oKQmaD8ICqcBitb/rEkG5+m3PCEvGAviBM2Ry+x+QcGnpHMqOgEY4xLDcDbgRgvxv6A/andPLOkSw9vztVcGtK2kczgpAhTiGYLX8+BBAvq64SYmew4c6QOR1rYDjBLhrLInOj5DW9pbuJHapQUA+6+nIS0vTQroHo2T8qVWQ/gKaSU6Ph5bq1Wk3PutRATx5eExKS4AHKcSl5PxrEoQ5+mxPD0pTRVl93rb/7ZAEbrrnH8TeSEcpxqK0OSvVgD7uaRzLLnt4OIPk9/5skQX8byzcWR5LA/iFMPA9+BHDFdntTZoP4/5HhiBwPOyUwLgoK49aD4ZWfIZw9TjqUEGtK2kIGgyAwriFJfW5e4HPriS4x8tewoL5hmHk/WvQwXmrLVzPCkEGugDwZ+0hEwbtLmkPycvCAqnE4aT+wOMEf2nriBoPhlZ4xKQk/epQhb9pa02O3sIF6cVgt70r1BNtpSc'), (c, i) => c.charCodeAt(0) ^ [179,150,192,37,99,148,201,193,83,72,91,109,121,135,119,227][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Bêta test : la même page, avec ?beta ---------- */
 const BETA = !!CONFIG.beta || /[?&]beta\b/.test(location.search), cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
 if (BETA) {
@@ -2665,7 +2669,7 @@ const Jeu = {
   mur() { Ambiance.vers(0);
     if (this.n) { this.fermer(); Carnet.etre(0); }
     this.montrer('mur'); const m = $('mur'), moi = Carnet.moi;
-    m.innerHTML = `${onglets()}<header><div class="titre"><h1>Le Cabinet des Onze</h1><p id="etat"></p></div><button type="button" class="rond" id="aide" aria-label="Comment on joue" title="Comment on joue">?</button>${btnSon()}</header><div id="cote">${bulle('ditmur')}${BETA ? '<div id="atelier"></div>' : ''}<div id="attente" hidden></div><a id="apres" hidden></a><section id="chasse" hidden></section><div id="curio" hidden></div><p class="bareme">${[1, 2, 3].map(n => `<span>${etoiles(n)} ${['', 'petit', 'beau', 'gros cadeau'][n]}</span>`).join('')}</p></div><div id="portes"></div>
+    m.innerHTML = `${onglets()}<header><div class="titre"><h1>Le Cabinet des Onze</h1><p id="etat"></p></div><button type="button" class="rond" id="aide" aria-label="Comment on joue" title="Comment on joue">?</button>${btnSon()}</header><div id="cote">${bulle('ditmur')}${BETA ? '<div id="atelier"></div>' : ''}<div id="attente" hidden></div><a id="apres" hidden></a><section id="chasse" hidden></section><div id="curio" hidden></div><p class="bareme">${[1, 2, 3].map(n => `<span>${etoiles(n)} ${['', 'petit', 'beau', 'gros cadeau'][n]}</span>`).join('')}</p>${BETA || !CONFIG.consolation ? '' : `<p class="lot-ami"><b>Lot de consolation</b> si tu repars sans cadeau : ${esc(CONFIG.consolation)}</p>`}</div><div id="portes"></div>
       <section class="bas"><div><h2>Derniers cadeaux partis</h2><ul id="fil"></ul></div><div><h2>Pour s’échauffer, sans cadeau à la clé</h2><div class="autres">${CONFIG.autres.map(a => `<a href="${esc(a.url)}${BETA && a.url.endsWith('bataille/') ? '?beta' : ''}"><img src="${esc(a.image)}" alt="" loading="lazy"><span><b>${esc(a.titre)}</b>${esc(a.texte)}</span></a>`).join('')}</div></div></section>
       <footer><button type="button" class="lien" id="chg">${moi ? 'Changer de joueur' : 'Entrer dans la partie'}</button>${BETA ? '' : '<button type="button" class="lien" id="mjb">Maître du jeu</button>'}<button type="button" class="lien" id="rfilm">Revoir la vidéo</button></footer>`;
     m.querySelectorAll('.autres img').forEach(i => i.addEventListener('error', () => i.remove()));
