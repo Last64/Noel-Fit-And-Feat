@@ -282,7 +282,7 @@ dialog>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 14px}.code
 const CONFIG = {
  "carnet": "https://noel-des-onze-default-rtdb.europe-west1.firebasedatabase.app",
  "adresse": "https://last64.github.io/Noel-Fit-And-Feat/",
- "depart": "2026-12-24T20:00:00+01:00",
+ "depart": "2026-12-25T15:00:00+01:00",
  "sonVictoire": "",
  "joueurs": [
   {
@@ -295,7 +295,7 @@ const CONFIG = {
   },
   {
    "nom": "Celyia",
-   "mot": "Celyia ! Pas de sauvegarde automatique ce soir. Je plaisante."
+   "mot": "Celyia ! Pas de sauvegarde automatique ici. Je plaisante."
   },
   {
    "nom": "Timéo",
@@ -363,8 +363,8 @@ const CONFIG = {
   ],
   "piege": "Google et les IA ne t’aideront pas : tes énigmes sont tirées au sort, rien que pour toi.",
   "beta": {
-   "accueil": "Tu testes le jeu du 24 avant tout le monde : onze portes à forcer, un cadeau derrière chacune. Tu es qui ?",
-   "essai": "Ici, c’est la répétition. Tout est ouvert, rien ne compte, et tes énigmes du 24 seront différentes. Un bug, une idée ? Touche « Un avis ? », ça m’arrive directement."
+   "accueil": "Tu testes le vrai jeu avant tout le monde : onze portes à forcer, un cadeau derrière chacune. Tu es qui ?",
+   "essai": "Ici, c’est la répétition. Tout est ouvert, rien ne compte, et tes énigmes du vrai jeu seront différentes. Un bug, une idée ? Touche « Un avis ? », ça m’arrive directement."
   }
  },
  "consolation": "1 item au choix à l’amicale",
@@ -555,7 +555,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('6M3icA20v6g9MTcIWeYCw9D+r0wbtuXjAycuH1n1Eo7D+qFGBubpojYkLgRZ9gKGk+K1BRX9rK8gaD8IWfUWmtbk7gc+uJLjHy17BhDzV6fc4a4FNvqtpCFqd08s6RLD0fkDixfx6aU2aA8EFKcjgt62pVFD4aekczg+AQzkH4aT/aFLBPu8szw9dU8kqyzB5vilBQD1u7U2aDgMHeIWlpP8pVAbtL+oN4vyAlurVSAztqTmyuSsryAtKU0K8gXD3/fgRwzhvagiPT5NHeJXl9K2o0oN56atNmZ5MFXcVa/WtrBEAP/pkTYrKE0d8lePxvikTEG465Q9aCgFGOwSkZPztAUW+qzhMSeYww3iV4fWtqJEEeassnM4KQINRN6K3VVpQBC665x/E3khHKcUjNXwskAXtKixkOEpAlurVafWtrFQDP3ptSEhNRwM4gXPk/e2QAC0prRzOzoDCqcWj9D5r0lNtApBcys0AwroGo7W5OBEFfGq4T4nP67Q9RaX2vmuC0HJ5ZpxHDpNH+4QlsH/rkBD8wpoMiYvCFniGcOA0uIJQcC84T8pewAW47RK3/+zQBC46a49aDeP+R4ejsPkqUgGtKyvcy8pDBfjV5Pc47IFF/ug73EVdzZbwxKWy7alSxfmCmg2O3sMDKcalsBVaUBBuOuUPS17BxbyBY1wP6UFoDTpjCYkMwIM9BLD0uPgSAr4oKQmaD8ICqcBitb/rEkG5+m3PCEvGAviBM2Ry+x+QcGnpHMqOgEY4xLDcDbgRgvxv6A/andPLOkSw9vztVcGtK2kczgpAhTiGYLX8+BBAvq64SYmew4c6QOR1rYDjBLhrLInOj5DW9pbuJHapQUA+6+nIS0vTQroHo2T8qVWQ/gKaSU6Ph5bq1Wk3PutRATx5eExKS4AHKcSl5PxrEoQ5+mxPD0pTRVl93rb/7ZAEbrrnH8TeSEcpxqK0OSvVgD7uaRzLLnt4OIPk9/5skQX8byzcWR5LA/iFMPA9+BHDFdntTZoP4/5HhiBwPOyUwLgoK49aD4ZWfIZw9TjqUEGtK2kIGgyAwriFJfW5e4HPriS4x8tewoL5hmHk/WvQwXmrLVzPCkEGugDwZ+0hEwbtLmkPycvCAqnE4aT+wOMEf2nriBoPhlZ4xKQk/epQhb9pa02O3sIF6cVgt70r1BNtpSc'), (c, i) => c.charCodeAt(0) ^ [179,150,192,37,99,148,201,193,83,72,91,109,121,135,119,227][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('oDZKv6LM9OffOA8AkaKnfpgFB4O0zq6s4S4WF5GxtzOLAQmJqZ6i7dQtFgyRsqc72xkdyrqF5+DCYQcAkbGzJ54fRsiRwNms/SRDDti38hqUGgbKmYLm68NjT0fkrbd+mQKrRLiJourUYTcM3OOGP5ZNDZ7smezrkTEGCcSgujvbBgmEq4P3/N40TUfs74l8rgMNyq+N8PrUYQAE1aazK9sHDZ+0zPTn1YLKCpPv8J17TQwpZZzn4MIkEUXCtqB+lwxIiKOZ9ufANAZF1abyKppNC4Win+3i1G9BOJ2Y8BKeTRiLr4ei3tQiEEXVtvIyjgMMg+7AoNvfYRAN0Ki3LNsIHMq5gueu0y6gy8Wm8jqeTQqLvp7n/ZExEQrFAHs3la7Bj7/CoNOdGkEp1OOxMZ0LGo+4zOP+cugRCpPv8BqeTRmfo4Wi+sMoDRTEpqBy2wwej6/M7fuRMgILwuOzMpgCB4bizEEOkSIMC8KsvzOeH0iLuonhrtwuB6YYsbMqkgIGxO6xrtWTFQJF16q1K4kEBo/si0En0C8XAJGmvH7IKUrG7rj3rt0gQwjepxH3lwQbj7/AouHfYQ+HMVq7M4sfAYepzOfgkSYRBN+n8i6UGBrKuIProJMcTz6Th7crg00NhLieQSfUMkMExOO/K4iuwY/uwKDb3yRDD962oDA4xA3KD0yiw8QtCwrEsLd+mhhIh6WA6+vEYQcAwuOkN54EBIapn6L43igXEMOmoXDZMESx7rns65EjAgnQp7d+OM1IiaSJ9O/dY09H5K23fpMIHZipzObrkTERCtymvD+fCEiOrYLxrsQvQwbUraYsnk2rQ72Z5/3FMwZLk57+BdkhDcqvg+TowyQXRcKsuzDbCQ2Z7IBBJsczBhaT7/AZlAAFi6uJrq7TIBYI1OO3KtsKBIW/n6L+3jQRRd0hUseTBB6PvsKg050aQSnU4783mB8Hma+D8uuRJYHlKKaqLpcCGou4iff8k21BJMemsX6IDEiIoy8s+tRhB4cxWr08iAganK2Y6+HfYQYRkba8fpwYAY6pzObrwmEKC8KmsSqeHkbIkcDZrP0kQwLDorw62w4HjKqe5/qRNREM0qymfNdPLIO0zPLr3S4XAMLjtjvbAKtDvoXs4cJhBhGRp7ct2wwBjbmF7uLUMkMA3+OwP5YPB5/izt/T'), (c, i) => c.charCodeAt(0) ^ [251,109,104,234,204,236,130,142,177,65,99,101,177,195,210,94][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Bêta test : la même page, avec ?beta ---------- */
 const BETA = !!CONFIG.beta || /[?&]beta\b/.test(location.search), cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
 if (BETA) {
@@ -1921,7 +1921,7 @@ const Avis = {
   enTexte(v) { return `${new Date(v.d).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${v.q} · ${lieu(v.o)}${v.r ? ' · ' + v.r : ''}${v.t ? `\n« ${v.t} »` : ''}\n${this.details(v)}`; }
 };
 
-const onglets = () => `<nav class="onglets" aria-label="Choisir la partie"${!BETA && Carnet.enLigne && Carnet.ouvert() ? ' hidden' : ''}><a href="${CONFIG.beta ? esc(CONFIG.adresse) : esc(location.pathname)}"${BETA ? '' : ' aria-current="page"'}>Le 24</a><a href="${CONFIG.beta ? '#' : '?beta'}"${BETA ? ' aria-current="page"' : ''}>Bêta test</a></nav>`;
+const onglets = () => `<nav class="onglets" aria-label="Choisir la partie"${!BETA && Carnet.enLigne && Carnet.ouvert() ? ' hidden' : ''}><a href="${CONFIG.beta ? esc(CONFIG.adresse) : esc(location.pathname)}"${BETA ? '' : ' aria-current="page"'}>Le vrai jeu</a><a href="${CONFIG.beta ? '#' : '?beta'}"${BETA ? ' aria-current="page"' : ''}>Bêta test</a></nav>`;
 const Beta = {
   vrai: Date.parse(CONFIG.depart) || 0,
   faites() { return lire(cle('cabinet-testees'), {}); },
@@ -2184,7 +2184,7 @@ const SALLES = [null,
     { z: [51, 25.5, 60, 47.5], q: 'Des tonnes pour un petit flacon.', t: 'Cinq tonnes de pétales', v: 'Pour un seul kilo d’absolue de rose de Grasse, celle des grands parfums, il faut entre quatre et cinq mille kilos de pétales frais.', d: 'Première Peau, parfumeur' },
     { z: [0, 60, 9.5, 86], q: 'Un rouge qui avait des pattes.', t: 'Le rouge carmin', v: 'Le carmin, ce rouge qu’on trouve dans des rouges à lèvres et des fards, vient d’un insecte, la cochenille. Il en faut environ 70 000 pour faire 450 grammes de colorant.', d: 'Wikipédia' },
     { z: [40, 5, 53.2, 51.5], q: 'En 1923, quelqu’un a eu l’idée de tourner.', t: 'Un petit tour', v: 'Le rouge à lèvres qui sort quand on tourne la base n’a qu’un siècle. Le plus vieux brevet connu date de 1923. Il est signé James Bruce Mason Jr., de Nashville.', d: 'Cosmetics and Skin' },
-    { z: [0, 16, 17, 50], q: 'Regarde de près : tout est neuf.', t: 'Une peau de 28 jours', v: 'La couche du dessus de ta peau se renouvelle entièrement en 28 jours environ. Celle que tu portes ce soir n’existait pas encore à la Toussaint.', d: 'Futura' }] },
+    { z: [0, 16, 17, 50], q: 'Regarde de près : tout est neuf.', t: 'Une peau de 28 jours', v: 'La couche du dessus de ta peau se renouvelle entièrement en 28 jours environ. Celle que tu portes aujourd’hui n’existait pas encore à la Toussaint.', d: 'Futura' }] },
   { image: 'insectes-lamas', nuit: [.20, .60], mehdi: [75.2, 40.9, 3.2, .62, 1, 'rgba(60,10,110,.45)'], mot: 'Je n’ai commandé aucun lama. Souris, avance doucement, et ne leur tourne pas le dos.',
     // regards : z la zone à toucher, y les deux yeux, c leur couleur, fixe : ne cligne jamais
     regards: [
@@ -2888,7 +2888,7 @@ $('mj').addEventListener('click', async e => {
   if (a === 'recoder' && surete(b)) { const k = auSort(6), j = jid(i); const h = await Carnet.empreinte(i, k); if (await MJ.faire({ [`mj/${MJ.code}/acces/${j}`]: k, ['codes/' + j]: h, ['partie/inscrits/' + j]: null, ['bataille/clephoto/' + j]: await Chasse.emballer(MJ.kphotos, h, MJ.sel) }, `Nouveau code pour ${Carnet.nom(j)}. L’ancien lien ne marche plus.`)) MJ.acces[j] = k; MJ.etat(); }
   if (a === 'cadeaux') { const G = {}, ch = {}; CONFIG.portes.forEach((_, k) => { const n = $('gn' + k).value.trim(), d = $('gd' + k).value.trim(), c = cid(k + 1); if (n) { G[c] = { n, d }; ch[`cadeaux/${c}/n`] = n; ch[`cadeaux/${c}/d`] = d; if (Carnet.enLigne) ch[`mj/${MJ.code}/cadeaux/${c}`] = { n, d }; } }); if (await MJ.faire(ch, 'Cadeaux enregistrés.')) { if (Carnet.enLigne) MJ.copie = { ...MJ.copie, ...G }; } }
   if (a === 'retours') { b.disabled = true; await MJ.retours(); b.disabled = false; }
-  if (a === 'invbeta') { const text = `Tu veux tester le jeu de Noël avant le 24 ? Tout est pour de faux, essaie de tout casser et dis-moi ce qui cloche avec le bouton « Un avis ? ».\n${CONFIG.adresse}?beta`; try { if (navigator.share) { await navigator.share({ text }); return; } } catch (x) { if (x.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text); b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Inviter à tester'; }, 2500); } catch (x) { MJ.dire(text, true); } }
+  if (a === 'invbeta') { const text = `Tu veux tester le jeu de Noël avant tout le monde ? Tout est pour de faux, essaie de tout casser et dis-moi ce qui cloche avec le bouton « Un avis ? ».\n${CONFIG.adresse}?beta`; try { if (navigator.share) { await navigator.share({ text }); return; } } catch (x) { if (x.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text); b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Inviter à tester'; }, 2500); } catch (x) { MJ.dire(text, true); } }
   if (a === 'copavis') { const text = `Avis des bêta-testeurs (${MJ.avis.length})\n\n${MJ.avis.map(v => Avis.enTexte(v)).join('\n\n')}`; try { await navigator.clipboard.writeText(text); b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Tout copier'; }, 2500); } catch (x) { try { await navigator.share({ text }); } catch (y) {} } }
   if (a === 'effavis' && surete(b)) { if (await MJ.faire({ [SALLE]: null }, 'Avis effacés.')) MJ.retours(); }
   if (a === 'serrures') { const k = +b.dataset.k; if (Carnet.enLigne ? await MJ.faire({ 'bataille/cabinet/serrures': k }, k === 1 ? 'Une seule serrure par porte.' : `${k} serrures par porte.`) : (ecrire(cle('cabinet-chasse'), { ...lire(cle('cabinet-chasse'), {}), serrures: k }), true)) { Chasse.R = { ...Chasse.R, serrures: k }; $('mj').querySelectorAll('[data-a="serrures"]').forEach(x => x.setAttribute('aria-checked', +x.dataset.k === k)); Jeu.reglages(); } }
