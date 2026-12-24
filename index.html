@@ -206,7 +206,7 @@ dialog>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 14px}.code
 #visite{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:12px max(14px,calc(50vw - 930px)) 14px;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 40% 40%,color-mix(in srgb,var(--laque,#333) 42%,#0a0508),#060306 75%)}#visite[open]{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(290px,23vw,390px);gap:10px 20px}#visite:focus{outline:none}
 #visite header{grid-column:1/-1;margin:0;justify-content:flex-start}#visite header h2{font-size:clamp(24px,2.600vw,36px);flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:4px}#visite header p{flex:1;font-size:17px;color:var(--doux);padding:9px 0 0 10px;white-space:nowrap}#vcompte b{font:400 26px/1 var(--titre);color:#ffd98a}
 .vue{position:relative;align-self:center;justify-self:center;width:min(100%,calc((100vh - 86px)*1.7778));aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#050308;box-shadow:0 0 0 2px var(--laiton),0 0 0 7px #1a0d08,0 0 0 8px #d9b36c66,0 30px 60px -10px #000;display:grid;place-items:center}.vue canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}.vue .note{margin:0 0 12px}
-.fuite{position:absolute;width:9%;transform:translate(-50%,-60%);pointer-events:none;animation:fuite 1.400s cubic-bezier(.5,-.4,.8,.6) both}.fuite svg{width:100%;display:block}@keyframes surgit{0%{transform:translateY(105%) rotate(-3deg)}15%{transform:translateY(5%) rotate(-11deg)}23%{transform:translateY(12%) rotate(-8deg)}66%{transform:translateY(12%) rotate(-7deg)}74%{transform:translateY(4%) rotate(-12deg)}100%{transform:translateY(105%) rotate(2deg)}}.surgit{position:fixed;right:max(1vw,calc(50vw - 660px));bottom:0;height:min(64vh,96vw);z-index:60;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 0 26px rgba(255,79,224,.45));animation:surgit 2.300s cubic-bezier(.3,.9,.4,1) both}@keyframes fuite{0%{transform:translate(-50%,-60%) scale(.5)}18%{transform:translate(-50%,-110%) scale(1.150)}34%{transform:translate(-50%,-70%) scale(1)}100%{transform:translate(260%,-180%) rotate(40deg) scale(.7)}}
+.fuite{position:absolute;width:9%;transform:translate(-50%,-60%);pointer-events:none;animation:fuite 1.400s cubic-bezier(.5,-.4,.8,.6) both}.fuite svg{width:100%;display:block}@keyframes lama-surgit{0%{transform:translateY(105%) rotate(-3deg)}15%{transform:translateY(5%) rotate(-11deg)}23%{transform:translateY(12%) rotate(-8deg)}66%{transform:translateY(12%) rotate(-7deg)}74%{transform:translateY(4%) rotate(-12deg)}100%{transform:translateY(105%) rotate(2deg)}}.lama-surgit{position:fixed;right:max(1vw,calc(50vw - 660px));bottom:0;height:min(64vh,96vw);z-index:60;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 0 26px rgba(255,79,224,.45));animation:lama-surgit 2.300s cubic-bezier(.3,.9,.4,1) both}@keyframes fuite{0%{transform:translate(-50%,-60%) scale(.5)}18%{transform:translate(-50%,-110%) scale(1.150)}34%{transform:translate(-50%,-70%) scale(1)}100%{transform:translate(260%,-180%) rotate(40deg) scale(.7)}}
 #visite aside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d9b36c66 #0000;padding:2px 4px 10px 2px}#visite aside>*{flex:none}#visite .parole{gap:10px}#visite .portrait{width:52px}#visite .bulle{min-height:88px;font-size:18px;line-height:1.200}
 .secrets{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:s}.secrets li{position:relative;padding:8px 12px 6px 40px;border-radius:9px;background:#ffffff0d;font:600 19px/1.200 var(--texte);color:#e9d9bd}.secrets li::before{content:"?";position:absolute;left:11px;top:6px;font:400 21px/1.100 var(--titre);color:#d9b36c}.secrets .ok{padding:0;background:#ffd98a1f;color:#ffe9b0}.secrets .ok::before,.secrets .moi.ok::before{content:"✓";color:#ffd98a}.secrets .ok button{width:100%;border:0;background:none;cursor:pointer;text-align:left;padding:8px 12px 6px 40px;color:inherit}.secrets .la{box-shadow:inset 0 0 0 1.500px #ffd98a}.secrets .moi{background:#d9775722;font-size:18px}.secrets .moi.ok{padding:8px 12px 6px 40px}.secrets .moi::before{color:#eb9678}
 .fiche{display:grid;grid-template-columns:84px minmax(0,1fr);gap:2px 14px;align-items:start;padding:13px 14px 11px;border-radius:12px;color:var(--encre);background:linear-gradient(135deg,#fdf5e2,#f0dfbb);box-shadow:0 14px 26px -10px #000,inset 0 0 0 1px #fff8;animation:fiche .5s cubic-bezier(.2,1.300,.4,1) both}@keyframes fiche{0%{transform:translateY(14px) scale(.96);opacity:0}}.fiche canvas{grid-row:1/3;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px #d9b36c,0 4px 10px #0006}.fiche h3{font:400 23px/1.100 var(--titre);color:var(--vin);margin:4px 0 0;align-self:center}.fiche p{grid-column:1/-1;font:600 19px/1.240 var(--texte);margin-top:9px}.fiche small{grid-column:1/-1;font:600 13px/1.300 var(--ui);color:#7a5a3a;margin-top:7px}.fiche[hidden]{display:none}
@@ -235,6 +235,32 @@ dialog>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 14px}.code
 @media(max-width:899px){.principe ol li{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:8px 12px 7px 8px}.principe h3{font-size:19px;gap:7px}.principe ol p{margin-top:2px}.vignette{height:72px;gap:3px}.v1 span{width:27px}.v2 span{width:25px}.v3 span{width:50px}}
 /* Sur téléphone, les portes viennent tout de suite après Mehdi : c'est là que le jeu commence */
 @media(max-width:1199px){#mur{display:flex;flex-direction:column}#mur>*,#cote>*{width:100%;flex:none}#mur>.onglets{width:max-content}#cote{display:contents}#cote>.parole,#attente,#apres{order:1}#portes{order:2}#cote>.bareme{order:3}#atelier,#chasse,#curio{order:4}#mur>.bas{order:5}#mur>footer{order:6}#mur #portes{margin-top:14px}}
+
+/* Xinxing : derrière la page, il ne prend jamais un clic à un bouton */
+#porte .xin,.xin{display:block;pointer-events:none;background:none;border-radius:0;box-shadow:none}.xin.salle{position:fixed;z-index:-1;bottom:0;right:1.500vw;width:calc(.13*min(100vw,190vh));aspect-ratio:768/620}.xin.salle[data-s="2"]{right:7vw;width:calc(.2*min(100vw,190vh));aspect-ratio:768/820}.xin.salle[data-s="3"]{right:-1vw;width:calc(.27*min(100vw,190vh));aspect-ratio:768/900}
+#porte .xin.flot{position:relative;z-index:0;right:auto;width:min(58vw,250px);aspect-ratio:768/700;margin:14px 0 -110px auto;pointer-events:auto}#porte .xin.flot[data-s="2"]{width:min(70vw,300px);aspect-ratio:768/800}#porte .xin.flot[data-s="3"]{width:min(84vw,360px);aspect-ratio:768/860}
+.vitrine .niche{position:relative}.vitrine .xin{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:inherit;object-fit:cover}
+/* Le film d'entrée : un petit cinéma devant le jeu */
+#film{position:fixed;inset:0;z-index:90;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 90% 60% at 50% 50%,#6a3a24,#2a1014 62%,#12060a);touch-action:none;cursor:default}
+#film .drap{position:absolute;left:50%;top:50%;width:min(100vw,177.780vh);width:min(100vw,177.780dvh);aspect-ratio:16/9;transform:translate(-50%,-50%);background:#0c0507;box-shadow:0 0 90px 10px #f3c79a55}#film video{display:block;width:100%;height:100%;object-fit:cover}
+#film .dit{position:absolute;left:0;right:0;bottom:max(7vh,calc(50vh - 28.125vw + 5vh));z-index:1;padding:0 20px;text-align:center;font:700 clamp(24px,3.200vw,44px)/1.15 var(--ui);color:#fff;text-shadow:0 0 3px #000,0 2px 3px #000,0 0 18px #000c;pointer-events:none}
+#film .salle{display:none;position:absolute;left:0;right:0;bottom:0;width:100%;height:21vh;fill:#1c0a0f}#film .salle .pres{fill:#0b0406}
+#film .rideau{position:absolute;top:0;bottom:0;width:50.500%;z-index:2;background:linear-gradient(#0008,#0000 22%,#0000 78%,#0009),repeating-linear-gradient(90deg,#4c0c18 0,#a3202f 2.200vmax,#c93a3f 3vmax,#8b1826 4.100vmax,#3b0912 5.600vmax,#4c0c18 6vmax);transition:transform 1.300s cubic-bezier(.6,0,.2,1)}
+#film .rideau::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#8a6126 0 2px,#e8c578 2px 5px,#b98d44 5px 7px);border-top:5px solid #e8c578;box-shadow:0 -8px 16px #0007}
+#film .rideau.g{left:0;transform-origin:0 0;box-shadow:12px 0 30px -6px #000}#film .rideau.d{right:0;transform-origin:100% 0;box-shadow:-12px 0 30px -6px #000}
+#film.film .rideau{transform:scaleX(.075)}#film.ouvre .rideau.g{transform:translateX(-104%)}#film.ouvre .rideau.d{transform:translateX(104%)}
+#film .fronton{position:absolute;left:0;right:0;top:0;height:clamp(44px,9vh,84px);z-index:3;background:linear-gradient(#0009,#0000 60%),repeating-linear-gradient(90deg,#5d101d 0,#b32636 3vmax,#6e1422 6vmax);border-bottom:4px solid #e8c578;box-shadow:0 14px 26px -6px #000c;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+#film .fronton::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;margin-top:3px;background:radial-gradient(circle at 50% 0,#a3202f 0 17px,#e8c578 17.500px 20px,#0000 20.500px) 50% 0/44px 22px repeat-x}#film.film .fronton,#film.ouvre .fronton{transform:translateY(-140%)}
+#film .affiche{position:relative;z-index:4;display:grid;justify-items:center;gap:14px;width:min(860px,100%);padding:20px;text-align:center;transition:opacity .45s,transform .6s}#film .affiche::before{content:"";position:absolute;inset:-60px -10%;z-index:-1;background:radial-gradient(ellipse closest-side,#1a060ccc,#1a060c88 55%,#0000)}
+#film .affiche h2{font-size:clamp(42px,7.400vw,88px);color:#ffe6ae;text-wrap:balance;text-shadow:0 3px 0 #6d3a14,0 10px 30px #000}#film .sur{font-size:clamp(17px,2vw,23px);color:#f6dcae}#film .sur:empty{display:none}#film .sous{font-size:clamp(19px,2.200vw,26px);color:#fff1d6;text-wrap:balance}
+#film .affiche .btn{display:inline-flex;align-items:center;gap:10px;margin-top:10px;min-height:60px;padding:8px 32px 5px;border-radius:30px;font-size:21px}#film .affiche .btn svg{width:24px;height:24px;margin-top:-4px}
+#film.film .affiche,#film.ouvre .affiche{opacity:0;transform:scale(1.050);pointer-events:none;visibility:hidden;transition:opacity .35s,transform .6s,visibility 0s .4s}#film.fin .affiche{animation:afficher .7s .75s backwards}@keyframes afficher{from{opacity:0;transform:translateY(16px)}}
+#film.charge .btn{pointer-events:none;filter:saturate(.6)}
+#film .gestes{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(38px,calc(env(safe-area-inset-bottom) + 14px));z-index:5;display:flex;align-items:center;gap:8px;transition:opacity .3s}#film .gestes .lien{min-height:44px;padding:6px 18px 3px;border-radius:22px;background:#1a060ccc;font-size:18px;color:#ffe6ae}#film.fin .gestes,#film.ouvre .gestes{opacity:0;visibility:hidden}
+#film.arret .drap::after{content:"";position:absolute;inset:0;background:#1a060c99 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.500v15l13-7.500Z' fill='%23ffe6ae'/%3E%3C/svg%3E") 50%/90px no-repeat}
+#film.ouvre{background:none}#film.ouvre .drap,#film.ouvre .salle{opacity:0;transition:opacity .4s}
+@media(max-aspect-ratio:1/1){#film .drap{top:42%}#film .dit{bottom:auto;top:calc(42vh + 28.125vw + 22px);font-size:27px}#film .salle{display:block}#film.film .rideau{transform:scaleX(.040)}#film .gestes{bottom:max(40px,calc(env(safe-area-inset-bottom) + 20px))}#film.attente .gestes,#film.charge .gestes{right:0;left:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#film .rideau,#film .fronton{transition:opacity .4s}#film.film .rideau,#film.film .fronton,#film.ouvre .rideau,#film.ouvre .fronton{transform:none!important;opacity:0}#film.fin .affiche{animation:none}}
 </style>
 </head>
 <body>
@@ -258,7 +284,7 @@ const CONFIG = {
  "joueurs": [
   {
    "nom": "Amélie",
-   "mot": "Amélie ! J’ai rangé les vinyles. Enfin, presque tous."
+   "mot": "Amélie ! J’ai rangé les vinyles. Quelqu’un a laissé de la salade dessus."
   },
   {
    "nom": "Lina",
@@ -525,7 +551,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('DZ4oyR1WMEpbAjtOHDZgXDWtZfULVGoBZRQiWRwlcBEmqWv/FgRmQFAXIkIcJmAZdrF/vAUfI01GWzNOHCV0BTO3JL4uWh0BeR53QFUjNTg5smS8JhgiRkdZewlpOXBcNKrJMgcTZkdQWwNCUXdBHTvlb+hTAyhGFQsyR0k0fRl2rmvyFBkzUVoOeQlhe05eA6tvvBAXNFdQWzRKWDJ0CXavb+kLVjBKUbj+RB57N7/W5W5f2gYjTUYeJQtPImdcOqQq/hwDMkpEDjILWDI1CDflafMdBSlPUFV1dhAMNzAz5Xr9EB1mc1AYJAtYIjUQI6tu9VFaZHZbWyRDXTxwDnagfrwGGCMDVxSUhUgyNRgz5Wj9AQQjUBULJURIlLwVOAaj+QBYZH4ZIHVnWXd2EzCjePkHVidT9tIlRB57Nzgz5XvpHB9mV0cSOVpJMmdQdqR8+RBWKVYVCDZFT3d0EDWqZfBdVoWjFRg4RU84eBEztyr9BRMlA1gUM+iVJXQIP6pkslErangXLzYLWj5yCSSsZPlTEYWKVBUjThwye1xlgSiwUSIzA1kad0ZTM9bVOqx5+QBaZkxbWzvJvM58ESa3Y/EWViNNFRwlSlIzNQw5sHi8BxkvDRcme3AeE3AJLuVv8gcEhYpQCHdKSXd4CSUGo/lRWmR2Wx53QVMiZxKVbG+8sNZmbkAXP0RJJHBcN7Aq8RoaL0ZAWzNOT3djFTOsZvAWBWZVWhIjXk4yZlJ0mCbHUSMoRhUZNkddM3BclWUq/xsTMEJZWXsJaTlwXD6gf+4WViJGFQslRFEyex0yoCr4Ehg1A0AVd0hZOWEOM+XJNQIDI1BBCTIFHgo5J3SJb7wQGSBFRx4jC084fBJ2oW/vUxqFi0MJMlgeezc7Oahn/RQTagNXGiJGWXdwCHaiZvMABWZTWg4lC1C1leU+rHz5AVhkfhkgdWdZd3gVNbdl7xAZNkYVH7WrpTJtDDqqeP0HEzNRF1d1akoydlwlpCr+HLXoV1BbM8m8znoeJaB46hICL0xbWzJfHCJ7XDGwY/gWViJGRls+RU8ydggztiS+LlodAXked0xONnsYdqZl+hUEI1cVDyVCXzhhXnrnTvULVjZGWRQjTk93cRl2qMk1AR8oTEZbMl8cM3APdqRj+wYfKk9QCHdOUnd3HTunZeldVBt+'), (c, i) => c.charCodeAt(0) ^ [86,197,10,156,115,118,70,35,53,123,87,43,60,87,21,124][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('jjbDXn1MLhC7Y3CAYTDbX7YFjmJrTnRbhXVpl2EjyxKlAYBodh54GrB2aYxhINsa9RmUK2UFPRemOniAYSPPBrAfzylOQANbmX88jigljju6Go8rRgI8HKc4MMcUP8tftwIipWcJeB2wOkiMLHH6HrhNhH8zGTYc9Wp5iTQyxhr1BoBldAMtC7pvMsccffVdgAOEK3ANKg2wOn+EJTTPCvUHhH5rTC4Qsdm1imN9jLxVTYXIuhw9F6Z/bsUyJNxfuQzBaXwZLBCkb3nFJTSOC7RNgmR9HzcVsDQ+uG0KjDOwTZFqcAd4KbB5b8UlJI4ToAOFYjFAeiy7Om+NIDrLDfUIlStmAj1Zt3XfSzU0jhuwTYNqYR49CvVqboo1kgcWu65IbmBCeiT5QT6pJHHNELMLk25nTDkJFrNuimN9jDuwTZB+fAV4DadzcpQ0NNxT9QyXbnBMNwz1aX2LMnHPE7YCjmc9TJv59XlzizI+wxKwH8FqZQk7Wbh1eCboI88LvAKPJTExdCL3Tn3FJzjJCqcEj24zC5vQtHRogGE0wF/mKcMnMTgtWbl7PIguNW3WuQSSbmBAeBa7OnAHwcjHEqUfiGZ2TD0X9X1uhC81jg+6GJMrZwMxV/dHML5jFcsKrU2EZWcem9CwaTyENHHDCqauSG4xQHosu388jy4k3BEWxIQr0Mx4NKB2dIo0IstftBjBZnoAMRygOniAMnHYFrAEjWd2H3gPunNokDM03VH3MM1QMTk2HPV4fYkgNctfFs3BaHsJLhi5ODDHFD/LX70IlHl2TDwc9Wpuiiw0wB6xCMFvcgIrWaB0PIYkP9oNsE0iomIZPQqhaHnLYwyCJPchhCtwAz4fp39oxTI+xxH1CYR4MwCb0aNoeZZjfYw4ugCManQJdFm3e2mIJHHLC/UKjWRgH3gJum9uxS2zLua9BJduYUJ6JPlBPqkkccMWth+OeHADKBz1fv5l2DTWD7kCk2pnCS0L9zY+pDc0zV+mDMFpfK/2DbA6eAfByMEdpgiTfXIYMRa7OnmRYSTAX7IYiG92TDwcpjp1izI0zQuwHs8pTkADW5l/PIIzMMAb9Q6ObXUePQ31bm6MIj7aXflPpWJrTCgcuXVogDJxyhr1ACKiYQU2FqY6eZFhNcsM9QyIbGYFNBWwaTyAL3HMHrgPjn49TgUk'), (c, i) => c.charCodeAt(0) ^ [213,109,225,11,19,108,88,121,213,26,28,229,65,81,174,127][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Bêta test : la même page, avec ?beta ---------- */
 const BETA = !!CONFIG.beta || /[?&]beta\b/.test(location.search), cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
 if (BETA) {
@@ -794,7 +820,7 @@ float al=m*E.w;o=vec4((i+(i*1.6+c*.5)*E.z+c*b*1.7)*al,al*(s>9.5&&s<10.5?1.-g*.9:
     return texture(d, S, S, { rep: true, mip: true });
   };
   // La planche des petits dessins, en blanc : chaque effet leur donne sa couleur
-  const DESSINS = ['note', 'croche', 'coeur', 'plume', 'flocon', 'feuille', 'fer', 'baiser', 'maille', 'engrenage', 'cle', 'epi', 'boulon', 'goutte', 'papillon', 'patte', 'etoile', 'trefle', 'cerise', 'cadenas', 'ruban', 'rouage', 'pastille', 'lettre', 'lama'];
+  const DESSINS = ['note', 'croche', 'coeur', 'plume', 'flocon', 'feuille', 'fer', 'baiser', 'maille', 'engrenage', 'cle', 'epi', 'boulon', 'goutte', 'papillon', 'patte', 'etoile', 'trefle', 'cerise', 'cadenas', 'ruban', 'rouage', 'pastille', 'lettre', 'lama', 'salade'];
   const planche = () => {
     const S = 128, q = document.createElement('canvas'); q.width = S * 8; q.height = S * 4; const c = q.getContext('2d'); c.fillStyle = c.strokeStyle = '#fff'; c.lineCap = c.lineJoin = 'round';
     const D = {
@@ -813,6 +839,7 @@ float al=m*E.w;o=vec4((i+(i*1.6+c*.5)*E.z+c*b*1.7)*al,al*(s>9.5&&s<10.5?1.-g*.9:
       boulon() { c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(64 + Math.cos(i * TAU / 6) * 50, 64 + Math.sin(i * TAU / 6) * 50); c.closePath(); c.fill(); c.globalCompositeOperation = 'destination-out'; rond(c, 64, 64, 22); c.fill(); c.globalCompositeOperation = 'source-over'; },
       goutte() { c.beginPath(); c.moveTo(64, 12); c.bezierCurveTo(78, 44, 100, 62, 100, 82); c.arc(64, 82, 36, 0, Math.PI); c.bezierCurveTo(28, 62, 50, 44, 64, 12); c.fill(); },
       lama() { for (const s of [1, -1]) { c.beginPath(); c.moveTo(64 + s * 8, 34); c.quadraticCurveTo(64 + s * 12, 4, 64 + s * 24, 6); c.quadraticCurveTo(64 + s * 30, 18, 64 + s * 22, 40); c.fill(); } c.beginPath(); c.moveTo(38, 44); c.quadraticCurveTo(40, 26, 64, 26); c.quadraticCurveTo(88, 26, 90, 44); c.quadraticCurveTo(90, 62, 82, 70); c.quadraticCurveTo(84, 100, 88, 122); c.lineTo(40, 122); c.quadraticCurveTo(44, 100, 46, 70); c.quadraticCurveTo(38, 62, 38, 44); c.fill(); c.globalCompositeOperation = 'destination-out'; for (const s of [1, -1]) { c.beginPath(); c.arc(64 + s * 14, 46, 5.5, 0, 7); c.fill(); } c.beginPath(); c.ellipse(64, 60, 6, 3.5, 0, 0, 7); c.fill(); c.lineWidth = 3.5; c.beginPath(); c.arc(64, 56, 15, .5, 2.64); c.stroke(); c.globalCompositeOperation = 'source-over'; },
+      salade() { c.beginPath(); c.moveTo(60, 122); const B = [[34, 100], [40, 88], [18, 80], [30, 66], [10, 52], [28, 42], [20, 22], [42, 24], [52, 6], [66, 18], [84, 6], [88, 24], [110, 24], [100, 44], [118, 56], [98, 68], [108, 84], [86, 90], [88, 106]]; for (let i = 0; i < B.length; i++) { const [x, y] = B[i], [u, v] = B[i + 1] || [68, 122]; c.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); } c.lineTo(68, 122); c.fill(); c.globalCompositeOperation = 'destination-out'; c.lineWidth = 6; c.beginPath(); c.moveTo(64, 118); c.quadraticCurveTo(60, 70, 66, 30); c.stroke(); c.lineWidth = 3; c.beginPath(); for (const [y, l] of [[92, 20], [72, 28], [52, 26]]) { c.moveTo(63, y); c.lineTo(63 - l, y - 16); c.moveTo(63, y - 4); c.lineTo(63 + l, y - 20); } c.stroke(); c.globalCompositeOperation = 'source-over'; },
       papillon() { for (const s of [1, -1]) { c.save(); c.translate(64, 64); c.scale(s, 1); c.beginPath(); c.moveTo(3, -2); c.bezierCurveTo(18, -56, 62, -52, 54, -14); c.bezierCurveTo(50, 4, 24, 6, 3, 2); c.moveTo(3, 4); c.bezierCurveTo(30, 6, 48, 20, 38, 40); c.bezierCurveTo(28, 54, 8, 34, 3, 4); c.fill(); c.restore(); } c.lineWidth = 6; c.beginPath(); c.moveTo(64, 42); c.lineTo(64, 90); c.stroke(); },
       patte() { c.beginPath(); c.ellipse(64, 82, 27, 22, 0, 0, TAU); c.fill(); for (const [x, y] of [[26, 56], [48, 34], [80, 34], [102, 56]]) { c.beginPath(); c.ellipse(x, y, 11, 15, 0, 0, TAU); c.fill(); } },
       etoile() { symbole(c, 4, 64, 66, 56); }, trefle() { for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + .78; rond(c, 64 + Math.cos(a) * 24, 60 + Math.sin(a) * 24, 23); c.fill(); } c.lineWidth = 7; c.beginPath(); c.moveTo(64, 66); c.quadraticCurveTo(68, 100, 84, 116); c.stroke(); },
@@ -931,7 +958,7 @@ float al=m*E.w;o=vec4((i+(i*1.6+c*.5)*E.z+c*b*1.7)*al,al*(s>9.5&&s<10.5?1.-g*.9:
 /* ---------- Les grands moments : ce qui se passe quand une serrure, une porte ou une photo cède ----------
    Rien ici ne dépend de la réponse d'une énigme : les effets ne donnent jamais d'indice. */
 const TEINTES = [['#ffd98a', '#fff4d0', '#ff9c4a'], ['#ff6fa8', '#ffd23c', '#8fb8ff'], ['#ffb057', '#ff6a3c', '#ffe6b0'], ['#d6f06a', '#8ce07a', '#f2ffc0'], ['#ffc94a', '#ff6a3c', '#d9dce6'], ['#ffc44a', '#fff3cc', '#e8871c'], ['#ff8a1c', '#ffc070', '#4a9cff'], ['#7cc8ff', '#ffe27a', '#ffffff'], ['#ffd27a', '#e09a4c', '#fff2c8'], ['#ff5c8a', '#ffc0d2', '#e0143c'], ['#ff5ad8', '#5affd0', '#e6ff5a'], ['#b48cff', '#fff0dc', '#7a4fe0']];
-const DESSINS_DE = [['etoile', 'flocon'], ['note', 'croche', 'coeur'], ['plume', 'etoile', 'feuille'], ['cle', 'coeur', 'etoile'], ['boulon', 'pastille'], ['epi', 'cerise'], ['engrenage'], ['boulon', 'flocon', 'lettre'], ['fer', 'trefle'], ['baiser', 'coeur'], ['lama', 'papillon', 'feuille'], ['maille', 'flocon', 'ruban']];
+const DESSINS_DE = [['etoile', 'flocon'], ['note', 'croche', 'coeur', 'salade'], ['plume', 'etoile', 'feuille'], ['cle', 'coeur', 'etoile'], ['boulon', 'pastille'], ['epi', 'cerise'], ['engrenage'], ['boulon', 'flocon', 'lettre'], ['fer', 'trefle'], ['baiser', 'coeur'], ['lama', 'papillon', 'feuille'], ['maille', 'flocon', 'ruban']];
 Object.assign(Son, {
   aspire(d = .5) { this.souffle(d, .10, 500, 0, 'bandpass'); this.note(90, d, 'sawtooth', .03, 0, d * .9, 420); this.note(180, d, 'sine', .06, 0, d * .9, 900); },
   boum(f = 1) { this.note(150, .55 * f, 'sine', .42 * f, 0, .002, 34); this.note(62, .9 * f, 'sine', .3 * f, 0, .004, 30); this.souffle(.45 * f, .3 * f, 520, 0, 'lowpass'); this.souffle(.12, .16 * f, 3000); },
@@ -945,11 +972,11 @@ Object.assign(Son, {
   const F = Fx, T = n => TEINTES[n] || TEINTES[0], G = n => DESSINS_DE[n] || DESSINS_DE[0], al = (a, b) => a + Math.random() * (b - a);
   const passer = s => new Promise(ok => setTimeout(ok, s * 1000));
   // Dans la serre de Nolan, le lama blanc passe la tête à chaque serrure ouverte
-  const surgir = () => { if (CALME) return; Visite.image('insectes-sourire').then(im => { if (!im) return; const e = im.cloneNode(); e.className = 'surgit'; e.alt = ''; document.body.append(e); setTimeout(() => e.remove(), 2400); Son.toc(70); Son.note(150, 1.2, 'triangle', .13, .12, .1, 215); Son.note(75, 1.2, 'sine', .12, .12, .1, 108); }); };
+  const surgir = () => { if (CALME) return; Visite.image('insectes-sourire').then(im => { if (!im) return; const e = im.cloneNode(); e.className = 'lama-surgit'; e.alt = ''; document.body.append(e); setTimeout(() => e.remove(), 2400); Son.toc(70); Son.note(150, 1.2, 'triangle', .13, .12, .1, 215); Son.note(75, 1.2, 'sine', .12, .12, .1, 108); }); };
   // Ce qui part avec l'image brisée, porte par porte (f : l'ancre, x et y : le cœur de l'explosion, h : la hauteur de l'image)
   const FINALE = {
     1: { d: 1.5, w: 1.35, x: 172, y: 172, s: 1, va(f, x, y, c) { f.nappe('portail', x, y, { r: 260, vie: 1.35, c: c[0], k: c[2], f: .95, q: [.12, .35, 1.6, 0] }); f.gerbe(x, y, { n: 70, t: ['note', 'croche'], c, v: [60, 220], r: 190, radial: true, vers: [x, y], at: 26, f: .4, vie: [.7, 1.25], s: [13, 5], te: .7, ro: 5 }); f.gerbe(x, y, { n: 120, t: 0, c, r: 210, radial: true, v: 40, vers: [x, y], at: 34, f: .3, vie: [.6, 1.2], s: [7, 2] });
-      F.apres(1.02, () => { Son.boum(.8); Son.scintille(0, 7); f.onde(x, y, { r: 300, vie: .9, c: c[1], k: c[0] }); f.eclat(x, y, { r: 230, vie: .7, c: c[0] }); f.gerbe(x, y, { n: 90, t: ['note', 'croche', 'coeur'], c, v: [180, 620], f: 2.6, g: 160, vie: [.9, 1.9], s: [16, 12], te: .5, ro: 4 }); f.gerbe(x, y, { n: 130, t: 1, c, v: [260, 760], f: 2.4, g: 120, vie: [.5, 1.1], s: [4, 1] }); f.gerbe(x, y, { n: 30, t: 2, c: '#fff', v: [60, 420], f: 3, vie: [.5, 1.3], s: [20, 4] }); }); } },
+      F.apres(1.02, () => { Son.boum(.8); Son.scintille(0, 7); f.onde(x, y, { r: 300, vie: .9, c: c[1], k: c[0] }); f.eclat(x, y, { r: 230, vie: .7, c: c[0] }); f.gerbe(x, y, { n: 90, t: ['note', 'croche', 'coeur'], c, v: [180, 620], f: 2.6, g: 160, vie: [.9, 1.9], s: [16, 12], te: .5, ro: 4 }); f.gerbe(x, y, { n: 130, t: 1, c, v: [260, 760], f: 2.4, g: 120, vie: [.5, 1.1], s: [4, 1] }); f.gerbe(x, y, { n: 30, t: 2, c: '#fff', v: [60, 420], f: 3, vie: [.5, 1.3], s: [20, 4] }); f.gerbe(x, y, { n: 12, t: 'salade', c: ['#8fd63a', '#c9ef7a', '#6dbb2c'], v: [160, 520], a: -1.57, o: 3, f: 1.8, g: 260, vie: [1.2, 2.3], s: [17, 15], te: .6, ro: 5 }); }); } },
     2: { d: 1.35, w: 1.05, x: 180, y: 220, s: 2, va(f, x, y, c) { f.nappe('feu', x, y + 60, { lx: 230, ly: 210, vie: 1.1, c: '#ff9f2e', k: '#d8380e', f: .6, q: [.15, .6, 0, 0] }); const tour = t => { const a = t * TAU; return [180 + 150 * Math.sin(a) + 190 * Math.sin(a / 2) * .5, 380 - 330 * (1 - Math.cos(a)) / 2]; };
       for (let i = 0; i < 30; i++) F.apres(i * .026, () => { const [a, b] = tour(i / 30); f.gerbe(a, b, { n: 10, t: 0, c, v: 60, vie: [.3, .8], s: [15, 3], f: 2, g: -60 }); f.gerbe(a, b, { n: 6, t: 1, c, v: [80, 260], vie: [.25, .6], s: [3, 1], g: 300 }); if (i % 3 === 0) f.gerbe(a, b, { n: 1, t: 2, c: '#fff4d0', v: 10, vie: .6, s: [26, 6] }); });
       f.gerbe(x, y, { n: 160, t: 0, c: [c[0], c[2]], xl: 340, yl: 380, v: [120, 460], a: -.12, o: .5, f: .5, tu: 240, vie: [.6, 1.6], s: [5, 1.5], d: .5 }); f.gerbe(x, y, { n: 26, t: 'plume', c: ['#ffc2bd', '#fff', '#ff9c94'], xl: 300, yl: 300, v: [90, 320], a: -.4, o: 1, f: 1.4, g: 40, tu: 160, vie: [1.2, 2.4], s: [15, 13], te: .6, d: .4, ro: 3, cu: 3 }); } },
@@ -2097,7 +2124,10 @@ $('fouille').addEventListener('close', () => { Fouille.arreter(); Fouille.n = 0;
    mehdi : x du centre, y du bas, largeur, part visible depuis le haut, retourné, teinte. nuit : clarté dans le noir, seuil des lumières qui restent allumées.
    Chaque histoire a été vérifiée sur le web le 23/12/2026 (adresses dans SOURCES.md). Aucune ne parle d'une réponse d'énigme. */
 const SALLES = [null,
-  { image: 'concert', nuit: [.17, .80], mehdi: [75, 54, 4.6, .74, 0, 'rgba(60,6,60,.38)'], mot: 'Le public n’est pas encore là. Profites-en, monte sur scène.', secrets: [
+  { image: 'concert', nuit: [.17, .80], mehdi: [75, 54, 4.6, .74, 0, 'rgba(60,6,60,.38)'], mot: 'Le public n’est pas encore là. Enfin, sauf lui, au premier rang.',
+    // Xinxing, retourné sur son siège. a : centre x, largeur, bas (le haut du dossier), part visible. b : la bouche
+    invite: { image: 'concert-xinxing', x: 88.4, l: 15.5, bas: 84.6, part: .70, ton: 'rgba(52,6,60,.36)' },
+    regards: [{ z: [81, 59, 96, 84], c: '#ffb347', son: 1, mots: ['Tout le monde regardera la scène. Lui, c’est toi qu’il regarde.', 'Il a une salade entière. Il n’en propose à personne.', 'Le vrai Xinxing existe : une star du web, sur une montagne du Zhejiang, en Chine. Et c’est une dame. Je dis « il » depuis le début. Pardon, madame.', 'Chaque jour commence par un repas devant la porte d’une nonne bouddhiste. Le soir, elle remonte dormir dans la montagne.'] }], secrets: [
     { z: [20, 39, 38, 62], q: 'Ses toutes premières notes en solo.', t: 'Sign of the Times', v: 'Le 7 avril 2017, Harry Styles sort sa première chanson en solo : une ballade au piano de presque six minutes. Le clip, où il s’envole au-dessus des collines, a été tourné sur l’île de Skye, en Écosse.', d: 'Wikipédia' },
     { z: [33, 62, 65, 69], q: 'Une maison dont le nom vient du Japon.', t: 'La maison de Hosono', v: 'Le titre « Harry’s House » est un clin d’œil à « Hosono House », un album japonais de 1973 signé Haruomi Hosono. En 2023, Harry a reçu le Grammy de l’album de l’année pour le sien.', d: 'Wikipédia' },
     { z: [48.5, 41, 52, 63.5], q: 'Il a servi 169 soirs de suite, ou presque.', t: '169 concerts', v: 'La tournée « Love On Tour » a compté 169 concerts et vendu cinq millions de billets. La dernière date : le 22 juillet 2023, à Reggio Emilia, en Italie.', d: 'Wikipédia' },
@@ -2216,9 +2246,9 @@ const Visite = {
     this.n = n; const p = CONFIG.portes[n - 1], S = SALLES[n], D = $('visite'); this.S = S; D.style.setProperty('--laque', p.laque); D.style.setProperty('--accent', p.accent);
     D.innerHTML = `<header><h2>Le monde ${esc(de(p.pour))}</h2><p id="vcompte"></p>${btnSon()}<button type="button" class="rond" data-x aria-label="Revenir à l’énigme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button></header><div class="vue"><p class="note">J’allume la lanterne…</p></div><aside>${bulle('vdit')}<div id="vfiche" class="fiche" hidden></div><ol class="secrets"></ol></aside>`;
     D.querySelector('[data-x]').addEventListener('click', () => { Son.clic(); D.close(); }); if (!D.open) { D.tabIndex = -1; D.showModal(); D.focus({ preventScroll: true }); Fx.devant(); } this.lister();
-    const im = await this.image(S.image), me = new Image(); me.src = 'data:image/svg+xml,' + encodeURIComponent(MEHDI.calme.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" ')); await me.decode().catch(() => {}); if (this.n !== n || !D.open) return;
+    const [im, inv] = await Promise.all([this.image(S.image), S.invite ? this.image(S.invite.image) : null]), me = new Image(); me.src = 'data:image/svg+xml,' + encodeURIComponent(MEHDI.calme.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" ')); await me.decode().catch(() => {}); if (this.n !== n || !D.open) return;
     if (!im) { const v = D.querySelector('.vue'); v.innerHTML = '<div><p class="note">Le décor n’arrive pas. Vérifie ton réseau.</p></div>'; bouton(rangee(v.firstChild), 'Réessayer', () => this.ouvrir(n)); return; }
-    this.im = im; this.me = me; this.peindre(); this.eclairer(D.querySelector('.vue')); Son.souffle(.5, .09, 900, 0, 'lowpass'); Son.note(196, 1.4, 'sine', .05, .05, .2, 262);
+    this.im = im; this.me = me; this.inv = inv; this.peindre(); this.eclairer(D.querySelector('.vue')); Son.souffle(.5, .09, 900, 0, 'lowpass'); Son.note(196, 1.4, 'sine', .05, .05, .2, 262);
     const k = this.compte(n); this.dire(this.tout(n) ? 'Tu as déjà tout trouvé ici. Profite de la vue.' : k ? 'Te revoilà. Il reste des choses à trouver.' : lire(cle('cabinet-visite'), 0) ? S.mot : 'Balade la lanterne, et clique sur ce qui t’intrigue. Tout ce que tu trouveras ici est vrai.'); ecrire(cle('cabinet-visite'), 1);
   },
 
@@ -2226,7 +2256,13 @@ const Visite = {
   peindre() {
     const { im, me, S, n } = this, cv = this.fond = this.fond || document.createElement('canvas'); cv.width = 1536; cv.height = 864; const c = cv.getContext('2d'); c.drawImage(im, 0, 0, 1536, 864);
     if (!this.liste(n).includes(this.TOTAL) && me.naturalWidth) { const [x, y, l, part, sens, ton] = S.mehdi, L = Math.round(l * 15.36), H = L * 26 / 24, q = document.createElement('canvas'); q.width = L; q.height = Math.max(1, Math.round(H * part)); const d = q.getContext('2d'); d.imageSmoothingEnabled = false; if (sens) { d.translate(L, 0); d.scale(-1, 1); } d.drawImage(me, 0, 0, L, H); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'source-atop'; d.fillStyle = ton || 'rgba(30,14,8,.42)'; d.fillRect(0, 0, L, H); c.drawImage(q, Math.round(x * 15.36 - L / 2), Math.round(y * 8.64 - q.height)); }
-    this.neuf = true;
+    if (S.invite && this.inv) this.asseoir(c); this.neuf = true;
+  },
+  // L'invité du premier rang, à genoux sur son siège : le dossier le cache jusqu'à la poitrine
+  asseoir(c) {
+    const { x, l, bas, part, ton } = this.S.invite, L = l * 15.36, H = L * XIN.H / XIN.L, X = x * 15.36 - L / 2, Y = bas * 8.64 - H * part, q = document.createElement('canvas'); q.width = Math.ceil(L); q.height = Math.ceil(H * part); const d = q.getContext('2d'), k = L / XIN.L; d.imageSmoothingQuality = 'high'; d.drawImage(this.inv, 0, 0, L, H); d.globalCompositeOperation = 'source-atop'; const g = d.createLinearGradient(0, 0, 0, q.height); g.addColorStop(0, ton); g.addColorStop(.55, ton); g.addColorStop(1, 'rgba(12,2,18,.9)'); d.fillStyle = g; d.fillRect(0, 0, q.width, q.height);
+    d.globalCompositeOperation = 'destination-out'; d.beginPath(); d.moveTo(0, q.height); d.lineTo(0, q.height - 1); d.quadraticCurveTo(L * .06, q.height - 6, L * .3, q.height - 7); d.lineTo(L * .8, q.height - 7); d.quadraticCurveTo(L * .97, q.height - 6, L, q.height); d.fill(); c.drawImage(q, X, Y);
+    const px = (a, b) => [(X + a * k) / 15.36, (Y + b * k) / 8.64]; this.S.regards[0].y = [...px(338, 170), ...px(412, 168)]; const [mx, my] = px(377, 290); this.bouche = [mx / 100, my / 100, 72 * k / 864];
   },
   // Rectangle à toucher, en fractions de l'image
   zone(i) { if (i === this.TOTAL) { const [x, y, l, part] = this.S.mehdi, h = l * 16 / 9 * 26 / 24 * part; return [(x - l / 2) / 100, (y - h) / 100, (x + l / 2) / 100, y / 100]; } return this.S.secrets[i].z.map(v => v / 100); },
@@ -2259,8 +2295,8 @@ const Visite = {
     R.forEach((r, i) => { const la = CALME || this.jour > .5 || this.T > 1.1 + (r.fixe ? N + 1 : i) * .3; if (la && !r.vu && !this.O[i]) Son.note(r.fixe ? 55 : 98 + i * 9, r.fixe ? 2.2 : .8, 'triangle', r.fixe ? .16 : .035, 0, .03, r.fixe ? 41 : 92 + i * 9); this.O[i] = lerp(this.O[i], la && (this.ferme <= 0 || r.fixe) ? 1 : 0, q(la ? 24 : 9)); });
   },
   saluer(i, e) {
-    const R = this.S.regards, r = R[i], f = this.fx, neuf = !this.salues.has(i); this.salues.add(i); this.O[i] = 0; r.k = r.k == null ? 0 : (r.k + 1) % r.mots.length; Son.note(150 + i * 8, .9, 'triangle', .07, 0, .12, 190 + i * 8); Son.note(75 + i * 4, .9, 'sine', .08, 0, .12, 95 + i * 4);
-    f.gerbe(e.x, e.y, { n: 26, t: ['lama', 0, 0], c: [r.c, '#fff'], v: [40, 240], f: 2, g: -40, vie: [.6, 1.4], s: [9, 5] }); f.onde(e.x, e.y, { r: 130, vie: .7, c: r.c, tord: 0 }); if (neuf && this.salues.size === R.length) { this.fete = 9; Son.fanfareMaison(); return this.dire('Tu les as tous salués. Bon. Maintenant, ils connaissent ton prénom.'); } this.dire(r.mots[r.k]);
+    const R = this.S.regards, r = R[i], f = this.fx, neuf = !this.salues.has(i); this.salues.add(i); this.O[i] = 0; r.k = r.k == null ? 0 : (r.k + 1) % r.mots.length; if (r.son) { Xinxing.croque(1); this.pause = 2.4; } else { Son.note(150 + i * 8, .9, 'triangle', .07, 0, .12, 190 + i * 8); Son.note(75 + i * 4, .9, 'sine', .08, 0, .12, 95 + i * 4); }
+    f.gerbe(e.x, e.y, { n: 26, t: [r.son ? 'salade' : 'lama', 0, 0], c: r.son ? ['#a6e34a', '#dcf59a'] : [r.c, '#fff'], v: [40, 240], f: 2, g: -40, vie: [.6, 1.4], s: [9, 5] }); f.onde(e.x, e.y, { r: 130, vie: .7, c: r.c, tord: 0 }); if (neuf && R.length > 1 && this.salues.size === R.length) { this.fete = 9; Son.fanfareMaison(); return this.dire('Tu les as tous salués. Bon. Maintenant, ils connaissent ton prénom.'); } this.dire(r.mots[r.k]);
   },
   // Les cinq secrets : la pièce s'allume
   lumiere(e) {
@@ -2311,6 +2347,8 @@ const Visite = {
     if (this.O.length) this.regarder(dt, q);
     // un objet resté un moment sous la lanterne lance un reflet
     if (this.jourVise < 1) { const vus = this.liste(n); let s = -1; for (let i = 0; i <= this.TOTAL; i++) if (!vus.includes(i)) { const z = this.zone(i); if (this.L.x > z[0] - .02 && this.L.x < z[2] + .02 && this.L.y > z[1] - .03 && this.L.y < z[3] + .03) s = i; } if (s >= 0 && s === this.sous) { this.dessus += dt; if (this.dessus > .7 && (!this.G || this.G.a <= 0)) { this.G = { ...this.centre(s), a: 1 }; this.dessus = -2.4; Son.note(2093, .4, 'sine', .018); } } else { this.sous = s; this.dessus = 0; } this.repos += dt; if (this.repos > 50 && !Voix.finir && $('vfiche').hidden) { this.repos = 0; this.pousse(); } }
+    // l'invité mâche, s'arrête, et repart
+    if (this.S.invite) { this.pause = (this.pause || 0) - dt; if (this.pause < -6 - 2 * Math.sin(this.T)) this.pause = 1.2; this.mache = lerp(this.mache || 0, CALME || this.pause > 0 ? 0 : 1, q(6)); }
     if (this.G) { this.G.a -= dt * .9; if (this.G.a <= 0) this.G = null; }
     const k = Math.min(devicePixelRatio || 1, Fx.niveau > 1 ? 1.5 : 1.25) * this.finesse, W = Math.max(1, Math.round(Math.min(lc * k, 1900))), H = Math.max(1, Math.round(W * hc / lc)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } this.gl ? this.lumieres(W, H) : this.simple(W, H);
   },
@@ -2328,20 +2366,21 @@ const Visite = {
   },
   lumieres(W, H) {
     const { gl, V, L, G } = this, u = n => this.u[n] || (this.u[n] = gl.getUniformLocation(this.p, n)); if (gl.isContextLost()) return; if (this.neuf) { this.neuf = false; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.fond); gl.generateMipmap(gl.TEXTURE_2D); }
-    gl.viewport(0, 0, W, H); gl.uniform4f(u('V'), V.x, V.y, V.l, V.h); gl.uniform2f(u('R'), W, H); gl.uniform1f(u('T'), this.T); gl.uniform2f(u('L'), L.x, L.y); gl.uniform1f(u('P'), this.puis); gl.uniform1f(u('J'), this.jour); gl.uniform2f(u('O'), this.vague.x, this.vague.y); gl.uniform4f(u('G'), G ? G.x : 0, G ? G.y : 0, G ? Math.sin(G.a * Math.PI) : 0, this.fete); gl.uniform2f(u('E'), this.S.nuit[0], this.S.nuit[1]); gl.uniform1f(u('Q'), Fx.niveau);
+    gl.viewport(0, 0, W, H); gl.uniform4f(u('V'), V.x, V.y, V.l, V.h); gl.uniform2f(u('R'), W, H); gl.uniform1f(u('T'), this.T); gl.uniform2f(u('L'), L.x, L.y); gl.uniform1f(u('P'), this.puis); gl.uniform1f(u('J'), this.jour); gl.uniform2f(u('O'), this.vague.x, this.vague.y); gl.uniform4f(u('G'), G ? G.x : 0, G ? G.y : 0, G ? Math.sin(G.a * Math.PI) : 0, this.fete); gl.uniform2f(u('E'), this.S.nuit[0], this.S.nuit[1]); gl.uniform1f(u('Q'), Fx.niveau); gl.uniform4f(u('X'), ...(this.S.invite && this.bouche ? [...this.bouche, this.mache || 0] : [0, 0, 1, 0]));
     const Z = []; for (let i = 0; i < 5; i++) { const z = this.zone(i); Z.push((z[0] + z[2]) / 2, (z[1] + z[3]) / 2, (z[2] - z[0]) / 2, (z[3] - z[1]) / 2); } gl.uniform4fv(u('Z'), Z); gl.uniform1fv(u('A'), this.A);
-    const Rg = this.S.regards || []; gl.uniform1i(u('N'), Rg.length); if (Rg.length) { gl.uniform4fv(u('Y'), Rg.flatMap(r => [0, 1, 2, 3].map(k => r.y[k] == null ? -9 : r.y[k] / 100))); gl.uniform4fv(u('B'), Rg.flatMap((r, i) => [1, 3, 5].map(k => parseInt(r.c.slice(k, k + 2), 16) / 255).concat(this.O[i]))); } gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const Rg = this.S.regards || []; gl.uniform1i(u('N'), Rg.length); if (Rg.length) { gl.uniform4fv(u('Y'), Rg.flatMap(r => [0, 1, 2, 3].map(k => r.y[k] == null ? -9 : r.y[k] / 100))); gl.uniform4fv(u('B'), Rg.flatMap((r, i) => [1, 3, 5].map(k => parseInt(r.c.slice(k, k + 2), 16) / 255 * (r.son ? 1 - this.jour : 1)).concat(this.O[i]))); } gl.drawArrays(gl.TRIANGLES, 0, 3);
   },
   /* V la vue, L la lanterne, P sa force, J le jour (0 nuit, 1 allumé), O d'où part le jour, Z et A les secrets déjà éclairés,
      G un reflet et la fête du vieux code, E la nuit de cette pièce : clarté générale, seuil à partir duquel une lumière reste allumée,
-     N, Y et B les regards : combien, où sont leurs deux yeux, leur couleur et s'ils sont ouverts */
+     N, Y et B les regards : combien, où sont leurs deux yeux, leur couleur et s'ils sont ouverts, X la bouche de l'invité : où, sa taille, s'il mâche */
   SHADER: `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D I;uniform vec4 V,G,Z[5],Y[9],B[9];uniform int N;uniform vec2 R,L,O,E;uniform float T,P,J,Q,A[5];
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D I;uniform vec4 V,G,X,Z[5],Y[9],B[9];uniform int N;uniform vec2 R,L,O,E;uniform float T,P,J,Q,A[5];
 float h2(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 float lu(vec3 c){return dot(c,vec3(.3,.59,.11));}
 float grain(vec2 p,float e,float w,float s){p*=e;p.y+=T*.10;vec2 i=floor(p),q=fract(p)-.5;float r=h2(i+s);vec2 d=vec2(h2(i+s+3.1),h2(i+s+7.7))-.5;float l=length(q-d*.6+vec2(sin(T*.5+r*40.)*.12,cos(T*.4+r*30.)*.08));return smoothstep(w,0.,l)*step(.5,r)*(.4+.6*sin(T*(.6+r)+r*50.));}
 void main(){
  vec2 as=vec2(1.7778,1.),p=V.xy+v*V.zw,mo=L-.5;p=mix(p,p-mo*vec2(.012,.007)*(smoothstep(.3,1.,p.y)-.45),step(1.5,Q));p=clamp(p,.001,.999);
+ if(X.w>0.){vec2 q=(p-X.xy)*as/X.z;float w=exp(-dot(q,q))*smoothstep(-.55,-.25,q.y)*X.w;p-=vec2(.055*sin(T*9.),.055*(1.-cos(T*9.)))*w*X.z/as;}
  vec3 c=texture(I,p).rgb;float l=lu(c);vec2 d=(L-p)*as;float r=length(d);
  vec3 n=vec3(0,0,1);if(Q>1.5){vec2 e=vec2(1.3/1536.,1.3/864.);float a=lu(texture(I,p+vec2(e.x,0.)).rgb)-lu(texture(I,p-vec2(e.x,0.)).rgb),b=lu(texture(I,p+vec2(0.,e.y)).rgb)-lu(texture(I,p-vec2(0.,e.y)).rgb);n=normalize(vec3(-a*2.6,-b*2.6,1.));}
  vec3 dir=normalize(vec3(d,.20));float di=clamp(dot(n,dir)*1.25,0.,1.6),sp=pow(max(0.,dot(n,normalize(dir+vec3(0,0,1.)))),42.);
@@ -2363,6 +2402,137 @@ void main(){
 };
 $('visite').addEventListener('close', () => { Visite.arreter(); clearInterval(Voix.m); Voix.finir = null; const n = Visite.n; Visite.n = 0; Visite.vue = Visite.cv = null; if (Visite.gl) { const x = Visite.gl.getExtension('WEBGL_lose_context'); Visite.gl = null; x && x.loseContext(); } $('visite').innerHTML = ''; if (Jeu.n === n) Visite.carte(n); });
 $('visite').addEventListener('keydown', e => Visite.clavier(e));
+
+/* ---------- Xinxing, l'invité de la porte Harry Styles ----------
+   Un macaque refait par nous (images dans portes/img : concert-xinxing et concert-xinxing-traits). Il mange sa salade et te regarde. Rien de plus.
+   Sur la page de l'énigme, il se rapproche à chaque serrure. Sur le mur d'Amélie, il s'est installé dans sa vitrine vide.
+   Il ne gêne jamais : il est derrière la page, ne prend aucun clic à un bouton, et s'en va un moment si on insiste. */
+const XIN = { L: 768, H: 980, NB: 8, bouche: [257, 241, 250, 190], yeux: [300, 144, 150, 52], feuille: [376, 274, 68, 52], dep: [[0, 0], [2.6, .8], [3.6, 2.6], [2.6, 4.5], [0, 5.3], [-2.6, 4.5], [-3.6, 2.6], [-2.6, .8]] };
+const XIN_MOTS = {
+  arrive: ['Tout le monde regarde la scène. Sauf lui, en bas à droite.', 'Dis… il était déjà aussi près tout à l’heure ?', 'Il est venu au premier rang. Je crois qu’il est là pour toi.'],
+  porte: ['C’est Xinxing. Il a payé sa place en salade.', 'Ne le fixe pas. Il gagne à chaque fois.', 'Il demande si Harry chante bientôt. Il a tout son temps.', 'Bon, je lui demande de sortir. Il va revenir, hein.'],
+  vitrine: ['Il est arrivé avant toi. Il dit que c’est sa vitrine.', 'Gagne un cadeau, et il devra bien se pousser.', 'D’accord, il s’en va. Pour l’instant.']
+};
+const Xinxing = {
+  images: null, page: null, vitrine: null, vus: new Set(), souris: { x: 0, y: 0, t: -9e9 }, raf: 0, avant: 0,
+  charger() { return this.images = this.images || Promise.all(['concert-xinxing', 'concert-xinxing-traits'].map(n => Visite.image(n))).then(l => l.every(Boolean) ? l : (this.images = null)); },
+  // Un Xinxing : sa toile, ce qu'on voit de lui (haut : 0 caché, 1 sorti), son humeur
+  naitre(classe, o) {
+    const cv = document.createElement('canvas'); cv.className = 'xin ' + classe; cv.setAttribute('aria-hidden', 'true');
+    const x = { cv, haut: 0, but: 0, attend: 1, T: Math.random() * 9, phase: 0, mache: 0, mange: 0, bouchees: 0, repos: 0, clin: 3, ferme: 0, oeil: 0, fige: 0, clics: 0, nuit: .35, image: '', ...o }; this.charger().then(l => { x.im = l; }); this.tourner(); return x;
+  },
+
+  /* La page de l'énigme : s est la serrure en cours (1 à 3) */
+  porte(n, s) {
+    if (n !== 1) return this.partir(); const p = this.page || (this.page = this.naitre('salle', { attend: s === 1 ? 7 : 2.6, mots: 'porte' })), large = innerWidth >= 1000;
+    if (p.s !== s) { p.s = s; p.nuit = [.62, .34, .1][s - 1]; if (p.haut > .02) { p.but = 0; p.attend = 3.4; } } this.placer(large);
+  },
+  placer(large = innerWidth >= 1000) { const p = this.page; if (!p) return; const chez = $(large ? 'porte' : 'scene'); if (p.cv.parentNode !== chez || !large && chez.lastElementChild !== p.cv) chez.append(p.cv); p.cv.dataset.s = p.s; p.cv.classList.toggle('flot', !large); },
+  partir() { if (this.page) { this.page.cv.remove(); this.page = null; } },
+  parler(x) {
+    const s = x.s; if (x !== this.page || this.vus.has(s) || !$('jeu')) return; this.vus.add(s); if (!CALME) { Son.note(70, 1.6, 'sine', .05, 0, .3, 58); this.croque(.5); } setTimeout(() => { if (this.page === x && x.s === s && $('jeu') && Jeu.joue && !$('visite').open && !$('fouille').open && !($('souffle') && $('souffle').classList.contains('la'))) Jeu.souffler(innerWidth >= 1000 || s > 1 ? XIN_MOTS.arrive[s - 1] : 'Tout le monde regarde la scène. Sauf lui, tout en bas de la page.'); }, 900);
+  },
+
+  /* Le mur d'Amélie : la niche où ira son cadeau */
+  mur() {
+    const moi = Carnet.moi, b = $('vit'); if (!moi || moi.j !== 0 || !b || Carnet.cadeauDe(0)) { if (this.vitrine) { this.vitrine.cv.remove(); this.vitrine = null; } return; }
+    const v = this.vitrine || (this.vitrine = this.naitre('niche-x', { attend: 6, mots: 'vitrine', nuit: .22 })), N = b.querySelector('.niche'); if (v.cv.parentNode !== N) { N.append(v.cv); b.disabled = false; }
+    b.querySelector('small').textContent = v.but && v.haut > .5 ? 'Vide. Enfin, presque.' : 'Ta vitrine est vide';
+  },
+
+  /* On le touche : il arrête de mâcher, te fixe, et Mehdi commente */
+  toucher(x) {
+    if (!x || x.haut < .35 || !x.im) return false; const L = XIN_MOTS[x.mots], t = L[x.clics % L.length]; x.fige = 2.2; x.ferme = 0; x.clin = 3; this.croque(1); if (x === this.page) Jeu.souffler(t); else if ($('ditmur')) Voix.ecrire($('ditmur'), $('mur').querySelector('.portrait'), t);
+    if (++x.clics % L.length === 0) { x.but = 0; x.attend = 26; } return true;
+  },
+  dans(x, e) { if (!x || !x.cv.isConnected) return false; const r = x.cv.getBoundingClientRect(); return e.clientX > r.left + r.width * .1 && e.clientX < r.right - r.width * .1 && e.clientY > r.bottom - r.height * x.haut && e.clientY < r.bottom; },
+  croque(v = 1) { for (let i = 0; i < 3; i++) { Son.souffle(.045, .05 * v, 1500 + i * 500, i * .12, 'bandpass'); Son.souffle(.02, .035 * v, 4200, i * .12 + .015); } },
+
+  tourner() { if (!this.raf) { this.avant = 0; this.raf = requestAnimationFrame(t => this.boucle(t)); } },
+  boucle(t) {
+    this.raf = 0; const l = [this.page, this.vitrine].filter(Boolean); if (!l.length) return; this.raf = requestAnimationFrame(q => this.boucle(q)); if (t - this.avant < 40) return; const dt = Math.min(.1, (t - (this.avant || t - 40)) / 1000); this.avant = t; if (document.hidden || $('visite').open || $('fouille').open) return;
+    for (const x of l) if (x.im && x.cv.isConnected && x.cv.clientWidth) { this.vivre(x, dt); this.dessiner(x); }
+  },
+  vivre(x, dt) {
+    x.T += dt; if ((x.attend -= dt) < 0 && !x.but) { x.but = 1; this.parler(x); setTimeout(() => x === this.vitrine && this.mur(), 1800); } if (x === this.vitrine && !x.but && x.dit) this.mur(); x.dit = x.but;
+    if (CALME) { x.haut = x.but; return; } x.haut += clamp(x.but - x.haut, -dt * .9, dt * .42);
+    // mâcher, faire une pause, avaler la feuille petit à petit ; quand il n'y en a plus, il se baisse pour en reprendre une
+    if (x.fige > 0) { x.fige -= dt; x.mache = 0; x.phase = lerp(x.phase, Math.round(x.phase / XIN.NB) * XIN.NB, .3); } else if (x.repos > 0) { x.repos -= dt; if (x.repos <= 0) { x.mache = 5 + Math.random() * 6; if (x.mange >= 1) { x.mange = 0; if (x === this.page && x.haut > .9 && !$('visite').open) this.croque(.35); } } }
+    else { x.phase += dt * 13.5; x.mange = Math.min(1, x.mange + dt * .062); if ((x.mache -= dt) < 0) { x.repos = .7 + Math.random() * 1.6; x.phase = 0; } } x.plonge = lerp(x.plonge || 0, x.mange >= 1 && x.repos > 0 ? 1 : 0, 1 - Math.exp(-dt * 5));
+    if ((x.clin -= dt) < 0) { x.clin = 3.5 + Math.random() * 5; x.ferme = .3; } x.ferme -= dt;
+    // il suit la souris des yeux ; quand elle s'arrête, il te regarde, toi
+    const s = this.souris, r = x.cv.getBoundingClientRect(), d = performance.now() - s.t < 2600 && x.fige <= 0 ? clamp((s.x - (r.left + r.width * .49)) / (innerWidth * .3), -1, 1) : 0; x.oeil = lerp(x.oeil, d, 1 - Math.exp(-dt * 7));
+  },
+  dessiner(x) {
+    const { cv, im: [corps, traits] } = x, k = Math.min(devicePixelRatio || 1, 2), W = Math.round(cv.clientWidth * k), H = Math.round(cv.clientHeight * k); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } const c = cv.getContext('2d'), e = W / XIN.L, m = x.haut * x.haut * (3 - 2 * x.haut); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); if (m < .005) return;
+    const pli = CALME ? 0 : 1, y = Math.max(0, H - XIN.H * e) + (1 - m) * H * 1.02 + (x.plonge || 0) * H * .13 + pli * Math.sin(x.T * 1.3) * 1.5 * e; c.translate(W / 2, H * 1.1); c.rotate(pli * (Math.sin(x.T * .55) * .011 + x.oeil * .018)); c.translate(-W / 2, y - H * 1.1); c.scale(e, e); c.imageSmoothingQuality = 'high'; c.drawImage(corps, 0, 0, XIN.L, corps.naturalHeight * XIN.L / corps.naturalWidth);
+    const i = ((Math.round(x.phase) % XIN.NB) + XIN.NB) % XIN.NB, [bx, by, bw, bh] = XIN.bouche; if (i) c.drawImage(traits, i % 4 * bw, (i >> 2) * bh, bw, bh, bx, by, bw, bh);
+    const [ex, ey, ew, eh] = XIN.yeux, o = x.ferme > .2 || x.ferme > 0 && x.ferme < .08 ? 5 : x.ferme > 0 ? 6 : clamp(Math.round(x.oeil * 2) + 2, 0, 4); if (o !== 2) c.drawImage(traits, o % 6 * ew, bh * 2 + (o / 6 | 0) * eh, ew, eh, ex, ey, ew, eh);
+    // la feuille qui dépasse : elle bouge avec la mâchoire et rentre peu à peu
+    if (x.mange < 1) { const [fx, fy, fw, fh] = XIN.feuille, [dx, dy] = XIN.dep[i]; c.save(); c.beginPath(); c.rect(fx - 20, fy + 5, 130, 120); c.clip(); c.translate(fx + 18 + dx * .8 - x.mange * fh * .62, fy + 6 + dy * .55 - x.mange * fh * 1.02); c.rotate(pli * (dx * .028 + Math.sin(x.T * 2.1) * .03)); c.drawImage(traits, ew + 10, bh * 2 + eh, fw, fh, -18, -6, fw, fh); c.restore(); }
+    // la lumière de la salle : le bas reste dans l'ombre, un projecteur rose passe
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-atop'; const g = c.createLinearGradient(0, H * .3, 0, H); g.addColorStop(0, `rgba(26,6,30,${x.nuit})`); g.addColorStop(1, `rgba(16,4,20,${Math.min(.94, x.nuit + .52)})`); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    if (pli) { const a = .5 + .5 * Math.sin(x.T * .8), l = c.createRadialGradient(W * (.2 + a * .6), H * .1, 0, W * (.2 + a * .6), H * .1, W * .7); l.addColorStop(0, `rgba(255,120,190,${.20 * (1 - x.nuit * .7)})`); l.addColorStop(1, 'rgba(255,90,170,0)'); c.fillStyle = l; c.fillRect(0, 0, W, H); }
+    // de loin, on voit surtout ses yeux
+    if (x.nuit > .5 && x.ferme <= 0) { c.globalCompositeOperation = 'lighter'; for (const [px, py] of [[338, 170], [412, 168]]) { const X = (px + x.oeil * 5) * e, Y = py * e + y, r = 24 * e; c.fillStyle = halo(c, X, Y, 0, r, 'rgba(255,196,96,.85)', 'rgba(255,150,40,.28)', 'rgba(255,120,20,0)'); c.fillRect(X - r, Y - r, r * 2, r * 2); } } c.globalCompositeOperation = 'source-over';
+  }
+};
+addEventListener('pointermove', e => { Xinxing.souris = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
+addEventListener('pointerdown', e => { Xinxing.souris = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
+document.addEventListener('click', e => { const x = Xinxing; if (e.target.closest && !e.target.closest('button,a,input,textarea,summary,dialog,.toile,.console,#souffle,#ouverture') && x.dans(x.page, e)) x.toucher(x.page); });
+addEventListener('resize', () => Xinxing.placer());
+
+/* ---------- Le film d'entrée : « Un mot du PDG de Noël » ----------
+   Un petit cinéma devant le jeu. Montré une fois par appareil, avant tout le reste, puis à la demande avec « Revoir la vidéo ».
+   Il faut toucher l'écran pour le lancer : sans ça, les navigateurs coupent le son. S'il ne se charge pas, on entre dans le jeu, sans attendre. */
+const FILM = {
+  fichier: 'film/pdg-de-noel.mp4',
+  // Ce qui est dit, et quand (en secondes)
+  paroles: [[3.35, 4.75, 'Onze portes.'], [4.8, 6.15, 'Un seul cadeau chacun.'], [6.3, 8, 'Bonne chance.']]
+};
+const Film = {
+  z: null, v: null, suite: null, phase: '',
+  vu() { return lire(cle('cabinet-film'), false); },
+  // Avant le jeu : « suite » installe le premier écran derrière le rideau
+  entree(suite) { if (this.vu() || !document.createElement('video').canPlayType) return suite(); this.monter(suite); },
+  revoir() { this.monter(null); this.lancer(); },
+  quand() {
+    if (BETA) return 'La répétition est ouverte'; if (Carnet.ouvert()) return 'C’est parti !'; const d = Carnet.etat.depart; if (!d) return 'Entrez, entrez';
+    const e = enClair(d), jour = t => new Date(t).toDateString(); return jour(d) === jour(Carnet.maintenant()) ? `${new Date(d).getHours() >= 18 ? 'Ce soir' : 'Aujourd’hui'} à ${e.h}` : e.tout[0].toUpperCase() + e.tout.slice(1);
+  },
+  monter(suite) {
+    if (this.z) return; this.suite = suite; const z = this.z = document.createElement('div'); z.id = 'film'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', 'Vidéo : un mot du PDG de Noël');
+    const tete = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-9-15a9 10 0 0 1 18 0c0 5-3 9-4 11 9 2 13 6 14 14h-38c1-8 5-12 14-14-1-2-4-6-4-11Z"/><path d="M-24 40V13q0-9 9-9h30q9 0 9 9v27Z"/></g>`;
+    z.innerHTML = `<div class="drap"><video playsinline preload="auto" src="${FILM.fichier}" aria-label="Mehdi, casquette Claude et veste noire, assis à son bureau de PDG de Noël. Il dit : ${FILM.paroles.map(p => p[2]).join(' ')} Puis il se lève : il est en short."></video></div><p class="dit" aria-hidden="true"></p>
+      <svg class="salle" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => tete(39 + k * 78, 62, 1.15)).join('')}<g class="pres">${[0, 1, 2, 3, 4, 5].map(k => tete(k * 78, 104, 1.45)).join('')}</g></svg>
+      <div class="rideau g"></div><div class="rideau d"></div><div class="fronton" aria-hidden="true"></div>
+      <div class="affiche"><p class="sur"></p><h2></h2><p class="sous"></p><div class="rangee"><button type="button" class="btn" data-f="go"></button></div></div>
+      <div class="gestes">${btnSon()}<button type="button" class="lien" data-f="passer">Passer</button></div>`;
+    const v = this.v = z.querySelector('video'); this.dit = z.querySelector('.dit');
+    z.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (e.target.closest('[data-son]')) return setTimeout(() => { v.muted = Son.muet; }); if (b) { Son.ac(); return b.dataset.f === 'passer' ? this.ouvrir() : this.phase === 'fin' ? this.ouvrir() : this.lancer(); } if (this.phase === 'film') v.paused ? v.play().catch(() => {}) : v.pause(); });
+    for (const t of ['wheel', 'touchmove']) z.addEventListener(t, e => e.preventDefault(), { passive: false });
+    this.touche = e => { if (e.key === 'Escape') { e.preventDefault(); this.ouvrir(); } }; addEventListener('keydown', this.touche);
+    v.addEventListener('playing', () => { if (this.phase === 'charge') this.passer('film'); z.classList.remove('arret'); }); v.addEventListener('pause', () => { if (this.phase === 'film' && !v.ended) z.classList.add('arret'); });
+    v.addEventListener('ended', () => this.fin()); v.addEventListener('error', () => { if (this.phase === 'charge' || this.phase === 'film') this.ouvrir(); else this.rate = true; });
+    if (!suite) $('mur').inert = true; document.body.append(z); this.ecrire('Le Cabinet des Onze présente', 'Un mot du PDG de Noël', 'Dix secondes, et c’est mieux avec le son.', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500Z" fill="currentColor"/></svg>Lancer la vidéo'); this.passer('attente'); z.querySelector('.btn').focus({ preventScroll: true });
+  },
+  passer(p) { this.z.classList.remove(this.phase || 'x'); this.phase = p; this.z.classList.add(p); },
+  ecrire(sur, titre, sous, btn) { const a = this.z.querySelector('.affiche'); a.children[0].textContent = sur; a.children[1].textContent = titre; a.children[2].textContent = sous; a.querySelector('.btn').innerHTML = btn; },
+  lancer() {
+    if (this.phase !== 'attente') return; if (this.rate) return this.ouvrir(); const v = this.v; this.passer('charge'); this.z.querySelector('.btn').textContent = 'Un instant…'; v.muted = Son.muet; v.volume = 1; Son.souffle(1.1, .05, 700, 0, 'lowpass');
+    // Son refusé par le navigateur : on joue sans. Tout autre refus : on entre dans le jeu.
+    const p = v.play(); p && p.catch(e => { if (e.name === 'NotAllowedError' && !v.muted) { v.muted = true; v.play().catch(() => this.ouvrir()); } else if (e.name !== 'AbortError') this.ouvrir(); });
+    let t = -1, fige = 0; clearInterval(this.garde); this.garde = setInterval(() => { if (v.paused && this.phase === 'film') return; fige = v.currentTime === t ? fige + 1 : 0; t = v.currentTime; if (fige >= 16) this.ouvrir(); }, 500); // huit secondes sans une image : le réseau ne suit pas
+    const suivre = () => { if (this.v !== v || this.phase === 'fin' || this.phase === 'ouvre') return; const s = v.currentTime, m = FILM.paroles.find(q => s >= q[0] && s < q[1]), x = m ? m[2] : ''; if (this.dit.textContent !== x) this.dit.textContent = x; requestAnimationFrame(suivre); }; suivre();
+  },
+  // Le rideau se referme sur le titre, puis se rouvre sur le jeu
+  fin() { if (this.phase !== 'film' && this.phase !== 'charge') return; clearInterval(this.garde); this.dit.textContent = ''; this.ecrire('', 'Le Noël des Onze', this.quand(), this.suite ? 'Entrer' : 'Retour au jeu'); this.passer('fin'); Son.souffle(1, .05, 700, 0, 'lowpass'); this.z.querySelector('.btn').focus({ preventScroll: true }); this.minute = setTimeout(() => this.ouvrir(), 6000); },
+  ouvrir() {
+    if (!this.z || this.phase === 'ouvre') return; clearTimeout(this.minute); clearInterval(this.garde); ecrire(cle('cabinet-film'), true); const z = this.z, ferme = this.phase !== 'film'; this.dit.textContent = ''; this.v.pause(); this.passer('ouvre'); removeEventListener('keydown', this.touche); $('mur').inert = false;
+    const suite = this.suite; this.suite = null; if (suite) suite(); else $('rfilm') && $('rfilm').focus({ preventScroll: true }); Son.souffle(1.1, .05, 700, 0, 'lowpass'); setTimeout(() => { z.style.pointerEvents = 'none'; }, 500); // un double appui sur « Entrer » ne doit rien toucher derrière
+    setTimeout(() => { z.remove(); if (this.z === z) { this.v.removeAttribute('src'); this.v.load(); this.z = this.v = null; this.phase = ''; this.rate = false; } }, ferme && !CALME ? 1500 : 600);
+  }
+};
 
 /* ---------- Mehdi, en pixels ---------- */
 const MEHDI = (() => {
@@ -2496,9 +2666,9 @@ const Jeu = {
     this.montrer('mur'); const m = $('mur'), moi = Carnet.moi;
     m.innerHTML = `${onglets()}<header><div class="titre"><h1>Le Cabinet des Onze</h1><p id="etat"></p></div><button type="button" class="rond" id="aide" aria-label="Comment on joue" title="Comment on joue">?</button>${btnSon()}</header><div id="cote">${bulle('ditmur')}${BETA ? '<div id="atelier"></div>' : ''}<div id="attente" hidden></div><a id="apres" hidden></a><section id="chasse" hidden></section><div id="curio" hidden></div><p class="bareme">${[1, 2, 3].map(n => `<span>${etoiles(n)} ${['', 'petit', 'beau', 'gros cadeau'][n]}</span>`).join('')}</p></div><div id="portes"></div>
       <section class="bas"><div><h2>Derniers cadeaux partis</h2><ul id="fil"></ul></div><div><h2>Pour s’échauffer, sans cadeau à la clé</h2><div class="autres">${CONFIG.autres.map(a => `<a href="${esc(a.url)}${BETA && a.url.endsWith('bataille/') ? '?beta' : ''}"><img src="${esc(a.image)}" alt="" loading="lazy"><span><b>${esc(a.titre)}</b>${esc(a.texte)}</span></a>`).join('')}</div></div></section>
-      <footer><button type="button" class="lien" id="chg">${moi ? 'Changer de joueur' : 'Entrer dans la partie'}</button>${BETA ? '' : '<button type="button" class="lien" id="mjb">Maître du jeu</button>'}</footer>`;
+      <footer><button type="button" class="lien" id="chg">${moi ? 'Changer de joueur' : 'Entrer dans la partie'}</button>${BETA ? '' : '<button type="button" class="lien" id="mjb">Maître du jeu</button>'}<button type="button" class="lien" id="rfilm">Revoir la vidéo</button></footer>`;
     m.querySelectorAll('.autres img').forEach(i => i.addEventListener('error', () => i.remove()));
-    $('chg').addEventListener('click', () => { Son.clic(); Carnet.sortir(); this.seuil(); }); $('mjb') && $('mjb').addEventListener('click', () => MJ.ouvrir()); $('aide').addEventListener('click', () => { Son.clic(); this.aide(); }); this.dessinerMur();
+    $('chg').addEventListener('click', () => { Son.clic(); Carnet.sortir(); this.seuil(); }); $('mjb') && $('mjb').addEventListener('click', () => MJ.ouvrir()); $('aide').addEventListener('click', () => { Son.clic(); this.aide(); }); $('rfilm').addEventListener('click', () => Film.revoir()); this.dessinerMur();
     const r = NP - Object.keys(Carnet.etat.prises).length, g = moi && Carnet.cadeauDe(moi.j); setTimeout(() => { if (!$('mur').hidden && $('ditmur')) Voix.ecrire($('ditmur'), m.querySelector('.portrait'), !moi ? 'Regarde autant que tu veux. Pour jouer, il faudra me dire ton prénom.' : !Carnet.ouvert() ? 'Tu es en avance, j’aime ça. Tout le monde partira en même temps.' : g ? 'Tu as ton cadeau. Les autres portes, c’est pour le plaisir.' : r === NP ? BETA ? 'Touche une porte pour commencer. Ici, tu peux toutes les ouvrir.' : 'Touche une porte pour commencer. Le premier qui l’ouvre garde son cadeau.' : r ? `Plus que ${r} porte${r > 1 ? 's' : ''}. Je dis ça, je ne dis rien.` : 'Tout est parti. Joyeux Noël ! Et maintenant, à la bataille.'); }, 250);
   },
   dessinerMur() {
@@ -2506,13 +2676,13 @@ const Jeu = {
     $('etat').innerHTML = `<i class="voyant ${!Carnet.enLigne ? 'essai' : Carnet.lien ? 'ok' : 'non'}"></i>${BETA ? 'Bêta test, sur cet appareil seulement' : !Carnet.enLigne ? 'Mode essai, sur cet appareil seulement' : Carnet.lien ? 'En direct' : 'Connexion…'} · ${!ouvert ? 'portes fermées' : r ? `${r} cadeau${r > 1 ? 'x' : ''} à prendre` : 'toutes les portes sont ouvertes'}`;
     const html = CONFIG.portes.map((p, k) => { const n = k + 1, pr = Carnet.prise(n), dev = pr ? [] : Carnet.devant(n), su = !pr && !mien && moi && moi.resolu[n]; return `<button type="button" class="p${pr ? ' ouverte' : ''}" data-n="${n}" aria-label="Porte ${n}, ${esc(p.theme)}, ${pr ? 'ouverte par ' + esc(Carnet.nom(pr.j)) : NIVEAU[p.etoiles] + ', ' + LOT[p.etoiles]}">${porteSVG(p, n, !!pr)}${Chasse.cachee(n) ? `<em class="cache${Chasse.trouvee(n) ? ' ok' : ''}" title="${Chasse.trouvee(n) ? 'Photo trouvée' : 'Une photo est cachée ici'}">${APPAREIL}</em>` : ''}<b>${esc(p.theme)}</b><small>${pr ? esc(Carnet.nom(pr.j)) + ', ' + heure(pr.t) : su ? 'Résolue, à ouvrir' : testees[n] ? 'Testée' : !mien && moi && moi.serrure[n] ? `${moi.serrure[n]} serrure${moi.serrure[n] > 1 ? 's' : ''} sur ${Chasse.serrures()}` : dev.length ? `<i></i>${dev.length === 1 ? esc(dev[0]) + ' est devant' : dev.length + ' joueurs devant'}` : NIVEAU[p.etoiles]}</small></button>`; }).join('')
       + (moi ? `<button type="button" class="p vitrine${mien ? ' pleine' : ''}" id="vit" ${mien ? '' : 'disabled'}><span class="niche">${mien ? `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="9" y="26" width="42" height="28" rx="2" fill="${CONFIG.portes[mien - 1].laque}"/><rect x="6" y="18" width="48" height="11" rx="2" fill="${CONFIG.portes[mien - 1].laque}" stroke="rgba(255,255,255,.2)"/><path d="M26 18h8v36h-8Z" fill="${CONFIG.portes[mien - 1].accent}"/><path d="M30 18C24 4 10 6 14 14c2 4 10 4 16 4s14 0 16-4c4-8-10-10-16 4Z" fill="none" stroke="${CONFIG.portes[mien - 1].accent}" stroke-width="3.400"/></svg>` : '<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="56" rx="24" ry="4" fill="rgba(0,0,0,.4)"/><path d="M20 30h20v24H20Z" fill="#8a6a33"/><path d="M20 30h7v24h-7Z" fill="#d9b36c"/><path d="M14 23h32v7H14ZM12 50h36v6H12Z" fill="url(#laiton)"/><path d="M30 5v11M22 9l4 8M38 9l-4 8" stroke="#ffe3a3" stroke-width="1.600" stroke-linecap="round" opacity=".7"/></svg>'}</span><b>${esc(CONFIG.joueurs[moi.j].nom)}</b><small>${mien ? 'Revoir ton cadeau' : 'Ta vitrine est vide'}</small></button>` : '');
-    if (html !== this.dernier || !$('portes').firstChild) { this.dernier = html; $('portes').innerHTML = html; $('portes').querySelectorAll('[data-n]').forEach(b => { b.addEventListener('click', () => { Son.clic(); this.haut = scrollY; if (!Carnet.moi) return this.seuil(); this.ouvrirPorte(+b.dataset.n); }); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && Carnet.ouvert()) Fx.survol(b.querySelector('svg'), +b.dataset.n); }); }); const v = $('vit'); v && v.addEventListener('click', () => this.revoir(Carnet.cadeauDe(Carnet.moi.j))); }
+    if (html !== this.dernier || !$('portes').firstChild) { this.dernier = html; $('portes').innerHTML = html; $('portes').querySelectorAll('[data-n]').forEach(b => { b.addEventListener('click', () => { Son.clic(); this.haut = scrollY; if (!Carnet.moi) return this.seuil(); this.ouvrirPorte(+b.dataset.n); }); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && Carnet.ouvert()) Fx.survol(b.querySelector('svg'), +b.dataset.n); }); }); const v = $('vit'); v && v.addEventListener('click', () => { const g = Carnet.cadeauDe(Carnet.moi.j); g ? this.revoir(g) : Xinxing.toucher(Xinxing.vitrine); }); }
     this.dessinerChasse(); Visite.dessinerCarnet();
     // La suite de la soirée : la bataille de boules de neige
     const A = $('apres'); A.hidden = !ouvert || !!r && !mien; const suite = A.hidden ? '' : r ? ['Échauffe-toi en attendant les autres', `Encore ${r} cadeau${r > 1 ? 'x' : ''} à prendre, puis la bataille commence pour de vrai.`] : ['Tous les cadeaux sont partis. À la bataille !', 'Une bataille de boules de neige, tous en direct. Il y a un lot pour le champion.'];
     if (suite && A.dataset.r !== String(r)) { A.dataset.r = r; A.href = CONFIG.adresse + 'bataille/' + (BETA ? '?beta' : ''); A.className = r ? '' : 'fort'; A.innerHTML = `<img src="bataille/apercu.jpg" alt=""><span><b>${suite[0]}</b>${suite[1]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 6.500 7-6.500 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`; A.firstChild.addEventListener('error', e => e.target.remove()); }
     const L = Object.entries(Carnet.etat.prises).map(([c, p]) => ({ n: +c.slice(1), ...p })).sort((a, b) => b.t - a.t);
-    $('fil').innerHTML = L.length ? L.map(p => `<li><time>${heure(p.t)}</time><span><b>${esc(Carnet.nom(p.j))}</b> a ouvert «\u00a0${esc(CONFIG.portes[p.n - 1].theme)}\u00a0»</span></li>`).join('') : '<li class="vide">Aucun pour l’instant. Le premier aura l’embarras du choix.</li>';
+    Xinxing.mur(); $('fil').innerHTML = L.length ? L.map(p => `<li><time>${heure(p.t)}</time><span><b>${esc(Carnet.nom(p.j))}</b> a ouvert «\u00a0${esc(CONFIG.portes[p.n - 1].theme)}\u00a0»</span></li>`).join('') : '<li class="vide">Aucun pour l’instant. Le premier aura l’embarras du choix.</li>';
   },
 
   /* La chasse aux photos */
@@ -2562,7 +2732,7 @@ const Jeu = {
     this.plaisir = plaisir; const total = Chasse.serrures(), mien = Carnet.cadeauDe(moi.j); if (pr && !plaisir) return this.dejaPrise(sc, n, pr);
     if ((moi.serrure[n] || 0) >= total && !pr && !mien) moi.resolu[n] = 1; if (moi.resolu[n] && !pr && !mien) return this.proposer(n);
     if ((moi.serrure[n] || 0) >= total) { moi.serrure[n] = 0; moi.tirage[n] = (moi.tirage[n] || 0) + 1; for (const s of [1, 2, 3]) { delete moi.ind[n + '.' + s]; delete moi.tps[n + '.' + s]; } Carnet.garder(); } // on rejoue pour le plaisir : tout recommence
-    const s = (moi.serrure[n] || 0) + 1; sc.className = 'jouer'; sc.innerHTML = `<div id="serrures" class="serrures"></div><p class="texte">${esc(s === 1 ? p.texte : p.suite[s - 2])}</p><div id="jeu"></div><div id="indices"></div><p class="plus">${esc(CONFIG.narrateur.bonusTitre)}</p><div id="decor"></div><div id="fouiller"></div>`; this.cadenas(n); Visite.carte(n); this.boutonFouille(n); this.joue = true; this.monter(n);
+    const s = (moi.serrure[n] || 0) + 1; sc.className = 'jouer'; sc.innerHTML = `<div id="serrures" class="serrures"></div><p class="texte">${esc(s === 1 ? p.texte : p.suite[s - 2])}</p><div id="jeu"></div><div id="indices"></div><p class="plus">${esc(CONFIG.narrateur.bonusTitre)}</p><div id="decor"></div><div id="fouiller"></div>`; this.cadenas(n); Visite.carte(n); this.boutonFouille(n); this.joue = true; this.monter(n); Xinxing.porte(n, s);
     this.horloge = setInterval(() => { if (document.hidden || !this.joue || $('fouille').open) return; const k = n + '.' + s; moi.temps[n] = (moi.temps[n] || 0) + 1; moi.tps[k] = (moi.tps[k] || 0) + 1; if (moi.temps[n] % 5 === 0) Carnet.garder(); this.indices(n); }, 1000);
   },
   monter(n) {
@@ -2590,7 +2760,7 @@ const Jeu = {
     const t = Chasse.serrures(); if (s >= t) return this.reussi(n);
     this.demonter && this.demonter(); this.demonter = null; Son.verrou(); const r = t - s, sc = $('scene'); sc.className = '';
     sc.innerHTML = `<div class="panneau"><div class="grosse">${Array.from({ length: t }, (_, i) => `<i class="${i < s ? 'ok' : ''}${i === s - 1 ? ' neuve' : ''}">${CADENAS(i < s)}</i>`).join('')}</div><h2>${ORD[s]} serrure ouverte</h2><p>${r === 1 ? 'Plus qu’une. C’est la pire, évidemment.' : `Il en reste ${EN[r]}. Celle-ci n’était qu’un échauffement.`}</p></div>`;
-    bouton(rangee(sc.firstChild), 'Attaquer la suivante', () => this.ouvrirPorte(n, this.plaisir)).focus({ preventScroll: true }); this.poserFouille(n); $('porte').scrollTop = 0; scrollTo(0, 0); Fx.cadenas(sc.querySelector('.grosse'), n, s - 1, t);
+    bouton(rangee(sc.firstChild), 'Attaquer la suivante', () => this.ouvrirPorte(n, this.plaisir)).focus({ preventScroll: true }); this.poserFouille(n); Xinxing.placer(); $('porte').scrollTop = 0; scrollTo(0, 0); Fx.cadenas(sc.querySelector('.grosse'), n, s - 1, t);
   },
   indices(n) {
     const moi = Carnet.moi, el = $('indices'), s = (moi.serrure[n] || 0) + 1, k = n + '.' + s; if (!el || !this.d) return; const vus = moi.ind[k] || 0, reste = vus < 3 ? Math.max(0, ATTENTE[s - 1][vus] - (moi.tps[k] || 0)) : 0, jk = reste > 0 && Visite.joker(n), T = ENIGMES[n].indices(this.d), cle = [vus, reste > 0, jk, moi.tirage[n], s].join();
@@ -2599,7 +2769,7 @@ const Jeu = {
     if (this.attendait && !reste && vus < 3 && Visite.n === n && !Voix.finir) Visite.dire('Au fait, ton indice est prêt. Il t’attend à côté de l’énigme.'); this.attendait = reste > 0;
   },
   souffler(t) { let z = $('souffle'); if (!z) { z = document.createElement('div'); z.id = 'souffle'; z.innerHTML = bulle('ditp'); document.body.append(z); } z.classList.add('la'); Voix.ecrire($('ditp'), z.querySelector('.portrait'), t); clearTimeout(this.ts); this.ts = setTimeout(() => z.classList.remove('la'), 2600 + t.length * 45); },
-  fermer() { Fx.nettoyer(); this.joue = false; if ($('fouille').open) $('fouille').close(); if ($('visite').open) $('visite').close(); clearInterval(this.horloge); this.demonter && this.demonter(); this.demonter = null; this.n = null; const z = $('souffle'); z && z.classList.remove('la'); },
+  fermer() { Fx.nettoyer(); this.joue = false; if ($('fouille').open) $('fouille').close(); if ($('visite').open) $('visite').close(); clearInterval(this.horloge); this.demonter && this.demonter(); this.demonter = null; this.n = null; Xinxing.partir(); const z = $('souffle'); z && z.classList.remove('la'); },
   dejaPrise(sc, n, pr) {
     const moi = Carnet.moi, aMoi = pr.j === jid(moi.j); sc.innerHTML = `<div class="panneau"><div class="visu">${porteSVG(CONFIG.portes[n - 1], n, true)}</div><p>${aMoi ? 'C’est ta porte. Tu l’as ouverte' : `<b>${esc(Carnet.nom(pr.j))}</b> a ouvert cette porte`} à ${heure(pr.t)}.</p><h2 id="cdn"></h2><p id="cdd"></p><div id="cdo"></div></div>`;
     Carnet.cadeau(n).then(c => { if ($('cdn')) { $('cdn').textContent = c.n; $('cdd').textContent = c.d; dossier($('cdo'), n, c.a); } }); const R = rangee(sc.firstChild); bouton(R, 'Choisir une autre porte', () => this.mur()); bouton(R, 'Jouer quand même, pour le plaisir', () => this.ouvrirPorte(n, true), 'btn doux'); this.poserFouille(n);
@@ -2612,7 +2782,7 @@ const Jeu = {
   proposer(n) {
     this.demonter && this.demonter(); this.demonter = null; $('porte').scrollTop = 0; scrollTo(0, 0); const p = CONFIG.portes[n - 1]; $('scene').className = ''; $('scene').innerHTML = `<div class="panneau"><div class="visu tremble">${porteSVG(p, n, false)}</div><h2>${Chasse.serrures() > 1 ? 'Toutes les serrures ont cédé' : 'La serrure a cédé'}</h2><p>Il y a un ${LOT[p.etoiles]} derrière. Si tu ouvres, il est à toi, et ce sera le seul. Si tu attends, quelqu’un d’autre peut le prendre.</p></div>`;
     const R = rangee($('scene').firstChild), b = bouton(R, 'Ouvrir la porte', async () => { b.disabled = true; b.textContent = 'La porte s’ouvre…'; const r = await Carnet.prendre(n); if (r === 'ok') return this.fete(n); b.disabled = false; b.textContent = r === 'reseau' ? 'Réessayer' : 'Ouvrir la porte';
-      if (r === 'pris') { Son.erreur(); const pr = Carnet.prise(n); this.ouvrirPorte(n); this.souffler(`Trop tard, à un cheveu ! ${Carnet.nom(pr.j)} vient de l’ouvrir.`); } else if (r === 'deja') { this.mur(); } else if (r === 'ferme') { this.mur(); this.patience(); } else if (r === 'qui') { this.inconnu(); } else this.souffler('Pas de réseau. Ta réussite est gardée, réessaie dans un instant.'); }); bouton(R, 'Garder ma chance pour une autre', () => this.mur(), 'btn doux'); Son.verrou(); this.poserFouille(n); if (BETA) Beta.noter($('scene').firstChild, n); Fx.porteQuiTremble($('scene').querySelector('.visu'), n);
+      if (r === 'pris') { Son.erreur(); const pr = Carnet.prise(n); this.ouvrirPorte(n); this.souffler(`Trop tard, à un cheveu ! ${Carnet.nom(pr.j)} vient de l’ouvrir.`); } else if (r === 'deja') { this.mur(); } else if (r === 'ferme') { this.mur(); this.patience(); } else if (r === 'qui') { this.inconnu(); } else this.souffler('Pas de réseau. Ta réussite est gardée, réessaie dans un instant.'); }); bouton(R, 'Garder ma chance pour une autre', () => this.mur(), 'btn doux'); Son.verrou(); this.poserFouille(n); Xinxing.porte(n, 3); if (BETA) Beta.noter($('scene').firstChild, n); Fx.porteQuiTremble($('scene').querySelector('.visu'), n);
   },
   async fete(n) {
     const p = CONFIG.portes[n - 1], O = $('ouverture'); this.dansOuverture = true; const cadeau = Carnet.cadeau(n);
@@ -2737,13 +2907,14 @@ $('mj').addEventListener('change', async e => { const k = e.target.dataset.photo
 
 // Téléphone en veille ou page quittée : on n'est plus devant la porte. On y revient en la rallumant.
 document.addEventListener('visibilitychange', () => { if (Jeu.n && !$('porte').hidden) Carnet.etre(document.hidden ? 0 : Jeu.n); });
-const invite = () => { const m = decodeURIComponent(location.hash).match(/^#([^-]+)-([a-z0-9]{6})$/i); if (!m) return null; history.replaceState(null, '', location.pathname + location.search); const i = CONFIG.joueurs.findIndex(j => sansAccent(j.nom) === sansAccent(m[1])); return i < 0 ? null : { i, c: m[2] }; };
+const invite = garder => { const m = decodeURIComponent(location.hash).match(/^#([^-]+)-([a-z0-9]{6})$/i); if (!m) return null; if (!garder) history.replaceState(null, '', location.pathname + location.search); const i = CONFIG.joueurs.findIndex(j => sansAccent(j.nom) === sansAccent(m[1])); return i < 0 ? null : { i, c: m[2] }; };
 const ouvrirInvitation = v => Jeu.parLien(v.i, v.c);
 Fx.demarrer(); Ambiance.demarrer();
-Carnet.surChange = () => Jeu.maj(); Carnet.inconnu = () => Jeu.inconnu(); const arrivee = BETA ? null : invite(); if (arrivee) { const m = Carnet.moi; Carnet.moi = null; Carnet.demarrer(); Carnet.moi = m; } else Carnet.demarrer();
-if (arrivee) ouvrirInvitation(arrivee); else if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) { if (lire(cle('cabinet-regles-5'), false)) Jeu.mur(); else { Jeu.seuil(); Jeu.regles(Carnet.moi.j); } } else { Carnet.moi = null; Jeu.seuil(); }
+Carnet.surChange = () => Jeu.maj(); Carnet.inconnu = () => Jeu.inconnu(); const arrivee = BETA ? null : invite(true); if (arrivee) { const m = Carnet.moi; Carnet.moi = null; Carnet.demarrer(); Carnet.moi = m; } else Carnet.demarrer();
+// Le film d'abord, une fois par appareil. Le premier écran s'installe derrière le rideau. Le lien privé reste dans l'adresse jusque-là, pour survivre à une page rechargée.
+Film.entree(() => { if (arrivee) { invite(); ouvrirInvitation(arrivee); } else if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) { if (lire(cle('cabinet-regles-5'), false)) Jeu.mur(); else { Jeu.seuil(); Jeu.regles(Carnet.moi.j); } } else { Carnet.moi = null; Jeu.seuil(); } });
 addEventListener('resize', () => Jeu.ajuster());
-addEventListener('hashchange', () => { const v = BETA ? null : invite(); if (v) { Jeu.fermer(); ouvrirInvitation(v); } });
+addEventListener('hashchange', () => { const v = BETA ? null : invite(); if (!v) return; if (Film.suite) { Film.suite = () => ouvrirInvitation(v); return; } Jeu.fermer(); ouvrirInvitation(v); });
 setInterval(() => Jeu.tic(), 250); Chasse.demarrer(); if (BETA) Beta.demarrer();
 
 
