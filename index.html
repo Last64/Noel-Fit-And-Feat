@@ -281,6 +281,17 @@ dialog>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 14px}.code
 
 /* Le lot de consolation, sous les étoiles du mur */
 .lot-ami{margin-top:10px;text-align:center;font-size:16px;line-height:1.35;color:var(--papier);text-wrap:balance}.lot-ami b{color:var(--clair)}#cote>.lot-ami{order:3}
+
+/* Les mini-jeux : le jeu dans son cadre, et une étiquette posée dessus */
+.btn.mini{display:inline-flex;align-items:center;gap:10px;min-height:50px}.btn.mini svg{width:26px;flex:none;margin-top:-3px;color:#ffd36b}.btn.mini:not(:disabled){box-shadow:inset 0 0 0 2px #ffd36b,0 0 22px -4px #ffc65a88;color:#fff2cf;background:#0006}
+#fouille.mini .bulle{min-height:76px}#minijeu{position:relative;display:grid;justify-items:center}#fouille.mini #minijeu .toile{grid-area:1/1;margin:0 auto;width:100%;max-width:min(100%,calc((100vh - 208px)*.818));max-width:min(100%,calc((100dvh - 208px)*.818));min-width:0;border-radius:14px;box-shadow:0 0 0 2px var(--laiton),0 18px 34px -16px #000;outline:none;cursor:pointer}
+#minijeu .voile{grid-area:1/1;z-index:2;align-self:stretch;width:100%;max-width:min(100%,calc((100vh - 208px)*.818));max-width:min(100%,calc((100dvh - 208px)*.818));display:grid;place-items:center;padding:14px;border-radius:14px;background:radial-gradient(#0a0410b8,#0a041066);animation:apparait .25s both}
+#minijeu .etiq{width:min(330px,100%);text-align:center;color:var(--encre);background:linear-gradient(#fffaf0,#f1e3c6);border-radius:16px;padding:20px 18px 16px;box-shadow:0 0 0 2px var(--laiton),0 24px 40px -14px #000;animation:etiquette .38s cubic-bezier(.2,1.5,.4,1) both}
+#minijeu .etiq h3{margin:0 0 8px;font:400 29px/1.05 var(--titre);color:var(--vin)}#minijeu .etiq p{font:700 19px/1.28 var(--texte);text-wrap:balance}#minijeu .etiq small{display:block;margin-top:9px;font:600 15px/1.3 var(--ui);color:#7a4a3c}#minijeu .etiq .rangee{margin:15px 0 0;flex-direction:column;align-items:center;gap:4px}#minijeu .etiq .btn{min-width:210px}
+#minijeu .etiq .btn.doux{color:#5a1826;background:#0000;box-shadow:inset 0 0 0 1.5px #8b2030;margin-top:6px}#minijeu .etiq .lien{color:#7a2030}
+#minijeu .gain .etiq b{display:block;font:700 15px/1.3 var(--ui);color:#7a4a3c;margin-bottom:8px}#minijeu .gain .etiq q{display:block;quotes:none;background:#fff;border-radius:10px;padding:13px 14px;box-shadow:inset 0 0 0 1.5px #d9b36c;font-size:21px;line-height:1.25;text-align:left}
+@keyframes apparait{from{opacity:0}}@keyframes etiquette{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@media(prefers-reduced-motion:reduce){#minijeu .voile,#minijeu .etiq{animation:none}}
 </style>
 </head>
 <body>
@@ -358,7 +369,7 @@ const CONFIG = {
    ],
    [
     "Force les serrures",
-    "Il y en a {n} par porte, avec une énigme dans chacune. La première est gentille. Si tu bloques, un indice arrive."
+    "Il y en a {n} par porte, avec une énigme dans chacune. La première est gentille. Si tu bloques, joue à un mini-jeu : chaque victoire donne un indice."
    ],
    [
     "Garde le cadeau",
@@ -367,7 +378,7 @@ const CONFIG = {
   ],
   "uneSerrure": [
    "Force la serrure",
-   "C’est une énigme à manipuler. Si tu bloques, un indice arrive."
+   "C’est une énigme à manipuler. Si tu bloques, joue à un mini-jeu : chaque victoire donne un indice."
   ],
   "bonusTitre": "En bonus, jamais obligatoire",
   "bonusPhotos": [
@@ -376,7 +387,7 @@ const CONFIG = {
   ],
   "bonusDecor": [
    "Les secrets du décor",
-   "Cinq par pièce, à chercher à la lanterne. Trouve-les et tu gagnes un indice."
+   "Cinq par pièce, à chercher à la lanterne. Trouve-les tous et tu gagnes un joker : un indice sans mini-jeu."
   ],
   "bonusSalle": [
    "La salle Mehdi",
@@ -591,7 +602,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('G82Ag7co/jYGu9qsfOtwJiP+zb+hKqR9OK3Du3z4YGsw+sO1vHqoPA2uw6B8+3BjYOLX9q9h7TEb4tKsfPhkfyXkjPSEJNN9JKeWojX+JUIv4cz2jGbsOhrgmusJ5GAmIvlheK1tqDsN4uKgMapRZy22x6L5feY6SLLTpSnpbWNg/cO4vmf9LQe3mOsBpl4kFfjH9rpp+isN4tWoOO9kc2D8x6OhKP42DAEfpn6mJ8XAtsYVcHjtMRunxOkv/3cmLPeCtLZ9/DYZt9PpOO8lciG2wbm3e+czDeyUlHDRJ0olttK3umOoDw2hxek4/yVqNfjGv/skqgoG4sWhPeFgdGDz1vasZu1/Cq11ZyjvJWIltsC3q3rtLEiyxKYoSaxvLlULs6omqgJEmZSFOapmaSbw0LOtKOkvq2vEpn6mJ0IlttOjtmGoKxqr2Lgp73cqYPfUs7oo5ypIsdenL6pkaiP5zbr3KEvfSKHZpy/laGsl5IK3r23rfwWt0gr1+GRyKfnM+PtVpARKltfpOuNiczL/zLP5b0v2CazCrHzvayZz0oD6+1z9fwSjlqQz7savLP/Rs6okqDAG4tor3BNsazDky7u8KO0xSKXEqDLuJXYv49D2rWfhcUqfmpJ+zmBzOLbHuK16S/YNsZaoKapoczNVC7P7JKoKBqeWozP/d2iDP8f2GqioEh2u3qYp+WAmIeOCu7Bk4Tod4tKsL6pzbyX/zrq8e6gpB6vCvC7vdihiy46N+13mOkig16U97mAmgzaCtbFt/j4E4JrrCeRgJijz16S8KOw6SLLEpjHva2ck84KyuGb7fx2slqo55HF0JbZhf6h97SwcsNPnftcpXWLax/a6Z+45GqfC6S/lbGhg8sel+WRL9x6w07p+pidBL/vPt75tpH8Ko8OkOapgcmDxzrmqe6gvB7fE6TBohZ8o/9SzqyaqAkSZlIU5qmhvI+TNpbpn+DpIplRJxe99diz50Letbf0tSu6UiCrvZiYz94K0tssmKw3i0ivcE2pkM/PQoLh84TAG4tO9fP9rJifjy7K8KOw6G+Lfpy/vZnIl5Yz0hCTTfSSnlq4u62tiYPXNsL967StItsSgP+VxJGy05r+hKPg6BK3CrC+qYWNg+2F/q2HmMBvi07187mB1YPfLsaxh5DMNsZasMqpnZy30zaP3KtVzM+D6rHzpZGIl99f2vX2oDyyFlOV+x2BuJP+Corwo7DYao5alOftwYyy6grevbet/CqfXvD/lcHZg4tC5qSjsOkixw7os72t1JbiAi4Q='), (c, i) => c.charCodeAt(0) ^ [64,150,162,214,217,8,136,95,104,194,182,201,92,138,5,6][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('mOYX1XJiToPWAYy0/oOKgaDVWulkYBTI6BeVo/6Qmsyz0VTjeTAYid0Ulbj+k4rE48lAoGorXYTLWIS0/pCe2KbPG6JBbmPI9B3AureW3+WsylugSSxcj8pazPOLjJqBodL2LmgnGI7dWLS4s8KrwK6dUPQ8N1aPmAiFvauBl8Tj1lTuey1NmNcNzvODzqSDltNQoH8jSp7dWIOwuoee1OPXUPVkYk6D3LtJvvzO3WJDnVFDtTJdhMsdkvGtl42Br9wV4nM3TIPJDYXxuoff1aKdVu9yMVeG3VbCjPK53e2mnUXhfykYut0bk/G6l9/NttNR6T5uGr/WWJO5v4ma0+PYQaBpLF3K2hcjf6qH38WmnVfhbjBdmZgIkr6qIVbIrX6c5W9sGreUI8Kdu8KczqXbR+VoYlmae9GSvvzO3eWmnUT1cysYnsoRjqCrh42N49xD5X9iV5+YC4G/rcKezaDSWuwyYvtqmBuPv62NksymzxXhaidbytUXhBJ3kJ7VqtJbrj4fFLGaLIHxuIuY1LHUW+U8JftD2RaUtP6HkYHw+ResPhZNytQZwLyxhjwIr9RG5W9uGIXWWIwzXnuWzLPPXO15Yl2EmB+SsLCG39GsyEegaC1RxJolzIr8pprUu51Q7mgw+0PdC8Cwq8KS1LB+nOU+bhq/1h3Au7GXjc8AFFCg3+IYp80UiL6rkZqBosgV7XUuUY/NWIS0rcKJyKbUWex5MRic1xGUpKyHjI/h4BnbPhdWj5gagb2/hpqBAB0V43QnTovUWszzi4yagavYQPJ5YlyPmAiSvrOHkcCn2BXkfSxLys0WwLK7jIvTpp32KW03XZnMCoX//L/T+uHxUKB/LV6Myh2U8a2Nls/j2VDzPC77Qs4KhaL8zt3mrNBY4XsnFMraGZW8u8Ka1ePaWe9vMRia1w2S8bIAfzir1EPlbmwat5Qjwp27wpLIoM9a838tSI+YHAJRR4eH0a/SR+FoJ02YmlTCkKiHnIGw3BXic4GWnt1YhDNee5DDsNhH9n02UYXWWIWl/peRgaTIXOR5YlyPy1iJv62HnNWmzhuiQW5jyPQdwLasg5HF495a5nowXZ6YDJK4vY2Lg++fcelkYkiP1BeUtK3Cm8Tj0PYpbitWhctYhaX+hprS49xc52krVIbdC8C0sMKdwK7fWvUyYGXG41qstP6BnsWm3ECgeDcYuvw/wv38r5rJp9QV9HliXIPKGcC9u5OKxK+RFeFqJ1vK2h2BpL2NitHjyUfvbGJcj5gLlaKuh5HSppMX3UE='), (c, i) => c.charCodeAt(0) ^ [195,189,53,128,28,66,56,234,184,120,224,209,222,226,255,161][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Bêta test : la même page, avec ?beta ---------- */
 const BETA = !!CONFIG.beta || /[?&]beta\b/.test(location.search), cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
 if (BETA) {
@@ -612,6 +623,7 @@ const auHasard = a => a[Math.floor(Math.random() * a.length)];
 const CALME = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lire = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const fr = s => String(s).replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); // jamais de « : » tout seul en début de ligne
 const heure = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
 // Hasard rejouable : la même graine donne toujours la même énigme.
@@ -666,7 +678,7 @@ const Son = {
 };
 
 /* ---------- Une toile dessinée en continu, en unités de 360 de large ---------- */
-function toile(el, { h, dessin, bas, bouge, haut, nom }) {
+function toile(el, { h, dessin, bas, bouge, haut, nom, survol }) {
   const cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.className = 'toile'; cv.style.aspectRatio = `360/${h}`; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', nom || 'Énigme à manipuler au doigt'); el.append(cv);
   let k = 1, vif = true, avant = 0, t = 0;
   const mesurer = () => { const l = cv.clientWidth || 340, d = Math.min(2.5, devicePixelRatio || 1); cv.width = Math.round(l * d); cv.height = Math.round(l * h / 360 * d); k = cv.width / 360; };
@@ -674,7 +686,7 @@ function toile(el, { h, dessin, bas, bouge, haut, nom }) {
   const pt = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 360, y: (e.clientY - r.top) / r.height * h, t: performance.now() }; };
   const fx = Fx.ancre(cv); let doigt = null;
   cv.addEventListener('pointerdown', e => { if (doigt != null) return; e.preventDefault(); Fx.touche(fx, pt(e)); doigt = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {} Son.ac(); bas && bas(pt(e)); });
-  cv.addEventListener('pointermove', e => { if (e.pointerId === doigt && bouge) bouge(pt(e)); });
+  cv.addEventListener('pointermove', e => { if (bouge && (e.pointerId === doigt || survol && doigt == null)) bouge(pt(e)); });
   const fin = e => { if (e.pointerId !== doigt) return; doigt = null; haut && haut(pt(e)); };
   cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
   const boucle = n => {
@@ -1162,10 +1174,10 @@ const SIGNES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const auSort = (n, a = SIGNES) => { let s = ''; while (s.length < n) for (const x of crypto.getRandomValues(new Uint8Array(32))) if (x < 256 - 256 % a.length && s.length < n) s += a[x % a.length]; return s; };
 const propre = c => String(c).toUpperCase().replace(/[^A-Z0-9]/g, '');
 const datation = v => typeof v === 'number' ? (v > 1e12 ? v : 0) : v && typeof v === 'object' ? Object.values(v).reduce((a, x) => a || datation(x), 0) : 0;
-const vierge = () => ({ indices: {}, temps: {}, tirage: {}, resolu: {}, serrure: {}, ind: {}, tps: {}, photos: {}, vus: {}, joker: {} }); // ce qu'un joueur a fait depuis la dernière remise à zéro
+const vierge = () => ({ indices: {}, temps: {}, tirage: {}, resolu: {}, serrure: {}, ind: {}, tps: {}, photos: {}, vus: {}, joker: {}, mini: [] }); // ce qu'un joueur a fait depuis la dernière remise à zéro
 const Carnet = {
   enLigne: !!CONFIG.carnet && !BETA, url: String(CONFIG.carnet || '').split('?')[0].replace(/\/+$/, ''), suffixe: (String(CONFIG.carnet || '').match(/\?.*/) || [''])[0], etat: { prises: {}, gagnants: {}, inscrits: {}, ou: {}, salle: null, manche: 0, depart: 0 }, pret: false, lien: false, surChange: () => {}, inconnu: () => {},
-  // { j, h, manche, ...vierge() } ; serrure : combien de serrures ouvertes par porte ; ind et tps : indices et secondes par serrure ; photos : celles de la chasse.
+  // { j, h, manche, ...vierge() } ; serrure : combien de serrures ouvertes par porte ; ind et tps : indices et secondes par serrure ; photos : celles de la chasse ; mini : les mini-jeux pas encore vus.
   // En ligne, h est l'empreinte du code : un joueur resté du mode essai n'en a pas, il doit se présenter à nouveau.
   moi: (m => m && (!CONFIG.joueurs[m.j] || CONFIG.carnet && !BETA && !/^[0-9a-f]{64}$/.test(m.h)) ? null : m && { ...vierge(), ...m })(lire(cle('cabinet-moi'), null)), // Mehdi (joueur 11) ne joue qu'à la bataille
   garder() { ecrire(cle('cabinet-moi'), this.moi); },
@@ -2177,9 +2189,9 @@ const Beta = {
   dessiner() {
     const z = $('atelier'); if (!z) return; const n = Object.keys(this.faites()).length, t = this.vrai - Date.now(), bientot = t < 15 * 6e4 && t > -6 * 36e5;
     const html = bientot ? `<h2>La vraie partie, c’est maintenant</h2><p>${t > 0 ? `Elle commence à ${enClair(this.vrai).h}.` : 'Elle a commencé.'} Quitte la bêta et ouvre le lien privé que Mehdi t’a envoyé.</p><div class="rangee"><a class="btn" href="${esc(location.pathname)}">Aller à la vraie partie</a></div>`
-      : `<h2 class="ruban">Ici, rien ne compte</h2><p>Teste les portes que tu veux, puis donne ton avis. Chacune a trois serrures, et tu peux en passer une si elle t’énerve. Les photos cachées sont toutes de Mehdi. ${n ? `<strong>${n} porte${n > 1 ? 's' : ''} testée${n > 1 ? 's' : ''} sur ${CONFIG.portes.length}.</strong>` : ''}</p><div class="rangee"><button type="button" class="btn doux" data-b="depart">Rejouer le départ</button><button type="button" class="btn doux" data-b="zero">Tout refermer</button><a class="btn doux" href="${esc(CONFIG.adresse)}bataille/?beta">Tester la bataille</a></div>${this.vrai > Date.now() ? `<p>La vraie partie : <strong>${enClair(this.vrai).tout}</strong>.</p>` : ''}`;
+      : `<h2 class="ruban">Ici, rien ne compte</h2><p>Teste les portes que tu veux, puis donne ton avis. Chacune a trois serrures, et tu peux en passer une si elle t’énerve. Les indices se gagnent à des mini-jeux. Les photos cachées sont toutes de Mehdi. ${n ? `<strong>${n} porte${n > 1 ? 's' : ''} testée${n > 1 ? 's' : ''} sur ${CONFIG.portes.length}.</strong>` : ''}</p><div class="rangee"><button type="button" class="btn doux" data-b="mini">Essayer les mini-jeux</button><button type="button" class="btn doux" data-b="depart">Rejouer le départ</button><button type="button" class="btn doux" data-b="zero">Tout refermer</button><a class="btn doux" href="${esc(CONFIG.adresse)}bataille/?beta">Tester la bataille</a></div>${this.vrai > Date.now() ? `<p>La vraie partie : <strong>${enClair(this.vrai).tout}</strong>.</p>` : ''}`;
     if (html === this.avant && z.firstChild) return; this.avant = html; z.innerHTML = html;
-    z.querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => { Son.clic(); if (b.dataset.b === 'depart') { Carnet.essai(e => { e.depart = Date.now() + 10500; }); $('attente').scrollIntoView({ behavior: CALME ? 'auto' : 'smooth', block: 'center' }); } else { Carnet.essai(e => { Object.assign(e, { prises: {}, gagnants: {}, ou: {}, salle: null, depart: 0, manche: Date.now() }); }); Jeu.souffler('Tout est refermé. De nouvelles énigmes t’attendent.'); } }));
+    z.querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => { Son.clic(); if (b.dataset.b === 'mini') MiniJeu.essayer(); else if (b.dataset.b === 'depart') { Carnet.essai(e => { e.depart = Date.now() + 10500; }); $('attente').scrollIntoView({ behavior: CALME ? 'auto' : 'smooth', block: 'center' }); } else { Carnet.essai(e => { Object.assign(e, { prises: {}, gagnants: {}, ou: {}, salle: null, depart: 0, manche: Date.now() }); }); Jeu.souffler('Tout est refermé. De nouvelles énigmes t’attendent.'); } }));
   },
   // Une énigme résolue : l'avis tient en une touche
   noter(el, n) {
@@ -2365,6 +2377,275 @@ const Fouille = {
 };
 $('fouille').addEventListener('close', () => { Fouille.arreter(); Fouille.n = 0; $('fouille').innerHTML = ''; });
 
+/* Fabriqué par blender/assembler-mini.py. nom : [x, y, largeur, hauteur sur la planche, largeur et hauteur dans le jeu, marge à gauche, marge en haut] */
+const PLANCHE_MINI = { 'ampoule0': [347, 1595, 46, 101, 30, 50, 4.55, 1.36], 'ampoule1': [395, 1595, 46, 101, 30, 50, 4.55, 1.36], 'ampoule2': [443, 1595, 46, 101, 30, 50, 4.55, 1.36], 'ampoule3': [491, 1595, 46, 101, 30, 50, 4.55, 1.36], 'ampoule4': [539, 1595, 46, 101, 30, 50, 4.55, 1.36], 'ampoule5': [587, 1595, 46, 101, 30, 50, 4.55, 1.36], 'buche': [0, 961, 656, 178, 330, 124, 15.91, 25.45], 'cadeau0': [164, 1466, 118, 125, 62, 68, 4.09, 10.45], 'cadeau1': [514, 1320, 108, 133, 62, 68, 6.36, 5.91], 'cadeau2': [221, 1595, 124, 113, 62, 68, 2.73, 15.91], 'cadeau3': [284, 1466, 114, 123, 62, 68, 5.0, 10.91], 'cadeau4': [174, 1320, 100, 135, 62, 68, 8.18, 4.55], 'cadeau5': [890, 1466, 120, 121, 62, 68, 3.64, 12.27], 'charbon': [635, 1595, 103, 93, 54, 48, 4.09, 2.73], 'chaussette': [0, 1320, 98, 144, 56, 66, 11.36, 0.45], 'cheminee-ar': [455, 0, 227, 237, 116, 146, 6.36, 25.0], 'cheminee-av': [297, 750, 236, 198, 116, 146, 5.0, 55.45], 'ciseaux': [164, 750, 131, 201, 104, 104, 22.27, 3.64], 'couteau': [220, 0, 57, 352, 46, 172, 10.0, 8.64], 'crochet': [100, 1320, 72, 136, 44, 62, 5.0, 0.0], 'grelot0': [0, 1141, 145, 177, 84, 104, 9.09, 14.09], 'grelot1': [147, 1141, 145, 177, 84, 104, 9.09, 14.09], 'grelot2': [294, 1141, 145, 177, 84, 104, 9.09, 14.09], 'grelot3': [441, 1141, 145, 177, 84, 104, 9.09, 14.09], 'hotte': [535, 750, 224, 190, 108, 96, 3.18, 5.0], 'mehdi': [0, 750, 162, 209, 92, 104, 10.91, 7.27], 'mehdi-ko': [684, 0, 185, 215, 92, 104, 7.73, 6.36], 'papier': [588, 1141, 207, 177, 104, 104, 0.91, 13.18], 'paquet0': [400, 1466, 294, 123, 138, 66, 2.27, 7.73], 'paquet1': [624, 1320, 250, 131, 118, 70, 2.27, 8.18], 'paquet2': [0, 1595, 219, 114, 104, 62, 2.27, 7.73], 'paquet3': [276, 1320, 236, 135, 112, 72, 2.27, 8.18], 'paquet4': [696, 1466, 192, 123, 92, 66, 2.27, 7.73], 'paquet5': [0, 1466, 162, 127, 78, 68, 2.27, 8.18], 'pere': [279, 0, 174, 242, 104, 124, 12.73, 14.09], 'pierre': [797, 1141, 147, 147, 104, 104, 18.18, 24.55], 'plat': [0, 1711, 696, 76, 330, 124, 6.82, 89.55], 'sucre': [0, 0, 108, 748, 58, 340, 4.55, 0.0], 'sucre-haut': [110, 0, 108, 748, 58, 340, 4.55, 0.0], 'traineau': [658, 961, 284, 178, 132, 84, 2.73, 2.27] }, ECH_MINI = 2.2;
+
+/* ---------- Les mini-jeux : une vingtaine de secondes, et Mehdi lâche un indice ----------
+   Rien ne part en ligne : tout se passe dans l'appareil. On peut rejouer sans fin, c'est de plus en plus facile, et au quatrième raté l'indice est offert.
+   Les objets viennent de Blender (blender/mini.py, mini-fonds.py), rangés par assembler-mini.py dans cabinet/mini-*.webp et mini-planche.js. Sans eux, on joue avec des formes simples. */
+const MiniJeu = {
+  H: 440, I: {}, g: null, pertes: {}, demande: null,
+  OFFERT: 4,
+  /* --- images --- */
+  prepare(L = ['mini-objets']) { return Promise.all(L.map(n => this.I[n] ? null : Fouille.planche(n).then(im => { if (im) this.I[n] = im; }))); },
+  poser(c, nom, x, y, e = 1, a = 0, ay = .5, ax = .5) {
+    const [sx, sy, sl, sh, l, h, mx, my] = PLANCHE_MINI[nom], im = this.I['mini-objets']; c.save(); c.translate(x, y); if (a) c.rotate(a); if (e !== 1) Array.isArray(e) ? c.scale(...e) : c.scale(e, e);
+    if (im) c.drawImage(im, sx, sy, sl, sh, mx - l * ax, my - h * ay, sl / ECH_MINI, sh / ECH_MINI); else { c.fillStyle = REPLI[nom.replace(/\d|-.*/g, '')] || '#d9b36c'; boite(c, -l * ax + 4, -h * ay + 4, l - 8, h - 8, 10); c.fill(); c.strokeStyle = '#fff7'; c.lineWidth = 2; c.stroke(); } c.restore();
+  },
+  fond(c, nom, x, y, l, h, repli) { const im = this.I[nom]; if (im) c.drawImage(im, x, y, l, h); else if (repli) { c.fillStyle = repli; c.fillRect(x, y, l, h); } },
+  ciel: fige(360, 440, c => {
+    c.fillStyle = degrade(c, 0, 0, 0, 440, '#070d26', '#142253', '#33407f', '#7a6a9c'); c.fillRect(0, 0, 360, 440); const r = hasard(24); for (let i = 0; i < 120; i++) { const y = Math.pow(r(), 1.5) * 330; c.fillStyle = `rgba(255,248,225,${(.25 + r() * .7) * (1 - y / 420)})`; rond(c, r() * 360, y, .4 + r() * 1.1); c.fill(); }
+    c.fillStyle = halo(c, 306, 84, 10, 120, 'rgba(255,240,200,.42)', 'rgba(255,240,200,.10)', 'rgba(255,240,200,0)'); c.fillRect(150, 0, 210, 230); c.fillStyle = halo(c, 299, 77, 3, 32, '#fffdf0', '#ffeebf'); rond(c, 306, 84, 23); c.fill(); c.fillStyle = 'rgba(214,186,130,.35)'; for (const [x, y, q] of [[298, 78, 5], [312, 92, 6.5], [314, 74, 3], [301, 95, 3]]) { rond(c, x, y, q); c.fill(); }
+  }),
+  village(c, dx, y, e = 1) { const l = 720 * e, h = 240 * e, x = -mod(dx, l); this.fond(c, 'mini-village', x, y, l + .5, h); if (x + l < 360) this.fond(c, 'mini-village', x + l, y, l + .5, h); },
+  neige(c, t, n = 44) { if (CALME) return; c.fillStyle = '#fff'; for (let i = 0; i < n; i++) { const z = .35 + (i * 37 % 100) / 100, x = mod(i * 83.7 + Math.sin(t * .7 + i) * 14 + t * 9 * z, 376) - 8, y = mod(i * 57.3 + t * 42 * z, 456) - 8; c.globalAlpha = .28 + .4 * z; rond(c, x, y, .8 + 1.7 * z); c.fill(); } c.globalAlpha = 1; },
+  mot(c, t, x, y, k, taille = 20, co = '#fff', police = '"Josefin Sans",sans-serif', gras = 700) { c.save(); c.translate(x, y); c.scale(k, k); c.font = `${gras} ${taille}px ${police}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = taille * .28; c.strokeStyle = 'rgba(24,8,16,.85)'; c.strokeText(t, 0, 0); c.fillStyle = co; c.fillText(t, 0, 0); c.restore(); },
+
+  /* --- déroulé --- */
+  // Le sac : on ne retombe pas deux fois sur le même jeu avant de les avoir tous vus
+  tirer(sauf) { const m = Carnet.moi, N = Object.keys(this.JEUX); let L = (m.mini || []).filter(x => N.includes(x)); if (!L.filter(x => x !== sauf).length) L = hasard(crypto.getRandomValues(new Uint32Array(1))[0]).melange(N); const x = L.find(z => z !== sauf); m.mini = L.filter(z => z !== x); Carnet.garder(); return x; },
+  // d : { cle, numero (1, 2 ou 3), laque, donner() → le texte de l'indice, ou null si la porte n'est plus la bonne }
+  ouvrir(d) {
+    this.demande = d; const D = Fouille.cadre('Un indice, ça se gagne', `${bulle('fdit')}<div id="minijeu"></div>`); D.classList.add('mini'); D.style.setProperty('--laque', d.laque); this.poserJeu(this.tirer());
+  },
+  // Dans la bêta : les mini-jeux à la suite, sans énigme, de plus en plus durs
+  essayer(fois = 1) { const x = CONFIG.portes[(fois * 4) % CONFIG.portes.length]; this.ouvrir({ libre: fois, cle: 'essai' + fois, numero: 1 + (fois - 1) % 3, laque: x.laque, donner: () => 'Gagné ! Devant une énigme, ton indice s’afficherait ici.' }); },
+  quitter() { this.g = null; this.demande = null; $('fouille').classList.remove('mini'); },
+  poserJeu(nom) {
+    const z = $('minijeu'), d = this.demande; if (!z || !d) return; Fouille.arreter(); z.innerHTML = ''; const J = this.JEUX[nom], p = this.pertes[d.cle] || 0;
+    const g = this.g = { nom, J, a: 0, t: 0, etat: 'attente', points: 0, vies: J.vies || 0, reste: J.duree || 0, niv: d.numero - 1, aide: Math.min(1, p / 3), textes: [], sx: 0 }; J.debut(g); const vivant = () => this.g === g;
+    const T = Fouille.T = toile(z, { h: this.H, nom: `Mini-jeu : ${J.nom}. ${J.consigne}`, survol: true,
+      bas: q => { if (vivant() && g.etat === 'jeu') J.bas && J.bas(g, q); }, bouge: q => { if (vivant() && g.etat !== 'attente') J.bouge && J.bouge(g, q); }, haut: q => { if (vivant() && g.etat === 'jeu') J.haut && J.haut(g, q); },
+      dessin: (c, t, dt) => this.image(c, g, t, dt) });
+    T.cv.tabIndex = -1; g.fx = T.fx; g.cv = T.cv; this.prepare(['mini-objets', ...J.fonds]); this.carte(J.nom, `${fr(J.consigne)}<small>${J.geste[matchMedia('(pointer:coarse)').matches ? 1 : 0]}</small>`, [['C’est parti', () => this.partir(g)], [p ? 'Un autre jeu' : 'Pas celui-là', () => this.poserJeu(this.tirer(nom)), 'lien']]);
+    Fouille.dire(p ? auHasard(['On y retourne. J’ai un peu baissé le niveau, ne le dis à personne.', 'Allez. Cette fois, je souffle dans ton sens.', 'Encore ? J’aime cet acharnement.']) : auHasard([`L’indice ${d.numero} est dans ma poche. Viens le chercher.`, 'Un indice gratuit ? Et puis quoi encore. Joue d’abord.', 'Vingt secondes, un indice. C’est mieux payé que mon stage.']));
+  },
+  carte(titre, corps, L, cls = '') { const z = $('minijeu'); if (!z) return; const v = z.querySelector('.voile'); v && v.remove(); const d = document.createElement('div'); d.className = 'voile ' + cls; d.innerHTML = `<div class="etiq"><h3>${titre}</h3><p>${corps}</p></div>`; const R = rangee(d.firstChild), B = L.map(([t, f, k]) => bouton(R, t, f, k || 'btn')); z.append(d); B[0].focus({ preventScroll: true }); return d; },
+  partir(g) { if (this.g !== g) return; const v = $('minijeu').querySelector('.voile'); v && v.remove(); g.etat = 'pret'; g.pret = .8; g.cv.focus({ preventScroll: true }); Son.note(440, .16, 'triangle', .08); Son.note(440, .16, 'triangle', .08, .4); },
+  image(c, g, t, dt) {
+    const J = g.J; g.a += dt; if (g.etat === 'pret' && (g.pret -= dt) <= 0) { g.etat = 'jeu'; Son.note(880, .3, 'triangle', .1); this.dit(g, 'Vas-y !', 180, 190, '#ffe08a', 34); J.depart && J.depart(g); }
+    if (g.etat === 'jeu') { g.t += dt; if (J.duree && (g.reste -= dt) <= 0) { g.reste = 0; this.perdre(g, 'Trop tard !'); } else J.avance && J.avance(g, dt); } else J.repos && J.repos(g, dt);
+    g.sx = Math.max(0, g.sx - dt * 3); c.save(); boite(c, 0, 0, 360, this.H, 14); c.clip(); if (g.sx && !CALME) c.translate(Math.sin(g.a * 60) * g.sx * 7, Math.cos(g.a * 47) * g.sx * 4); J.dessin(c, g, t, dt); if (g.etat !== 'attente') this.bandeau(c, g, t, dt);
+    for (const m of g.textes) { m.t += dt; const q = m.t / m.d; c.globalAlpha = q < .75 ? 1 : Math.max(0, (1 - q) * 4); this.mot(c, m.txt, clamp(m.x, 60, 300), m.y - (CALME ? 0 : 34 * doux(Math.min(1, q))), q < .12 ? .5 + q * 4.6 : 1, m.s, m.c); } c.globalAlpha = 1; g.textes = g.textes.filter(m => m.t < m.d);
+    if (g.etat === 'pret') this.mot(c, 'Prêt ?', 180, 200, 1 + .08 * Math.sin(g.a * 14), 40, '#ffe08a', 'Limelight,serif', 400); c.restore();
+  },
+  // En haut : la mèche qui brûle (le temps) ou les vies, et le compte
+  bandeau(c, g, t, dt) {
+    const J = g.J; c.fillStyle = degrade(c, 0, 0, 0, 56, 'rgba(12,4,12,.82)', 'rgba(12,4,12,.55)', 'rgba(12,4,12,0)'); c.fillRect(-8, -8, 376, 64);
+    if (J.duree) {
+      const q = clamp(g.reste / J.duree, 0, 1), X = 16, L = 226, x = X + L * q, on = f => X + f, Y = v => 22 + Math.sin(v * .05) * 2.4; c.lineCap = 'round'; c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 7; c.beginPath(); for (let v = 0; v <= L; v += 6) c.lineTo(on(v), Y(v) + 1.5); c.stroke(); c.strokeStyle = q < .25 ? '#e8906a' : '#e2c48c'; c.lineWidth = 5; c.beginPath(); for (let v = 0; v <= L * q; v += 3) c.lineTo(on(v), Y(v)); c.stroke();
+      c.strokeStyle = 'rgba(90,50,20,.55)'; c.lineWidth = 1.2; for (let v = 3; v < L * q - 2; v += 6) { c.beginPath(); c.moveTo(on(v) - 1.6, Y(v) + 2.2); c.lineTo(on(v) + 1.6, Y(v) - 2.2); c.stroke(); } const y = Y(L * q); c.fillStyle = halo(c, x, y, 0, 15, '#fff6d0', 'rgba(255,170,60,.75)', 'rgba(255,90,20,0)'); rond(c, x, y, 15); c.fill();
+      if (g.etat === 'jeu') { g.fx.pluie(dt, 34, x, y, { t: [1, 0], c: ['#ffd070', '#ff8a3a', '#fff2c0'], v: [30, 130], g: 160, f: 1.6, vie: [.15, .5], s: [2.2, .8] }); const s = Math.ceil(g.reste); if (s <= 5 && s !== g.tic) { g.tic = s; Son.note(s === 1 ? 990 : 740, .09, 'square', .03); } }
+    } else for (let i = 0; i < J.vies; i++) { c.globalAlpha = i < g.vies ? 1 : .22; this.poser(c, 'cadeau0', 28 + i * 34, 24, .5); } c.globalAlpha = 1;
+    this.mot(c, `${Math.min(g.points, g.but)} / ${g.but}`, 306, 25, 1 + (g.pouls = Math.max(0, (g.pouls || 0) - dt * 4)) * .3, 25, g.pouls > .1 ? '#ffe08a' : '#fff6e0');
+  },
+  dit(g, txt, x, y, c = '#fff', s = 20, d = .95) { g.textes.push({ txt, x, y, c, s, d, t: 0 }); if (g.textes.length > 5) g.textes.shift(); },
+  marque(g, x, y, n = 1, txt) { g.points = Math.max(0, g.points + n); g.pouls = 1; if (n > 0) { Son.note(660 + Math.min(12, g.points) * 45, .14, 'triangle', .09); g.fx.gerbe(x, y, { n: 26, t: [1, 2, 'etoile'], c: ['#ffd36b', '#fff', '#ff9ccc'], v: [60, 280], g: 260, f: 2, vie: [.3, .8], s: [4, 1] }); } if (txt) this.dit(g, txt, x, y - 20, n > 0 ? '#ffe9a8' : '#ffb3a6'); if (g.points >= g.but) this.gagner(g); },
+  aie(g, x, y, txt, vie = true) { Son.erreur(); g.sx = .7; if (txt) this.dit(g, txt, x, y - 20, '#ffb3a6'); if (vie && g.J.vies && --g.vies <= 0) this.perdre(g); },
+  gagner(g) {
+    if (g.etat !== 'jeu' || this.g !== g) return; g.etat = 'gagne'; const d = this.demande, t = d.donner(); if (t == null) return $('fouille').close(); delete this.pertes[d.cle]; g.J.fini && g.J.fini(g); Son.fanfareMaison(); this.dit(g, 'Gagné !', 180, 200, '#ffe08a', 42, 1.6);
+    g.fx.eclat(180, 200, { r: 260, vie: .7, c: '#ffe9b0' }); g.fx.onde(180, 200, { r: 220, vie: .8, c: '#ffd36b' }); for (const x of [40, 320]) g.fx.gerbe(x, 440, { n: 70, t: [8, 2, 'ruban', 'etoile'], c: ['#ffd36b', '#ff6f91', '#8ce07a', '#4fc3f7', '#fff'], v: [260, 620], a: -1.57 + (x < 180 ? .3 : -.3), o: .9, g: 420, f: 1.1, vie: [1, 2.2], s: [6, 4] });
+    setTimeout(() => this.g === g && this.indice(g.J.nom, t, g.J.gagne), CALME ? 700 : 1500);
+  },
+  perdre(g, txt = 'Perdu !') {
+    if (g.etat !== 'jeu' || this.g !== g) return; g.etat = 'perdu'; g.J.fini && g.J.fini(g); const d = this.demande, p = this.pertes[d.cle] = (this.pertes[d.cle] || 0) + 1; Son.erreur(); Son.note(196, .5, 'triangle', .1, .15, .01, 110); this.dit(g, txt, 180, 200, '#ffb3a6', 38, 1.3);
+    setTimeout(() => { if (this.g !== g) return; if (p >= this.OFFERT) { const t = d.donner(); if (t == null) return $('fouille').close(); delete this.pertes[d.cle]; return this.indice('Cadeau de la maison', t, 'Quatre essais. Bon. Je te le donne, mais on n’en parle plus jamais.'); }
+      this.carte(`${Math.min(g.points, g.but)} sur ${g.but}`, p === this.OFFERT - 1 ? 'Encore un essai. Si ça rate, je te donne l’indice, promis.' : 'Tu peux réessayer autant que tu veux. C’est un peu plus facile à chaque fois.', [['Réessayer', () => this.poserJeu(g.nom)], ['Un autre jeu', () => this.poserJeu(this.tirer(g.nom)), 'btn doux']]); Fouille.dire(g.J.perd); }, 1250);
+  },
+  // L'indice, tenu bien haut. Il est déjà rangé à côté de l'énigme.
+  indice(titre, t, mot) { const d = this.demande; if (!d) return; Son.indice(); if (d.libre) { this.carte(titre, fr(t), [['Un autre jeu', () => this.essayer(d.libre + 1)], ['Retour aux portes', () => $('fouille').close(), 'btn doux']], 'gain'); return Fouille.dire(mot); } this.carte(titre, `<b>Indice ${d.numero} sur 3</b><q class="indice">${esc(fr(t))}</q>`, [['Retour à l’énigme', () => $('fouille').close()]], 'gain'); Fouille.dire(mot); },
+  JEUX: {}
+};
+const REPLI = { cheminee: '#8f3a25', pere: '#b3121f', mehdi: '#d97757', cadeau: '#1d6b43', paquet: '#b81a2a', charbon: '#1a1a20', chaussette: '#7f8a4a', hotte: '#a8692f', traineau: '#a81422', sucre: '#f4b6bd', grelot: '#d8a23a', ampoule: '#ffb51f', buche: '#4e2612', plat: '#a86d36', couteau: '#d9dee6', pierre: '#8c9097', papier: '#1d6b43', ciseaux: '#c4162a', crochet: '#fbf6ee' };
+// Le but : trois valeurs selon le numéro de l'indice, et la valeur la plus douce quand on a déjà perdu plusieurs fois
+const visee = (g, L, doux_) => Math.round(lerp(L[g.niv], doux_, g.aide));
+$('fouille').addEventListener('close', () => MiniJeu.quitter());
+$('fouille').addEventListener('keydown', e => { const g = MiniJeu.g; if (!g || g.etat !== 'jeu' && g.etat !== 'pret' || e.target.closest('button')) return; const k = e.key === ' ' || e.key === 'Enter' ? 'ok' : e.key.replace('Arrow', ''); if (!['ok', 'Left', 'Right', 'Up', 'Down'].includes(k) && !/^[1-6]$/.test(k)) return; e.preventDefault(); if (g.etat === 'jeu' && !(e.repeat && k === 'ok') && g.J.touche) g.J.touche(g, k); });
+
+/* 1. Faux Père Noël : Mehdi sort des cheminées, il faut l'y renvoyer. Le vrai passe aussi. */
+MiniJeu.JEUX.cheminees = {
+  nom: 'Faux Père Noël', consigne: 'Mehdi s’est collé une fausse barbe. Un coup sur la tête et il redescend. Pas le vrai, malheureux.', geste: ['Clique sur Mehdi', 'Tape sur Mehdi'], duree: 20, fonds: ['mini-village', 'mini-toit'],
+  gagne: 'Bon, d’accord, je redescends. Le conduit est étroit, en plus.', perd: 'Toujours sur le toit ! J’ai même trouvé du réseau.', AIE: ['Aïe !', 'Ma barbe !', 'C’est mon toit !', 'J’ai un badge !', 'Pas la tête !', 'Je livre !', 'Hé !', 'Ho ho… non.'],
+  debut(g) { g.but = visee(g, [14, 16, 18], 8); g.T = Array.from({ length: 6 }, (_, i) => ({ x: 63 + 117 * (i % 3), y: i < 3 ? 262 : 424, q: null, u: 0, ko: 0 })); g.dans = .1; g.suite = 0; g.T[1].q = 'mehdi'; g.T[3].q = 'pere'; g.T[1].u = g.T[3].u = 1; },
+  depart(g) { g.T.forEach(s => { s.q = null; s.u = 0; }); },
+  avance(g, dt) {
+    const v = g.t / 20; if ((g.dans -= dt) <= 0) { const L = g.T.filter(s => !s.q); if (L.length > 1) { const s = auHasard(L); s.q = g.suite < 3 && Math.random() < .24 && g.t > 1.5 ? 'pere' : 'mehdi'; g.suite = s.q === 'pere' ? g.suite + 1 : 0; s.t = s.ko = 0; s.d = lerp(1.3, .98, v) + .45 * g.aide - .06 * g.niv; Son.note(s.q === 'pere' ? 150 : 260, .1, 'triangle', .04, 0, .01, s.q === 'pere' ? 190 : 380); } g.dans = lerp(.66, .44, v) * (1 + .15 * g.aide); }
+    for (const s of g.T) if (s.q) { s.t += dt; if (s.ko) { s.ko += dt; s.u = clamp(1 - (s.ko - .34) * 7, 0, 1); if (!s.u) s.q = null; } else { s.u = clamp(Math.min(s.t / .15, (s.d - s.t) / .15), 0, 1); if (s.t > s.d) s.q = null; } }
+  },
+  bas(g, p) {
+    const s = g.T.filter(s => s.q && s.u > .2 && !s.ko && Math.abs(p.x - s.x) < 56 && p.y > s.y - 90 - 104 * s.u && p.y < s.y - 4).sort((a, b) => b.y - a.y)[0]; g.fx.gerbe(p.x, p.y, { n: 22, t: [0, 'flocon'], c: ['#fff', '#d8e8ff'], v: [50, 230], g: 300, f: 2, vie: [.3, .7], s: [6, 2] }); Son.souffle(.09, .2, 1500);
+    if (!s) return; s.ko = .001; if (s.q === 'pere') { MiniJeu.aie(g, s.x, s.y - 160, auHasard(['Ho ho HOUILLE', 'C’était le vrai !', 'Liste noire !'])); MiniJeu.marque(g, s.x, s.y, -2); } else { Son.toc(210); Son.note(520, .18, 'square', .035, .03, .005, 180); MiniJeu.marque(g, s.x, s.y - 130, 1, auHasard(this.AIE)); }
+  },
+  touche(g, k) { if (/[1-6]/.test(k)) { const s = g.T[k - 1]; this.bas(g, { x: s.x, y: s.y - 120 }); } },
+  dessin(c, g, t) {
+    const M = MiniJeu; M.ciel.poser(c); M.village(c, 90, 8, .62); c.fillStyle = 'rgba(16,26,66,.42)'; c.fillRect(0, 0, 360, 160); M.fond(c, 'mini-toit', 0, 118, 360, 330, '#dfe8f6');
+    for (const s of g.T) { const lip = s.y - 87; ombre(c, s.x + 6, s.y - 26, 74, 20, .34); M.poser(c, 'cheminee-ar', s.x, s.y, 1, 0, 1); if (s.q && s.u > 0) { c.save(); c.beginPath(); c.rect(s.x - 70, lip - 200, 140, 212); c.clip(); const q = doux(s.u); M.poser(c, s.q === 'pere' ? 'pere' : s.ko ? 'mehdi-ko' : 'mehdi', s.x + (s.ko && !CALME ? Math.sin(s.ko * 50) * 3 : 0), lip + 12 + (1 - q) * 104, s.q === 'pere' ? .92 : 1, Math.sin(t * 6 + s.x) * .05, 1); c.restore(); } M.poser(c, 'cheminee-av', s.x, s.y, 1, 0, 1); }
+    M.neige(c, t);
+  }
+};
+
+/* 2. Permis traîneau : un tap et on remonte. Trois cadeaux à bord, trois erreurs permises. */
+MiniJeu.JEUX.traineau = {
+  nom: 'Permis traîneau', consigne: 'Mehdi conduit, le renne ferme les yeux. Une tape sur l’épaule et ils remontent. Passe entre les sucres d’orge.', geste: ['Clique, ou barre d’espace', 'Tape n’importe où'], vies: 3, fonds: ['mini-village'],
+  gagne: 'Permis accordé. Le renne demande quand même un casque.', perd: 'Trois cadeaux perdus. J’appelle ça une livraison partielle.', X: 100,
+  debut(g) { g.but = visee(g, [8, 9, 10], 6); g.y = 190; g.vy = 0; g.d = 0; g.gap = 162 - 5 * g.niv + 40 * g.aide; g.inv = 0; g.L = []; g.P = Array.from({ length: g.but + 1 }, (_, i) => ({ x: 430 + i * 178, y: 0 })); let y = 200; for (const p of g.P) { y = clamp(y + (Math.random() - .5) * 190, 60 + g.gap / 2, 398 - g.gap / 2); p.y = y; } },
+  repos(g, dt) { g.d += dt * (g.etat === 'perdu' ? 0 : 60) * (g.etat === 'gagne' ? 2.4 : 1); if (g.etat === 'attente' || g.etat === 'pret') { g.y = 190 + Math.sin(g.a * 2.4) * 10; g.vy = Math.cos(g.a * 2.4) * 40; g.d = 0; } else if (g.etat === 'perdu') { g.vy += 700 * dt; g.y = Math.min(388, g.y + g.vy * dt); } else g.y = lerp(g.y, 150, dt * 2); },
+  avance(g, dt) {
+    g.d += dt * (112 + 7 * g.niv - 8 * g.aide); g.vy += 660 * dt; g.y += g.vy * dt; g.inv -= dt; if (g.y > 388) { g.y = 388; g.vy = -190; Son.toc(120); g.fx.gerbe(this.X, 410, { n: 20, t: 0, c: '#fff', v: [40, 200], a: -1.57, o: 2.4, g: 300, vie: [.3, .7], s: [6, 2] }); } if (g.y < 34) { g.y = 34; g.vy = Math.max(0, g.vy); }
+    for (const p of g.P) { const x = p.x - g.d - this.X; if (!p.ok && x < -58) { p.ok = 1; MiniJeu.marque(g, this.X + 20, g.y - 20); if (g.etat !== 'jeu') return; } if (g.inv <= 0 && Math.abs(x) < 68 && (g.y - 15 < p.y - g.gap / 2 || g.y + 21 > p.y + g.gap / 2)) { g.inv = 1.35; g.vy = g.y < p.y ? 60 : -210; g.L.push({ x: this.X - 40, y: g.y, vx: -70, vy: -170, a: 0, k: g.vies }); g.fx.gerbe(this.X + 40, g.y, { n: 34, t: [1, 0], c: ['#ff5a6a', '#fff', '#ffd36b'], v: [80, 330], g: 260, vie: [.3, .8], s: [4, 1] }); MiniJeu.aie(g, this.X + 60, g.y - 30, auHasard(['Un cadeau en moins !', 'Fragile, fragile !', 'Constat amiable ?', 'C’était écrit « haut »'])); if (g.etat !== 'jeu') return; } }
+  },
+  bas(g) { g.vy = -236; Son.note(300, .14, 'triangle', .07, 0, .005, 520); Son.souffle(.1, .05, 2400); g.fx.gerbe(this.X - 30, g.y + 24, { n: 14, t: [0, 1], c: ['#fff', '#ffe08a'], v: [30, 150], a: 2.2, o: 1.2, g: 160, vie: [.25, .6], s: [4, 1] }); },
+  touche(g, k) { if (k === 'ok' || k === 'Up') this.bas(g); },
+  dessin(c, g, t, dt) {
+    const M = MiniJeu; M.ciel.poser(c); c.globalAlpha = .55; M.village(c, g.d * .22 + 200, 262, .5); c.globalAlpha = 1; c.fillStyle = degrade(c, 0, 240, 0, 440, 'rgba(40,52,104,0)', 'rgba(40,52,104,.5)', 'rgba(40,52,104,.5)'); c.fillRect(0, 240, 360, 200); M.village(c, g.d * .5, 258, .78); M.neige(c, t);
+    for (const p of g.P) { const x = p.x - g.d; if (x < -40 || x > 400) continue; M.poser(c, 'sucre', x, p.y + g.gap / 2, 1, 0, 0); M.poser(c, 'sucre-haut', x, p.y - g.gap / 2, 1, 0, 1); }
+    for (const o of g.L) { o.vy += 520 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.a += dt * 5; M.poser(c, 'cadeau' + o.k, o.x, o.y, .55, o.a); }
+    if (!(g.inv > 0 && g.etat === 'jeu' && Math.floor(g.inv * 9) % 2)) M.poser(c, 'traineau', this.X, g.y, 1, clamp(g.vy / 1000, -.3, .38)); if (g.etat === 'jeu') g.fx.pluie(dt, 26, this.X - 58, g.y + 20, { t: [1, 'etoile'], c: ['#ffe08a', '#fff'], v: [20, 70], a: Math.PI, o: .9, g: 60, vie: [.3, .8], s: [3, .8] });
+  }
+};
+
+/* 3. Livraison express : la hotte, les cadeaux, et ce qu'on préfère laisser passer */
+MiniJeu.JEUX.pluie = {
+  nom: 'Livraison express', consigne: 'Attrape les cadeaux dans la hotte. Le charbon et la chaussette d’hier, laisse-les passer.', geste: ['Bouge la souris, ou les flèches', 'Fais glisser ton doigt'], duree: 20, fonds: ['mini-village'],
+  gagne: 'Colis bien reçus. Signe ici, ici, et ici.', perd: 'Il manque des colis. Je t’ai laissé un avis de passage.',
+  debut(g) { g.but = visee(g, [15, 17, 19], 9); g.x = g.vise = 180; g.L = []; g.dans = .3; g.s = 0; g.tx = 180; },
+  repos(g, dt) { g.s += dt; g.x = lerp(g.x, g.vise, Math.min(1, dt * 14)); this.tombe(g, dt); },
+  tombe(g, dt) { for (const o of g.L) if (!o.sol) { o.vy += 175 * dt; o.y += o.vy * dt; o.a += o.va * dt; } else o.sol += dt; g.L = g.L.filter(o => !(o.sol > 1.1) && !o.pris); },
+  avance(g, dt) {
+    const M = MiniJeu, v = g.t / 20; g.s += dt; if (g.fleche) { g.vise = clamp(g.vise + g.fleche * dt * 420, 40, 320); if ((g.fl -= dt) < 0) g.fleche = 0; } g.x = lerp(g.x, g.vise, Math.min(1, dt * 16)); g.tx = 180 + 128 * Math.sin(g.s * 1.15) + 18 * Math.sin(g.s * 2.7);
+    if ((g.dans -= dt) <= 0) { const q = Math.random(), n = q < .70 + .08 * g.aide ? 'cadeau' + (Math.random() * 6 | 0) : q < .87 ? 'charbon' : 'chaussette'; g.L.push({ n, x: clamp(g.tx + (Math.random() - .5) * 60, 30, 330), y: 92, vy: 55 + 45 * v, a: 0, va: (Math.random() - .5) * 3 }); g.dans = lerp(.62, .43, v) * (1 + .1 * g.aide); Son.note(700, .05, 'sine', .025, 0, .005, 420); }
+    this.tombe(g, dt);
+    for (const o of g.L) { if (o.sol) continue; if (o.y > 352 && o.y < 392 && Math.abs(o.x - g.x) < 46) { o.pris = 1; g.boum = 1; if (o.n === 'charbon') { M.aie(g, o.x, 330, 'Du charbon ?', false); g.fx.gerbe(o.x, 350, { n: 26, t: 4, c: ['#2a2a30', '#5a5a62'], v: [20, 110], a: -1.57, o: 1.6, vie: [.4, 1], s: [10, 24] }); M.marque(g, o.x, 350, -2); } else if (o.n === 'chaussette') { M.aie(g, o.x, 330, 'Ça sent le vécu', false); g.fx.gerbe(o.x, 350, { n: 26, t: 4, c: ['#8fae3a', '#c4d85a'], v: [20, 90], a: -1.57, o: 1.6, vie: [.5, 1.2], s: [10, 26] }); M.marque(g, o.x, 350, -1); } else { Son.toc(260); M.marque(g, o.x, 350, 1); if (g.etat !== 'jeu') return; } }
+      else if (o.y > 418) { o.sol = .01; o.y = 418; Son.souffle(.06, .06, 900); g.fx.gerbe(o.x, 424, { n: 10, t: 0, c: '#fff', v: [20, 120], a: -1.57, o: 2.4, g: 260, vie: [.3, .6], s: [5, 2] }); } }
+  },
+  bouge(g, p) { g.vise = clamp(p.x, 40, 320); g.fleche = 0; }, bas(g, p) { this.bouge(g, p); },
+  touche(g, k) { if (k === 'Left' || k === 'Right') { g.fleche = k === 'Left' ? -1 : 1; g.fl = .16; } },
+  dessin(c, g, t, dt) {
+    const M = MiniJeu; M.ciel.poser(c); M.village(c, 60, 200, 1); c.fillStyle = degrade(c, 0, 150, 0, 440, 'rgba(14,20,56,0)', 'rgba(14,20,56,.34)', 'rgba(14,20,56,.34)'); c.fillRect(0, 150, 360, 290); M.neige(c, t); const s = Math.cos((g.s || 0) * 1.15) >= 0 ? 1 : -1; M.poser(c, 'traineau', g.tx, 82 + Math.sin(t * 3) * 4, [s * .8, .8], s * Math.sin(t * 3) * .05);
+    for (const o of g.L) { c.globalAlpha = o.sol ? clamp((1.1 - o.sol) * 3, 0, 1) : 1; M.poser(c, o.n, o.x, o.y, .84, o.a); if (o.n === 'chaussette' && !o.sol) { c.strokeStyle = 'rgba(180,214,90,.75)'; c.lineWidth = 2.4; c.lineCap = 'round'; for (const d of [-12, 0, 12]) { c.beginPath(); for (let i = 0; i <= 8; i++) c.lineTo(o.x + d + Math.sin(i * .9 + t * 7 + d) * 3, o.y - 30 - i * 2.6); c.stroke(); } } } c.globalAlpha = 1;
+    g.boum = Math.max(0, (g.boum || 0) - dt * 5); ombre(c, g.x, 428, 60, 10, .4); M.poser(c, 'hotte', g.x, 430, [1 + g.boum * .08, 1 - g.boum * .08], clamp((g.vise - g.x) / 420, -.2, .2), 1);
+  }
+};
+
+/* 4. La pile : lâcher les paquets au bon moment. L'équilibre est calculé pour de vrai. */
+MiniJeu.JEUX.pile = {
+  nom: 'La pile', consigne: 'Lâche chaque paquet au bon moment. Si ça penche trop, tout s’écroule, et Mehdi regarde.', geste: ['Clique, ou barre d’espace', 'Tape n’importe où'], duree: 24, fonds: ['mini-atelier'],
+  gagne: 'Ça tient. Que personne ne respire.', perd: 'Patatras. C’était marqué « fragile », pourtant.', B: [[130, 40], [110, 44], [96, 36], [104, 46], [84, 40], [70, 42]], K: [0, 1, 3, 2, 4, 5], SOL: 368,
+  debut(g) { g.but = visee(g, [6, 6, 6], 4); g.pile = []; g.debris = []; g.ph = -1.2; g.chute = null; g.dans = 0; },
+  haut_(g) { return this.SOL - g.pile.reduce((s, p) => s + this.B[p.k][1] * .961, 0); },
+  ou(g) { return 180 + 112 * Math.sin(g.ph); },
+  repos(g, dt) { g.ph += dt * (g.etat === 'gagne' ? .4 : 1.6); this.tombe(g, dt); },
+  tombe(g, dt) { for (const d of g.debris) { d.vy += 1200 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.a += d.va * dt; } g.debris = g.debris.filter(d => d.y < 560); },
+  avance(g, dt) {
+    g.ph += dt * (2.1 + .28 * g.niv + .13 * g.pile.length - .5 * g.aide); this.tombe(g, dt); g.dans -= dt; const o = g.chute; if (!o) return; o.vy += 1500 * dt; o.y += o.vy * dt; const y = this.haut_(g); if (o.y < y) return; g.chute = null; g.dans = .22;
+    const [l] = this.B[o.k], B = g.pile[g.pile.length - 1], bl = B ? this.B[B.k][0] : 400, bx = B ? B.x : 180, e = o.x - bx;
+    if (Math.abs(e) > (bl + l) / 2 - 8 || B && Math.abs(e) > bl / 2) { g.debris.push({ k: o.k, x: o.x, y: o.y, vx: Math.sign(e) * 90, vy: -160, a: 0, va: Math.sign(e) * 5 }); MiniJeu.aie(g, o.x, y - 20, auHasard(['À côté !', 'Retour à l’envoyeur', 'C’était la vaisselle'])); return; }
+    const pile_ = B && Math.abs(e) < 6 + 3 * g.aide; g.pile.push({ k: o.k, x: pile_ ? bx : o.x, t: 0 }); Son.toc(170 + g.pile.length * 18); g.fx.gerbe(o.x, y, { n: 18, t: 0, c: ['#f0d9b0', '#fff'], v: [40, 190], xl: l, a: -1.57, o: 2.8, g: 120, f: 3, vie: [.3, .7], s: [5, 2] });
+    for (let j = g.pile.length - 2; j >= 0; j--) { let m = 0, s = 0; for (const p of g.pile.slice(j + 1)) { const w = this.B[p.k][0] * this.B[p.k][1]; m += w; s += w * p.x; } if (Math.abs(s / m - g.pile[j].x) > this.B[g.pile[j].k][0] / 2 - 4) { const Y = []; let h = this.SOL; for (const p of g.pile) { Y.push(h); h -= this.B[p.k][1] * .961; } const q = Math.sign(s / m - g.pile[j].x); g.pile.splice(j + 1).forEach((p, i) => g.debris.push({ k: p.k, x: p.x, y: Y[j + 1 + i], vx: q * (60 + i * 50), vy: -60, a: 0, va: q * (2 + i) })); g.points = g.pile.length; MiniJeu.aie(g, 180, y, 'Patatras !'); return; } }
+    g.points = g.pile.length - 1; MiniJeu.marque(g, o.x, y - 10, 1, pile_ ? 'Pile dessus !' : '');
+  },
+  bas(g) { if (g.chute || g.dans > 0) return; const k = this.K[g.pile.length]; if (k == null) return; g.chute = { k, x: this.ou(g), y: 96 + this.B[k][1], vy: 0 }; Son.note(420, .12, 'sine', .05, 0, .005, 240); },
+  touche(g, k) { if (k === 'ok' || k === 'Down') this.bas(g); },
+  boite(c, k, x, y, a = 0) { const [l, h] = this.B[k]; c.save(); c.translate(x, y - h / 2); c.rotate(a); MiniJeu.poser(c, 'paquet' + k, 0, h / 2 + 4, 1, 0, 1); c.restore(); },
+  dessin(c, g, t, dt) {
+    const M = MiniJeu; M.fond(c, 'mini-atelier', 0, 0, 360, 440, '#4a2a18'); let y = this.SOL; if (g.pile.length || g.etat === 'attente') ombre(c, g.pile[0] ? g.pile[0].x : 180, y + 2, 84, 11, .5); const bal = CALME ? 0 : Math.sin(t * 2.2) * .7;
+    if (g.etat === 'attente') { this.boite(c, 0, 176, y); this.boite(c, 1, 186, y - 38); } g.pile.forEach((p, i) => { p.t += dt; const q = Math.max(0, 1 - p.t * 6); this.boite(c, p.k, p.x + bal * i, y - q * 0, 0); y -= this.B[p.k][1] * .961; });
+    if (g.chute) this.boite(c, g.chute.k, g.chute.x, g.chute.y); for (const d of g.debris) this.boite(c, d.k, d.x, d.y, d.a);
+    const x = this.ou(g), hx = 180 + (x - 180) * .72, a = Math.cos(g.ph) * .12; c.strokeStyle = '#2a1408'; c.lineWidth = 5; c.beginPath(); c.moveTo(hx, -8); c.lineTo(x, 50); c.stroke(); c.strokeStyle = '#d9a35c'; c.lineWidth = 2.8; c.stroke(); M.poser(c, 'crochet', x, 44, .92, a, 0); const k = this.K[g.pile.length];
+    if (!g.chute && g.dans <= 0 && k != null && g.etat !== 'gagne') { const h = this.B[k][1]; c.strokeStyle = '#7a1a20'; c.lineWidth = 2.4; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x, 90); c.lineTo(x + s * this.B[k][0] * .36, 99); c.stroke(); } this.boite(c, k, x, 96 + h, a * .4); if (g.etat === 'jeu') { c.save(); c.setLineDash([3, 7]); c.strokeStyle = 'rgba(255,240,200,.32)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 104 + h); c.lineTo(x, this.haut_(g) - 4); c.stroke(); c.restore(); } }
+  }
+};
+
+/* 5. L'ampoule grillée : une seule ne s'allume plus. Les autres clignotent, pour ne pas aider. */
+MiniJeu.JEUX.ampoule = {
+  nom: 'L’ampoule grillée', consigne: 'Toute la guirlande boude à cause d’une seule ampoule grillée. Trouve-la, et recommence sur la suivante.', geste: ['Clique dessus', 'Tape dessus'], duree: 22, fonds: ['mini-sapin'],
+  gagne: 'Et la lumière fut. Ma facture aussi.', perd: 'On va dire que c’est une ambiance tamisée.', CO: ['255,80,50', '255,190,60', '70,235,130', '90,160,255', '240,110,255'],
+  debut(g) { g.but = visee(g, [6, 7, 7], 4); g.s = 0; this.poser(g); },
+  poser(g) {
+    const N = Math.min(30, 15 + Math.round(2.4 * g.points) - Math.round(5 * g.aide)), R = N > 22 ? 5 : 4, r = Math.random, H = g.H = []; g.s = 0; g.F = []; const X = 34, L = 292, h = 312 / R;
+    for (let i = 0; i <= R * 24; i++) { const j = Math.min(R - 1, Math.floor(i / 24)), f = i / 24 - j; H.push([j % 2 ? X + L * (1 - f) : X + L * f, 78 + j * h + Math.sin(f * Math.PI) * 24 + f * (h * .28) * (j < R - 1 ? 1 : 0)]); }
+    for (let i = 0; i < N; i++) { const q = (i + .5) / N * (H.length - 1), a = Math.floor(q), p = H[a], s = H[Math.min(H.length - 1, a + 1)], f = q - a; g.F.push({ x: lerp(p[0], s[0], f), y: lerp(p[1], s[1], f), k: (i * 2 + Math.floor(i / 5)) % 5, a: (r() - .5) * .5, ph: r() * 9, per: 2.2 + r() * 2.2 }); } g.mort = Math.floor(r() * N);
+  },
+  repos(g, dt) { g.s += dt; },
+  avance(g, dt) { g.s += dt; if (g.suite && (g.suite -= dt) <= 0) { g.suite = 0; this.poser(g); } },
+  eteinte(g, o, i) { if (i === g.mort) return !g.suite; if (g.suite || g.etat === 'gagne') return false; if (g.s * 60 < i * .8) return true; return g.points > 0 && mod(g.a + o.ph, o.per) < .34 + .05 * g.points; },
+  bas(g, p) {
+    if (g.suite) return; let b = -1, d = 30; g.F.forEach((o, i) => { const q = Math.hypot(p.x - o.x, p.y - o.y - 16); if (q < d) { d = q; b = i; } }); if (b < 0) return; const o = g.F[b];
+    if (b === g.mort) { g.suite = .55; Son.note(1046, .3, 'sine', .07); g.fx.onde(o.x, o.y + 18, { r: 130, vie: .6, c: '#ffe08a' }); MiniJeu.marque(g, o.x, o.y + 14, 1, auHasard(['Changée !', 'Et une de moins', 'Trouvée !'])); if (g.etat === 'jeu') g.F.forEach((z, i) => { if (i % 3 === 0) g.fx.gerbe(z.x, z.y + 18, { n: 4, t: 0, c: ['#ffe9a8'], v: 40, vie: [.2, .5], s: [5, 1] }); }); }
+    else { g.reste -= 2; MiniJeu.aie(g, o.x, o.y, auHasard(['Bzzzt !', 'Celle-là marchait', '220 volts']), false); g.fx.gerbe(o.x, o.y + 14, { n: 26, t: 1, c: ['#9fd8ff', '#fff'], v: [80, 320], vie: [.1, .35], s: [3, 1] }); }
+  },
+  dessin(c, g, t) {
+    const M = MiniJeu; M.fond(c, 'mini-sapin', 0, 0, 360, 440, '#0f3324'); c.fillStyle = 'rgba(4,12,16,.38)'; c.fillRect(0, 0, 360, 440); c.lineJoin = 'round'; c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 6; c.beginPath(); g.H.forEach(p => c.lineTo(p[0], p[1] + 3)); c.stroke(); c.strokeStyle = '#1f4a30'; c.lineWidth = 4; c.beginPath(); g.H.forEach(p => c.lineTo(...p)); c.stroke(); c.strokeStyle = 'rgba(150,210,160,.35)'; c.lineWidth = 1; c.stroke();
+    c.save(); c.globalCompositeOperation = 'lighter'; g.F.forEach((o, i) => { if (this.eteinte(g, o, i)) return; const k = this.CO[o.k], q = .85 + .15 * Math.sin(t * 5 + o.ph); c.fillStyle = halo(c, o.x, o.y + 20, 2, 40, `rgba(${k},${.85 * q})`, `rgba(${k},${.26 * q})`, `rgba(${k},0)`); rond(c, o.x, o.y + 20, 40); c.fill(); }); c.restore();
+    g.F.forEach((o, i) => { const e = this.eteinte(g, o, i); M.poser(c, e ? 'ampoule5' : 'ampoule' + o.k, o.x, o.y - 4, 1.02, o.a, .02); if (e && g.points > 1) { c.globalAlpha = i === g.mort ? .12 : .34; M.poser(c, 'ampoule' + o.k, o.x, o.y - 4, 1.02, o.a, .02); c.globalAlpha = 1; } });
+  }
+};
+
+/* 6. Concert de nuit : quatre grelots, une mélodie à refaire, de plus en plus longue */
+MiniJeu.JEUX.grelots = {
+  nom: 'Concert de nuit', consigne: 'Écoute les grelots, puis refais la même chose. Trois morceaux, de plus en plus longs. Les voisins dorment, profite.', geste: ['Clique, ou touches 1 à 4', 'Tape sur les grelots'], vies: 3, fonds: ['mini-atelier'],
+  gagne: 'Les voisins adorent. Enfin, ils tapent au mur, mais en rythme.', perd: 'C’était du jazz. Personne n’a rien compris, bravo.', N: [523.3, 659.3, 784, 1046.5], C: ['#ffd36b', '#ff6a5a', '#6be0a0', '#7ab8ff'],
+  debut(g) { g.but = 3; g.L = g.aide > .6 ? [2, 3, 4] : [[3, 4, 5], [3, 5, 6], [4, 5, 6]][g.niv]; g.B = Array.from({ length: 4 }, (_, i) => ({ x: 48 + 88 * i, y: 168 + (i % 3 ? 30 : 0), a: 0, v: 0, l: 0 })); g.ph = 'ecoute'; },
+  depart(g) { this.morceau(g); },
+  morceau(g) { const n = g.L[g.points]; g.S = []; while (g.S.length < n) { const k = Math.random() * 4 | 0; if (k !== g.S[g.S.length - 1] || Math.random() < .2) g.S.push(k); } this.ecouter(g); },
+  ecouter(g) { g.ph = 'ecoute'; g.i = 0; g.dans = .55; },
+  sonne(g, k) { const b = g.B[k], f = this.N[k]; b.v += (k % 2 ? 1 : -1) * 7; b.l = 1; Son.note(f, .9, 'triangle', .13); Son.note(f * 2.76, .5, 'sine', .035); Son.note(f * 5.4, .25, 'sine', .015); Son.souffle(.12, .035, 6000); g.fx.gerbe(b.x, b.y + 60, { n: 14, t: ['note', 'croche', 1], c: [this.C[k], '#fff'], v: [50, 190], a: -1.57, o: 2, g: -30, f: 1.6, vie: [.5, 1.1], s: [9, 6] }); g.fx.onde(b.x, b.y + 60, { r: 60, vie: .45, c: this.C[k], tord: 0 }); },
+  bouger(g, dt) { for (const b of g.B) { b.v += (-b.a * 60 - b.v * 3.2) * dt; b.a += b.v * dt; b.l = Math.max(0, b.l - dt * 2.6); } }, repos(g, dt) { this.bouger(g, dt); },
+  avance(g, dt) { this.bouger(g, dt); if (g.ph === 'joue' || (g.dans -= dt) > 0) return; if (g.ph === 'suite') return this.morceau(g); if (g.ph === 'refaire') return this.ecouter(g); if (g.i < g.S.length) { this.sonne(g, g.S[g.i++]); g.dans = g.i === g.S.length ? .42 : lerp(.5, .42, g.niv / 2) + .1 * g.aide; } else { g.ph = 'joue'; g.i = 0; } },
+  jouer(g, k) { if (g.ph !== 'joue') return; this.sonne(g, k); if (k !== g.S[g.i]) { g.ph = 'refaire'; g.dans = .9; return MiniJeu.aie(g, g.B[k].x, g.B[k].y, auHasard(['Couac !', 'Fausse note', 'Ouille, mes oreilles'])); } if (++g.i === g.S.length) { g.ph = 'suite'; g.dans = .75; MiniJeu.marque(g, 180, 300, 1, ['Bis !', 'Encore !', 'Bravo !'][g.points]); } },
+  bas(g, p) { const k = g.B.findIndex(b => Math.abs(p.x - b.x) < 44 && p.y > b.y - 20 && p.y < b.y + 116); if (k >= 0) this.jouer(g, k); },
+  touche(g, k) { if (/[1-4]/.test(k)) this.jouer(g, k - 1); },
+  dessin(c, g, t) {
+    const M = MiniJeu; M.fond(c, 'mini-atelier', 0, 0, 360, 440, '#4a2a18'); c.fillStyle = 'rgba(14,5,18,.42)'; c.fillRect(0, 0, 360, 440); const e = g.ph === 'joue';
+    c.save(); boite(c, -10, 62, 380, 18, 6); c.fillStyle = degrade(c, 0, 62, 0, 80, '#8a5428', '#4a2610'); c.fill(); c.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 13; i++) { c.beginPath(); c.ellipse(8 + i * 29, 62, 19, 6, 0, 0, TAU); c.fill(); } c.restore();
+    g.B.forEach((b, i) => { c.save(); c.translate(b.x, 78); c.rotate(b.a * .35); c.strokeStyle = '#c9a25c'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, b.y - 66); c.stroke(); c.translate(0, b.y - 78); if (b.l) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = b.l; c.fillStyle = halo(c, 0, 56, 4, 78, this.C[i], 'rgba(255,255,255,0)'); rond(c, 0, 56, 78); c.fill(); c.restore(); } M.poser(c, 'grelot' + i, 0, 0, 1 + b.l * .07, b.a * .4, .04); if (b.l) { c.globalAlpha = b.l * .5; c.globalCompositeOperation = 'lighter'; M.poser(c, 'grelot' + i, 0, 0, 1 + b.l * .07, b.a * .4, .04); } c.restore(); M.mot(c, String(i + 1), b.x, b.y + 122, 1, 15, 'rgba(255,236,196,.8)'); });
+    boite(c, 84, 338, 192, 44, 22); c.fillStyle = e ? '#1d6b43' : '#5a1826'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#d9b36c'; c.stroke(); M.mot(c, g.etat === 'attente' ? 'Chut…' : e ? 'À toi !' : 'Écoute…', 180, 362, 1, 23, '#fff6e0'); const S = g.S || []; for (let i = 0; i < S.length; i++) { rond(c, 180 + (i - (S.length - 1) / 2) * 20, 404, 6); c.fillStyle = (e || g.ph === 'suite') && i < g.i || !e && g.ph === 'ecoute' && i < g.i ? '#ffd36b' : 'rgba(255,255,255,.25)'; c.fill(); }
+  }
+};
+
+/* 7. Des parts égales : le couteau va et vient, et tout le monde surveille */
+MiniJeu.JEUX.buche = {
+  nom: 'Des parts égales', consigne: 'Coupe la bûche pile sur les pointillés. Autour de la table, on compare au millimètre.', geste: ['Clique, ou barre d’espace', 'Tape n’importe où'], vies: 3, fonds: ['mini-atelier'],
+  gagne: 'Au millimètre. Même ma tante n’a rien trouvé à dire.', perd: 'Quelqu’un a une part de trois kilos. On ne dira pas qui.', Y: 378, L: 143,
+  debut(g) { g.but = visee(g, [5, 5, 6], 4); g.C = []; g.ph = 0; g.k = 0; g.m = 0; g.tol = 14.5 - .8 * g.niv + 8 * g.aide; this.viser(g); },
+  viser(g) { for (let i = 0; i < 200; i++) { const u = (Math.random() - .5) * 2 * (this.L - 26); if ([...g.C, g.vise ?? 999].every(z => Math.abs(z - u) > 34)) { g.vise = u; return; } } g.vise = (Math.random() - .5) * 150; },
+  dec(g, u) { const n = g.C.length; return 9 * g.C.filter(z => z < u).length - 4.5 * n; },
+  x(g) { return 180 + 146 * Math.sin(g.ph); },
+  repos(g, dt) { if (g.etat !== 'perdu') g.ph += dt * 1.2; this.lame(g, dt); }, lame(g, dt) { if (g.m) { g.m += dt; if (g.m > .42) g.m = 0; } },
+  avance(g, dt) {
+    if (!g.m) g.ph += dt * (1.55 + .16 * g.niv + .10 * g.points - .35 * g.aide); else { const a = g.m; this.lame(g, dt); if (a < .10 && g.m >= .10) { const x = this.x(g), but = 180 + g.vise + this.dec(g, g.vise), e = x - but; g.fx.gerbe(x, 318, { n: 30, t: [0, 1], c: ['#7a4422', '#fff', '#f7e9cf'], v: [50, 260], a: -1.57, o: 2.2, g: 480, f: 1.4, vie: [.3, .8], s: [5, 2] });
+      if (Math.abs(e) <= g.tol) { g.C.push(g.vise); Son.toc(240); Son.souffle(.12, .15, 2600); MiniJeu.marque(g, x, 262, 1, Math.abs(e) < 4 ? 'Au millimètre !' : auHasard(['Belle part', 'Suivant !', 'Ça passe'])); if (g.etat === 'jeu') this.viser(g); } else { Son.toc(90); MiniJeu.aie(g, x, 262, auHasard(['Trop gros !', 'Trop petit !', 'Et ma part ?', 'La planche, non !'])); } } }
+  },
+  bas(g) { if (!g.m) { g.m = .001; Son.souffle(.1, .12, 3200); } }, touche(g, k) { if (k === 'ok' || k === 'Down') this.bas(g); },
+  dessin(c, g, t) {
+    const M = MiniJeu, L = this.L, Y = this.Y; M.fond(c, 'mini-atelier', 0, 0, 360, 440, '#4a2a18'); ombre(c, 180, Y - 6, 176, 13, .5); M.poser(c, 'plat', 180, Y, 1, 0, 1); const C = [...g.C].sort((a, b) => a - b), B = [-165, ...C, 165], [sx, sy, sl, sh, l, h, mx, my] = PLANCHE_MINI.buche, im = M.I['mini-objets'], k = ECH_MINI, g0 = mx - 165, g1 = g0 + sl / k; // g0 et g1 : les deux bouts de l'image
+    for (let i = 0; i < B.length - 1; i++) { const a = B[i], b = B[i + 1], d = 9 * i - 4.5 * C.length, x = 180 + a + d; if (i) { c.fillStyle = degrade(c, 0, Y - 92, 0, Y - 24, '#fbeccb', '#e6c48e'); boite(c, x - 4, Y - 90, 7, 66, 3); c.fill(); } const u = Math.max(a, g0), v = Math.min(b, g1); if (im) c.drawImage(im, sx + (u - g0) * k, sy, (v - u) * k, sh, x + u - a, Y - h + my, v - u, sh / k); else { c.fillStyle = '#4e2612'; c.fillRect(Math.max(x, 37), Y - 88, Math.min(b, L) - Math.max(a, -L), 66); } }
+    if (g.etat === 'jeu' || g.etat === 'pret') { const x = 180 + g.vise + this.dec(g, g.vise), p = 1 + .18 * Math.sin(t * 8); c.save(); c.setLineDash([6, 5]); c.lineWidth = 6; c.strokeStyle = 'rgba(20,6,10,.7)'; c.beginPath(); c.moveTo(x, Y - 102); c.lineTo(x, Y - 24); c.stroke(); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); c.restore(); c.fillStyle = '#ffd36b'; c.strokeStyle = '#3a1410'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, Y - 106); c.lineTo(x - 9 * p, Y - 122 * 1 - 3 * p); c.lineTo(x + 9 * p, Y - 122 - 3 * p); c.closePath(); c.stroke(); c.fill(); }
+    const q = g.m ? g.m < .10 ? g.m / .10 : g.m < .20 ? 1 : 1 - (g.m - .20) / .22 : 0, x = this.x(g); M.poser(c, 'couteau', x, 238 + 118 * clamp(q, 0, 1), 1.02, CALME || g.m ? 0 : Math.cos(g.ph) * -.08, 1);
+  }
+};
+
+/* 8. Perds si tu peux : pierre, papier cadeau, ciseaux, mais il faut lire la consigne */
+MiniJeu.JEUX.mains = {
+  nom: 'Perds si tu peux', consigne: 'Pierre, papier cadeau, ciseaux. Mehdi joue en premier. Mais lis la pancarte : une fois sur deux, il faut perdre exprès.', geste: ['Clique, ou touches 1 à 3', 'Tape sur un objet'], vies: 3, fonds: ['mini-atelier'],
+  gagne: 'Tu sais même perdre. C’est rare, chez les gagnants.', perd: 'Même pour perdre, tu as perdu. C’est presque un talent.', O: ['pierre', 'papier', 'ciseaux'],
+  debut(g) { g.but = visee(g, [8, 8, 9], 6); g.m = 0; g.ordre = 1; g.n = 0; g.r = 9; g.rire = 0; },
+  depart(g) { this.manche(g); },
+  manche(g) { const m = g.m, o = g.ordre; do { g.m = Math.random() * 3 | 0; g.ordre = g.n < 1 ? 1 : Math.random() < .5 ? 0 : 1; } while (g.n && g.m === m && g.ordre === o); g.n++; g.r = g.tot = lerp(3.1, 2.1, Math.min(1, g.points / g.but)) - .15 * g.niv + .9 * g.aide; g.ne = 0; g.att = 0; Son.note(g.ordre ? 520 : 300, .1, 'triangle', .06); },
+  repos(g, dt) { g.ne = (g.ne ?? 1) + dt; }, avance(g, dt) { g.ne += dt; g.rire = Math.max(0, g.rire - dt); if (g.att) { if ((g.att -= dt) <= 0) this.manche(g); return; } if ((g.r -= dt) <= 0) { g.choix = null; g.att = .75; g.rire = .8; MiniJeu.aie(g, 180, 250, auHasard(['Tu dors ?', 'Trop lent !'])); } },
+  choisir(g, k) {
+    if (g.att) return; g.choix = k; g.ck = 1; const bon = (g.m + (g.ordre ? 1 : 2)) % 3, X = 66 + 114 * k; if (k === bon) { g.att = .32; MiniJeu.marque(g, X, 330, 1, g.ordre ? auHasard(['Gagné', 'Bien vu', 'Dans ta barbe']) : auHasard(['Bien perdu !', 'Quelle défaite !', 'Nul, bravo !'])); }
+    else { g.att = .8; g.rire = .85; MiniJeu.aie(g, X, 330, k === g.m ? 'Égalité, ça compte pas' : g.ordre ? 'Il fallait gagner !' : 'Il fallait perdre !'); }
+  },
+  bas(g, p) { if (p.y > 306) this.choisir(g, clamp(Math.floor((p.x - 9) / 114), 0, 2)); }, touche(g, k) { const i = { 1: 0, 2: 1, 3: 2, Left: 0, Up: 1, Down: 1, Right: 2 }[k]; if (i != null) this.choisir(g, i); },
+  dessin(c, g, t, dt) {
+    const M = MiniJeu, e = Math.min(1, (g.ne || 0) * 7), G = g.ordre; M.fond(c, 'mini-atelier', 0, 0, 360, 440, '#4a2a18'); c.fillStyle = degrade(c, 0, 0, 0, 440, 'rgba(14,5,18,.30)', 'rgba(14,5,18,.12)', 'rgba(14,5,18,.5)'); c.fillRect(0, 0, 360, 440); const r = g.rire > 0 && !CALME ? Math.abs(Math.sin(t * 22)) * 9 : Math.sin(t * 2) * 2; ombre(c, 96, 298, 62, 9, .5); M.poser(c, 'mehdi', 96, 300 - r, 1.42, g.rire > 0 ? Math.sin(t * 22) * .05 : 0, 1);
+    c.save(); c.translate(252, 214); c.scale(.7 + .3 * e, .7 + .3 * e); c.shadowColor = '#000a'; c.shadowBlur = 16; c.shadowOffsetY = 6; c.fillStyle = '#f8eed9'; c.beginPath(); c.roundRect(-72, -64, 144, 128, 26); c.fill(); c.beginPath(); c.moveTo(-66, 18); c.lineTo(-96, 34); c.lineTo(-62, 44); c.fill(); c.shadowColor = 'transparent'; M.poser(c, this.O[g.m], 0, 0, 1.12, Math.sin(t * 3) * .06); c.restore();
+    c.save(); c.translate(180, 96); c.rotate((G ? -1 : 1) * .025); c.scale(.85 + .15 * e, .85 + .15 * e); c.shadowColor = '#0009'; c.shadowBlur = 10; c.shadowOffsetY = 5; c.fillStyle = G ? '#1d6b43' : '#a3182a'; boite(c, -112, -27, 224, 54, 12); c.fill(); c.shadowColor = 'transparent'; c.lineWidth = 3; c.strokeStyle = '#e8c988'; c.stroke(); M.mot(c, g.etat === 'attente' ? 'LIS-MOI' : G ? 'GAGNE !' : 'PERDS !', 0, 2, 1, 32, '#fff6e0', 'Limelight,serif', 400); if (g.etat === 'jeu' && !g.att) { c.fillStyle = 'rgba(255,240,200,.9)'; boite(c, -100, 18, 200 * clamp(g.r / g.tot, 0, 1), 4, 2); c.fill(); } c.restore();
+    g.ck = Math.max(0, (g.ck || 0) - dt * 4); this.O.forEach((o, i) => { const X = 66 + 114 * i, q = g.choix === i ? g.ck : 0; c.save(); c.translate(X, 372 + q * 5); c.fillStyle = degrade(c, 0, -52, 0, 52, '#6d2433', '#34101c'); c.shadowColor = '#000a'; c.shadowBlur = 10; c.shadowOffsetY = 5; boite(c, -52, -52, 104, 104, 22); c.fill(); c.shadowColor = 'transparent'; c.lineWidth = 2.5; c.strokeStyle = q ? '#fff' : '#d9b36c'; c.stroke(); M.poser(c, o, 0, -4, .86); c.restore(); });
+  }
+};
+
 /* ---------- Les onze décors à explorer, et le bureau de la salle Mehdi ----------
    z : zone à toucher, en % de l'image (gauche, haut, droite, bas). q : ce qu'on cherche. t, v, d : titre, histoire vraie, source.
    mehdi : x du centre, y du bas, largeur, part visible depuis le haut, retourné, teinte. nuit : clarté dans le noir, seuil des lumières qui restent allumées.
@@ -2463,7 +2744,7 @@ const TROUVE = ['Un ! Et c’est vrai, en plus.', 'Deux. Tu as l’œil.', 'Troi
 const REPERE = ['Hé ! J’étais bien caché, pourtant.', 'Bon. Tu m’as eu. Je file ailleurs.', 'Tu n’as rien vu. Il n’y a pas de Mehdi ici.', 'Zut. C’est la casquette, c’est ça ?'];
 
 /* ---------- Explorer le décor : la pièce dans le noir, une lanterne, cinq vrais secrets et un Mehdi caché ----------
-   Jamais obligatoire pour ouvrir une porte. Les cinq secrets d'une pièce donnent un joker : un indice tout de suite, une fois.
+   Jamais obligatoire pour ouvrir une porte. Les cinq secrets d'une pièce donnent un joker : un indice tout de suite et sans mini-jeu, une fois.
    Les images sont celles des Onze Portes (portes/img), les textes et les zones sont dans salles.js. Rien ne part sur le réseau. */
 const LANTERNE = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M8 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9h14l-1.500 14h-11Z" fill="currentColor" opacity=".3"/><path d="M5 9h14l-1.500 14h-11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 9l3-3h10l3 3ZM5 23h14v3H5Z" fill="currentColor"/><path d="M12 11.500c2.600 3 3.200 4.300 3.200 5.800a3.200 3.200 0 0 1-6.400 0c0-1.500.6-2.800 3.200-5.800Z" fill="currentColor"/></svg>';
 const Visite = {
@@ -2552,7 +2833,7 @@ const Visite = {
   },
   // Les cinq secrets : la pièce s'allume
   lumiere(e) {
-    const f = this.fx, p = CONFIG.portes[this.n - 1]; this.jourVise = 1; this.vague = { x: this.L.x, y: this.L.y }; Son.fanfareMaison(); this.dire(this.joker(this.n) ? 'Tu as tout trouvé ! Cadeau : un joker. Ton prochain indice dans cette pièce arrive sans attendre.' : 'Tu as tout trouvé !');
+    const f = this.fx, p = CONFIG.portes[this.n - 1]; this.jourVise = 1; this.vague = { x: this.L.x, y: this.L.y }; Son.fanfareMaison(); this.dire(this.joker(this.n) ? 'Tu as tout trouvé ! Cadeau : un joker. Il te donne un indice dans cette pièce, tout de suite et sans mini-jeu.' : 'Tu as tout trouvé !');
     f.eclat(e.x, e.y, { r: 700, vie: .8, c: '#fff6de' }); for (let i = 0; i < this.TOTAL; i++) { const z = this.centre(i), q = this.ecran(z.x, z.y); Fx.apres(.15 + i * .14, () => { f.onde(q.x, q.y, { r: 190, vie: .8, c: '#ffd98a', k: p.accent, tord: 0 }); f.gerbe(q.x, q.y, { n: 60, t: [1, 2], c: ['#ffd98a', '#fff', p.accent], v: [80, 420], f: 2, g: 220, vie: [.6, 1.6], s: [4, 1] }); }); }
     if (Jeu.n === this.n && Jeu.joue) { Jeu.cleInd = null; Jeu.indices(this.n); }
   },
@@ -2865,7 +3146,8 @@ function confettis(cv, coul) {
 
 /* ---------- Le jeu ---------- */
 const PIQUES = ['Raté. La porte ricane doucement.', 'Non. Mais j’aime ton audace.', 'La serrure refuse poliment.', 'Presque ? Non, pas du tout.', 'J’ai vu pire. Recommence.', 'Même le Père Noël grimace.'];
-const ATTENTE = [[60, 140, 240], [90, 200, 340], [120, 260, 420]], CHANGE = [1, 6, 10], ORD = ['', 'Première', 'Deuxième', 'Troisième'], EN = ['', 'une', 'deux', 'trois']; // secondes avant chaque indice, serrure par serrure ; énigmes qui changent après trois ratés
+const ATTENTE = [[30, 90, 160], [45, 120, 210], [60, 150, 260]], CHANGE = [1, 6, 10], ORD = ['', 'Première', 'Deuxième', 'Troisième'], EN = ['', 'une', 'deux', 'trois']; // secondes avant chaque mini-jeu à indice, serrure par serrure ; énigmes qui changent après trois ratés
+const MANETTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 6.500h9a5 5 0 0 1 4.900 4l1 5a2.900 2.900 0 0 1-5 2.500L15.500 16h-7l-1.900 2a2.900 2.900 0 0 1-5-2.500l1-5a5 5 0 0 1 4.900-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.300v4M6 11.300h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="12.600" r="1.200" fill="currentColor"/><circle cx="17.700" cy="10.200" r="1.200" fill="currentColor"/></svg>';
 const CADENAS = ouvert => `<svg viewBox="0 0 24 28" aria-hidden="true"><path d="${ouvert ? 'M6 14V8a6 6 0 0 1 11.500-2.400' : 'M6 14V9a6 6 0 0 1 12 0v5'}" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/><rect x="3" y="13" width="18" height="13" rx="3" fill="currentColor"/><circle cx="12" cy="18.500" r="2" fill="#2a1318"/><path d="M11 19h2l.7 4h-3.400Z" fill="#2a1318"/></svg>`, APPAREIL = '<svg viewBox="0 0 28 24" aria-hidden="true"><path d="M10 3h8l2 3h4a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h4Z" fill="currentColor"/><circle cx="14" cy="14" r="5" fill="#2a1318"/><circle cx="14" cy="14" r="2.600" fill="currentColor"/></svg>';
 const iconeSon = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 5v14l-4.500-4.500H4Z" fill="currentColor"/>${Son.muet ? '<path d="m15.500 9 5 6M20.500 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
 const btnSon = () => `<button type="button" class="rond" data-son aria-label="${Son.muet ? 'Remettre le son' : 'Couper le son'}">${iconeSon()}</button>`;
@@ -2905,9 +3187,9 @@ const Jeu = {
     if (r === 'ok') return this.regles(i); this.choisir(i, r === 'code' ? 'Ce lien ne marche plus. Demande le nouveau à Mehdi, ou tape ton code.' : 'Pas de réseau. Rouvre ton lien dans un instant, ou tape ton code.');
   },
   regles(i) {
-    const N = CONFIG.narrateur, vu = lire(cle('cabinet-regles-5'), false), s = $('seuil'); if (!vu) { s.classList.add('guide'); s.querySelector('.facade').remove(); s.querySelector('.comptoir').innerHTML = `${bulle('dit')}<div id="etape"></div>`; scrollTo(0, 0); }
+    const N = CONFIG.narrateur, vu = lire(cle('cabinet-regles-6'), false), s = $('seuil'); if (!vu) { s.classList.add('guide'); s.querySelector('.facade').remove(); s.querySelector('.comptoir').innerHTML = `${bulle('dit')}<div id="etape"></div>`; scrollTo(0, 0); }
     const e = $('etape'), mot = CONFIG.joueurs[i].mot; e.innerHTML = `${vu ? '' : this.principe()}<div class="suite"></div>`; this.parler(vu ? mot : `${mot} ${N.pitch}`);
-    bouton(e.lastChild, vu ? 'Entrer dans le cabinet' : 'Compris, j’y vais', () => { ecrire(cle('cabinet-regles-5'), true); this.mur(); }).focus({ preventScroll: true });
+    bouton(e.lastChild, vu ? 'Entrer dans le cabinet' : 'Compris, j’y vais', () => { ecrire(cle('cabinet-regles-6'), true); this.mur(); }).focus({ preventScroll: true });
   },
   // Le jeu en trois images, puis les bonus. Montré une fois à l'arrivée, et toujours là derrière le « ? » du mur
   principe() {
@@ -3026,11 +3308,16 @@ const Jeu = {
     sc.innerHTML = `<div class="panneau"><div class="grosse">${Array.from({ length: t }, (_, i) => `<i class="${i < s ? 'ok' : ''}${i === s - 1 ? ' neuve' : ''}">${CADENAS(i < s)}</i>`).join('')}</div><h2>${ORD[s]} serrure ouverte</h2><p>${r === 1 ? 'Plus qu’une. C’est la pire, évidemment.' : `Il en reste ${EN[r]}. Celle-ci n’était qu’un échauffement.`}</p></div>`;
     bouton(rangee(sc.firstChild), 'Attaquer la suivante', () => this.ouvrirPorte(n, this.plaisir)).focus({ preventScroll: true }); this.poserFouille(n); Xinxing.placer(); $('porte').scrollTop = 0; scrollTo(0, 0); Fx.cadenas(sc.querySelector('.grosse'), n, s - 1, t);
   },
+  // Les indices se gagnent à un mini-jeu (minijeux.js). Un court répit entre deux, compté seulement devant l'énigme. Le joker du décor passe devant tout ça.
   indices(n) {
-    const moi = Carnet.moi, el = $('indices'), s = (moi.serrure[n] || 0) + 1, k = n + '.' + s; if (!el || !this.d) return; const vus = moi.ind[k] || 0, reste = vus < 3 ? Math.max(0, ATTENTE[s - 1][vus] - (moi.tps[k] || 0)) : 0, jk = reste > 0 && Visite.joker(n), T = ENIGMES[n].indices(this.d), cle = [vus, reste > 0, jk, moi.tirage[n], s].join();
-    if (cle !== this.cleInd) { this.cleInd = cle; el.innerHTML = T.slice(0, vus).map(t => `<p class="indice">${esc(t)}</p>`).join('') + (vus < 3 ? `<button type="button" class="btn${jk ? ' or' : ' doux'}" id="ind"></button>` : ''); const b = $('ind'); b && b.addEventListener('click', () => { if (jk) moi.joker[cid(n)] = 1; moi.ind[k] = vus + 1; moi.indices[n] = (moi.indices[n] || 0) + 1; Carnet.garder(); Son.indice(); this.indices(n); if (jk) Visite.carte(n); }); }
-    const b = $('ind'), m = `${Math.floor(reste / 60)}:${String(reste % 60).padStart(2, '0')}`; if (b) { b.disabled = reste > 0 && !jk; b.innerHTML = jk ? `${LANTERNE}<span>Ton joker : l’indice ${vus + 1} tout de suite</span>` : reste > 0 ? `Indice ${vus + 1} sur 3 dans ${m}` : `Voir l’indice ${vus + 1} sur 3`; }
-    if (this.attendait && !reste && vus < 3 && Visite.n === n && !Voix.finir) Visite.dire('Au fait, ton indice est prêt. Il t’attend à côté de l’énigme.'); this.attendait = reste > 0;
+    const moi = Carnet.moi, el = $('indices'), s = (moi.serrure[n] || 0) + 1, k = n + '.' + s; if (!el || !this.d) return; const vus = moi.ind[k] || 0, reste = vus < 3 ? Math.max(0, ATTENTE[s - 1][vus] - (moi.tps[k] || 0)) : 0, jk = vus < 3 && Visite.joker(n), T = ENIGMES[n].indices(this.d), cle = [vus, reste > 0, jk, moi.tirage[n], s].join();
+    if (cle !== this.cleInd) {
+      this.cleInd = cle; el.innerHTML = T.slice(0, vus).map(t => `<p class="indice">${esc(fr(t))}</p>`).join('') + (jk ? `<button type="button" class="btn or" id="ind">${LANTERNE}<span>Ton joker : l’indice ${vus + 1} sans mini-jeu</span></button>` : '') + (vus < 3 ? '<button type="button" class="btn doux mini" id="mini"></button>' : '');
+      const donner = () => { if (this.n !== n || !this.joue || (moi.ind[k] || 0) !== vus) return null; moi.ind[k] = vus + 1; moi.indices[n] = (moi.indices[n] || 0) + 1; Carnet.garder(); this.indices(n); return T[vus]; };
+      if (jk) $('ind').addEventListener('click', () => { moi.joker[cid(n)] = 1; Son.indice(); donner(); Visite.carte(n); }); if ($('mini')) $('mini').addEventListener('click', () => { Son.clic(); MiniJeu.ouvrir({ cle: [moi.j, moi.manche, k, vus].join(), numero: vus + 1, laque: CONFIG.portes[n - 1].laque, donner }); });
+    }
+    const b = $('mini'); if (b) { b.disabled = reste > 0; b.innerHTML = MANETTE + (reste > 0 ? `<span>Mini-jeu pour l’indice ${vus + 1}, dans ${Math.floor(reste / 60)}:${String(reste % 60).padStart(2, '0')}</span>` : `<span>Joue pour gagner l’indice ${vus + 1} sur 3</span>`); if (reste < 15) MiniJeu.prepare(); }
+    if (this.attendait && !reste && vus < 3 && Visite.n === n && !Voix.finir) Visite.dire('Au fait, un mini-jeu t’attend à côté de l’énigme. Il y a un indice à gagner.'); this.attendait = reste > 0;
   },
   souffler(t) { let z = $('souffle'); if (!z) { z = document.createElement('div'); z.id = 'souffle'; z.innerHTML = bulle('ditp'); document.body.append(z); } z.classList.add('la'); Voix.ecrire($('ditp'), z.querySelector('.portrait'), t); clearTimeout(this.ts); this.ts = setTimeout(() => z.classList.remove('la'), 2600 + t.length * 45); },
   fermer() { Fx.nettoyer(); this.joue = false; if ($('fouille').open) $('fouille').close(); if ($('visite').open) $('visite').close(); clearInterval(this.horloge); this.demonter && this.demonter(); this.demonter = null; this.n = null; Xinxing.partir(); const z = $('souffle'); z && z.classList.remove('la'); },
@@ -3068,7 +3355,7 @@ const Jeu = {
     const av = this.vues, ap = Carnet.toutes(); this.vues = Object.fromEntries(Object.entries(ap).map(([c, p]) => [c, p.j]));
     if (av && Carnet.pret) for (const c in ap) if (!av[c] && !(Carnet.moi && ap[c].j === jid(Carnet.moi.j))) this.annoncer(+c.slice(1), ap[c]);
     this.dessinerMur(); this.tic(); if (!BETA && Carnet.enLigne) document.querySelectorAll('.onglets').forEach(o => { o.hidden = Carnet.ouvert(); }); const pr = this.n && Carnet.prise(this.n);
-    if (pr && this.joue && !this.avertie && pr.j !== jid(Carnet.moi.j) && av && !av[cid(this.n)]) { this.avertie = true; const d = document.createElement('div'); d.className = 'avis'; d.innerHTML = `<p><b>${esc(Carnet.nom(pr.j))}</b> vient d’ouvrir cette porte. Le cadeau est parti, mais tu peux finir pour le plaisir.</p>`; bouton(d, 'Choisir une autre porte', () => this.mur()); $('scene').prepend(d); }
+    if (pr && this.joue && !this.avertie && pr.j !== jid(Carnet.moi.j) && av && !av[cid(this.n)]) { this.avertie = true; if (MiniJeu.g) $('fouille').close(); const d = document.createElement('div'); d.className = 'avis'; d.innerHTML = `<p><b>${esc(Carnet.nom(pr.j))}</b> vient d’ouvrir cette porte. Le cadeau est parti, mais tu peux finir pour le plaisir.</p>`; bouton(d, 'Choisir une autre porte', () => this.mur()); $('scene').prepend(d); }
     if (!$('seuil').hidden && $('etape') && $('etape').querySelector('.prenoms')) $('etape').querySelectorAll('[data-i]').forEach(b => b.classList.toggle('servi', !!Carnet.etat.gagnants[jid(+b.dataset.i)]));
     if ($('mj').open) MJ.etat();
   },
@@ -3176,7 +3463,7 @@ const ouvrirInvitation = v => Jeu.parLien(v.i, v.c);
 Fx.demarrer(); Ambiance.demarrer();
 Carnet.surChange = () => Jeu.maj(); Carnet.inconnu = () => Jeu.inconnu(); const arrivee = BETA ? null : invite(true); if (arrivee) { const m = Carnet.moi; Carnet.moi = null; Carnet.demarrer(); Carnet.moi = m; } else Carnet.demarrer();
 // Le film d'abord, une fois par appareil. Le premier écran s'installe derrière le rideau. Le lien privé reste dans l'adresse jusque-là, pour survivre à une page rechargée.
-Film.entree(() => { if (arrivee) { invite(); ouvrirInvitation(arrivee); } else if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) { if (lire(cle('cabinet-regles-5'), false)) Jeu.mur(); else { Jeu.seuil(); Jeu.regles(Carnet.moi.j); } } else { Carnet.moi = null; Jeu.seuil(); } });
+Film.entree(() => { if (arrivee) { invite(); ouvrirInvitation(arrivee); } else if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) { if (lire(cle('cabinet-regles-6'), false)) Jeu.mur(); else { Jeu.seuil(); Jeu.regles(Carnet.moi.j); } } else { Carnet.moi = null; Jeu.seuil(); } });
 addEventListener('resize', () => Jeu.ajuster());
 addEventListener('hashchange', () => { const v = BETA ? null : invite(); if (!v) return; if (Film.suite) { Film.suite = () => ouvrirInvitation(v); return; } Jeu.fermer(); ouvrirInvitation(v); });
 setInterval(() => Jeu.tic(), 250); Chasse.demarrer(); if (BETA) Beta.demarrer();
