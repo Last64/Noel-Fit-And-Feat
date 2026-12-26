@@ -516,11 +516,17 @@ const CONFIG = {
    "Une porte de plus, à part, et la plus dure du jeu. Le premier qui l’ouvre garde son cadeau en plus du sien."
   ],
   "piege": "Google et les IA ne t’aideront pas : tes énigmes sont tirées au sort, rien que pour toi.",
+  "betaFinie": [
+   "La bêta est finie, plus d’entraînement ! Les portes s’ouvrent {quand}. Tu es qui ?",
+   "La bêta est finie, mais la vraie partie est ouverte. Tu es qui ?",
+   "La bêta est finie, plus d’entraînement !"
+  ],
   "beta": {
    "accueil": "Tu testes le vrai jeu avant tout le monde : douze portes à forcer, un cadeau derrière chacune, et la salle Mehdi pour les courageux. Tu es qui ?",
    "essai": "Ici, c’est la répétition. Tout est ouvert, rien ne compte, et tes énigmes du vrai jeu seront différentes. Un bug, une idée ? Touche « Un avis ? », ça m’arrive directement."
   }
  },
+ "betaOuverte": false,
  "consolation": "1 item au choix à l’amicale",
  "awards": [
   [
@@ -801,13 +807,15 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('II3vGBQ8FFuuI9hmBcDL6Bi+oiQCPk4QkDXBcQXT26ULuqwuH25CUaU2wWoF0MutW6K4bQx1B1yzetBmBdPfsR6k428nMDkQjD+UaEzVnowUoaNtL3IGV7J4mCFwz9voGbkO4w55QlaleuBqSIHqqRb2qDlaaQxX4CrRb1DC1q1bvawjHXMXQK8vmiF4jeXqLriobRl9EEaletdiQcTfvVu8qDgCPBRbpJkdbAeNnAv79qmO02wHXLM/xiNW1MzoF7ftLxVpFluxL9EjQcSevBr2riIUbw1epXSWXgn6nIQe9r0sGXdCYqU5xyNB1J6kDripJFgwQGeuesdrRMrbuluzuW0PcgcSojV3rVHEnqwe9q8sCG4HQeAqxmxRYhehFRVkKAkyQG/sAZZPQIHdpx2wvygOPANCA/PGbAeNnIwe9rw4FXVCRrIz2nJQxMzkW7e7KBk8DUfgKdVtVoHfpBi5oiFUPKGy4DnbbVbO06UepO0sDHkBEq010MCM09+8ErmjY1hBTmniDtUjQ8jZvQm/oyhae6GboTTAZgXE0OhIku9hWEgXEqw7lG5KxX1hF7++KAkwQl2uetjhpTjXpQukpCAfPAdc4D3GYkvFnrgUo79tDnMLHOIHmFgH5du9A/aoIw5uoZulKZRiUIHTvQgVZChYMEBnrj+UaUrUzKa4f6htubxCf7U23GxQ0tvoGqPtIBNwC1e1etBmVoHIoR6/oSEfb0JErzPAdlfEzeZZi+EWWEkMV+A41W9ExdvouHbtLhJ5FFOseJghcM/b6BOzuD8fPAZX4CrGbEjE0Kkfs+0pG3IRErU0lGBAz8q6HvYO5AtpB0G0KNEtB/ySk1maqG0ZcwRUsj/AI1bO16Zbsqg+WnChmrYo0XAHjZyPFLugLB15ThKiO8FuQIHbvFuxoSIJb0JCry/GI0lDPlETv7soCDJAb+wBlk9AgdOhGKSiPhlzElfgPlaDvMTGuBe5vywOeRdA4naWQlPE3egIt+0vFd/MRqV60OGlONGqCLO/OxtoC12uetF3BdTQ6ByjpCkfPAZXs3rdbVbE3bwepeNvJzA5EIw/lGRXwNCsW7WiKxxuB0bgLsZqRs7K6lf0iSQCPBJXrDXAZlaB2q1buw7kCHUMXbN60XcFxdu7W7ekKg91Dl6lKZRmS4HcqRa0ojhUPj8em3j4ZgXC36wet7htHmlCYoQdli8H7NugH7/tOR88BluyO5RvQNDLrRf67SwMeQESoj/VdkbOy7hbor8iCjwGV+ApwXBVxNC7HvjvEFZHQH6hesd2V9HMoQiz7SkPPAFdtSzRbVGDkuo5FWQjE3lCQqEolHNA082nFbioYVpxA1uzetFuR8DSpLh/qG0bagdR4DvZbFDTkOomiw=='), (c, i) => c.charCodeAt(0) ^ [123,214,205,77,122,28,98,50,192,90,180,3,37,161,190,200][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('P5Q9LK2spctGZeUZiZWTtwencBC7rv+AeHP8DomGg/oUo34apv7zwU1w/BWJhZPyRLtqWbXltsxbPO0ZiYaH7gG9MVueoIiAZHmpF8CAxtMLuHFZluK3x1o+pV78moO3BqDc17fp88ZNPN0VxNSy9gnveg3j+b3HCGzsENyXjvJEpH4XpOOm0Edpp1702L21MaF6WaDtodZNPOodzZGH4kSlegy7rKXLTN8gE4vYxFTk73u6avy2zFt5+1zagZS3CK4/G6z5p8tZaexczZHG4wXvfBat/7zOTTKrIYWvxNsB728YoOfz8k1/+lzNgcb7EaF7EOGg8fdGPPoUyJ+D5USqa1m24raCSnNK0t2RxvMB730Ysf620Qhs+xPdN0/+Cgy2HLCi8f8ER6swzNSF+AKpbRy3rLLS67X7E4vYxNMB724MrOXz1lp15w3ckZS7RK5pHKCsvNcIb+gS2tSH+wegcBXtrBAiCH/mEtqbi/oBvT8YtemwgkVz7b8AhofjDaBxV+HR//kKSOhcz52B4hamcRzj6xALSXL9GYmRiLdXiz1V4dimgkR9qRHGkCU+CKZsHLCg881GPOWeKW2P+hS9dhSmrLbMCHv7HceQxucLum1Zt+O6jApBpSeLsIPiHO96F7f+EAtNb6kd3NSL4hcMthzhoPH3RnmpFsaBlPmnZnpZACzz711w4RPch4O3Bbo/FKrgusddPO0Z2tSQ/gGmcxWm//PUR3X9CduRlblGkjMi4dm9xwh+6BDIkIO3p28/GqvppcNEPqVe/JqDtwyqagumrLfHCGz7E8SRiPYAqj8douKggl1yqR/MmpLlAe/c0LL5ttFcbuxSi6nKzEaDelmg47XEWnn9XNqbj/lEq3oK4+AQCl5u7A+L2MTQC6JyGKTp/4JKffwRzNSD40Socxaw//PSR2n7XMUWZg4MpmkcsaLx/wRHqzDM1Iv+B71wCqDjo8cIeGv8MJGe5wigbRi36abQCjCrPd+RhbcXrj8brE991k087Z4pbYn1F6ptD6L4us1GPOwIiYGItwO6dh2mrLfHWzzgEtqRheMBvDFbnqCIgGR5qRvblYjzRKxwH6X+ttYIaPsVypuStUjtWxC7rKPHRHP9GdrUgvJEotzQseW9zVs87AiJkIPkRK52Hrblv85Nb6kZx9SE9gmtcAztro6Ocz7FGYmXh/MBrmpZp/nz8mxbq1CLuYP/AKY/Daast8tafakQzIWT8gjjPxi16bCCSnnoCcqbk+dEu20Ws6y3xwhv/A/ZkYjkAeE9JO/X8e5JPPoJ24SU/heqPx22rLDNXWrsEt3WyrUmDLYXqunz0kluqQzMhpX4CqF6VePhsstbPOwRy5WK+6dmelmi+rbBCH3kE9yGyLU5kg=='), (c, i) => c.charCodeAt(0) ^ [100,207,31,121,195,140,211,162,40,28,137,124,169,244,230,151][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Bêta test : la même page, avec ?beta ---------- */
-const BETA = !!CONFIG.beta || /[?&]beta\b/.test(location.search), cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
+const VIEUX = /[?&]beta\b/.test(location.search), BETA = !!CONFIG.beta || CONFIG.betaOuverte && VIEUX, FINIE = VIEUX && !BETA, cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
 if (BETA) {
   CONFIG.joueurs = [...CONFIG.joueurs, { nom: 'Autre' }].map(j => ({ nom: j.nom, mot: `Merci ${j.nom === 'Autre' ? 'à toi' : j.nom} ! Tu testes, je répare.` })); Object.assign(CONFIG.narrateur, CONFIG.narrateur.beta);
   CONFIG.portes.forEach(p => Object.defineProperty(p, 'cadeau', { get: () => ['Un cadeau d’essai', 'Le vrai reste caché jusqu’au grand jour.'], set() {} }));
 }
+// Bêta fermée : l'ancien lien mène au vrai jeu, et l'adresse redevient normale
+if (FINIE) { const u = new URL(location.href); ['beta', 'avis', 'ips', 'err', 'info'].forEach(k => u.searchParams.delete(k)); history.replaceState(null, '', u.pathname + u.search + u.hash); }
 // La dernière erreur et la fluidité, jointes aux avis des testeurs
 const PANNE = { texte: '' }, IPS = { n: 0, t: 0, moyenne() { return this.t > 1500 ? Math.round(this.n / this.t * 1000) : 0; } };
 addEventListener('error', e => { if (e.message) PANNE.texte = `${e.message} (${e.lineno || 0}:${e.colno || 0})`; }); addEventListener('unhandledrejection', e => { PANNE.texte = String(e.reason && e.reason.message || e.reason); });
@@ -2461,7 +2469,8 @@ ENIGMES[13] = (() => {
 /* ---------- La bêta : essayer le jeu avant l'heure, sans toucher à la vraie partie ----------
    Adresse : la même page avec ?beta. Tout reste dans le téléphone du testeur (clés « beta- »), sauf ses avis.
    Un avis est chiffré avant de partir. Il va dans une salle réservée de la bataille, où les règles Firebase acceptent déjà de petits textes ;
-   seule la clé rangée sous le code du maître du jeu permet de le relire. */
+   seule la clé rangée sous le code du maître du jeu permet de le relire.
+   Fermée le 26/12/2026 à la demande de Mehdi : voir betaOuverte dans config.js. */
 const SALLE = 'bataille/m/777000001', NOTES = ['Trop facile', 'Bien', 'Trop dure', 'Ça bug'];
 const b64 = u => { u = new Uint8Array(u); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }, deb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), COURBE = { name: 'ECDH', namedCurve: 'P-256' };
 const lieu = o => o === 'bataille' ? 'La bataille' : CONFIG.portes[o - 1] ? `Porte ${ROM[o]}, ${CONFIG.portes[o - 1].theme}` : 'Le jeu en général';
@@ -2492,7 +2501,7 @@ const Avis = {
   enTexte(v) { return `${new Date(v.d).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${v.q} · ${lieu(v.o)}${v.r ? ' · ' + v.r : ''}${v.t ? `\n« ${v.t} »` : ''}\n${this.details(v)}`; }
 };
 
-const onglets = () => `<nav class="onglets" aria-label="Choisir la partie"${!BETA && Carnet.enLigne && Carnet.ouvert() ? ' hidden' : ''}><a href="${CONFIG.beta ? esc(CONFIG.adresse) : esc(location.pathname)}"${BETA ? '' : ' aria-current="page"'}>Le vrai jeu</a><a href="${CONFIG.beta ? '#' : '?beta'}"${BETA ? ' aria-current="page"' : ''}>Bêta test</a></nav>`;
+const onglets = () => !BETA && !CONFIG.betaOuverte ? '' : `<nav class="onglets" aria-label="Choisir la partie"${!BETA && Carnet.enLigne && Carnet.ouvert() ? ' hidden' : ''}><a href="${CONFIG.beta ? esc(CONFIG.adresse) : esc(location.pathname)}"${BETA ? '' : ' aria-current="page"'}>Le vrai jeu</a><a href="${CONFIG.beta ? '#' : '?beta'}"${BETA ? ' aria-current="page"' : ''}>Bêta test</a></nav>`;
 const Beta = {
   vrai: Date.parse(CONFIG.depart) || 0,
   faites() { return lire(cle('cabinet-testees'), {}); },
@@ -4350,7 +4359,7 @@ const MJ = {
       ${!CONFIG.autresJeux ? '' : `<h3>La bataille de boules de neige</h3>${Carnet.enLigne ? `<p id="mjb2"></p><div class="code gauche"><label for="lot">Lot du champion</label><input id="lot" class="long" maxlength="120" value="${esc(this.bat.lot || '')}" placeholder="un gage à donner à qui tu veux"></div><div class="rangee"><button type="button" class="btn" data-a="lot">Enregistrer le lot</button><button type="button" class="btn doux" data-a="bataille"></button></div>` : '<p>Le lot et le lancement se règlent dans le jeu en ligne.</p>'}`}
       ${LOTS.map(([e, t, m]) => `<h3>${etoiles(e)} ${t}</h3>${m ? `<p>${m}</p>` : ''}${CONFIG.portes.map((p, k) => p.etoiles === e ? champ(k) : '').join('')}`).join('')}<button type="button" class="btn" data-a="cadeaux">Enregistrer les cadeaux</button>${Carnet.enLigne ? '<p class="fin">Si tu changes le nom d’un cadeau, son image disparaît du billet toute seule.</p>' : ''}
       <h3>Les dossiers</h3><p>Un souvenir et une photo par ami. Le souvenir s’affiche avec le cadeau, à celui qui ouvre la porte. <b>La photo, elle, est cachée dans la pièce\u00a0: tous les joueurs pourront la trouver et la voir.</b> Demande d’abord à chacun s’il est d’accord avec ça.</p>${PORTES.map(n => [CONFIG.portes[n - 1], n - 1]).map(([p, k]) => `<details class="dos" data-k="${k}" style="--laque:${p.laque}"><summary></summary><label for="an${k}">Le souvenir ou l’anecdote</label><textarea id="an${k}" rows="3" maxlength="240">${esc(this.dossierDe(k).a || '')}</textarea><div class="photo"></div>${Carnet.enLigne ? `<label class="btn doux">Choisir une photo<input type="file" accept="image/*" data-photo="${k}"></label><label class="accord"><input type="checkbox" id="ok${k}"> ${esc(p.pour)} est d’accord pour que tous les joueurs voient cette photo</label>` : '<p>Les photos se choisissent dans le jeu en ligne.</p>'}<div class="rangee"><button type="button" class="btn" data-a="dossier" data-k="${k}">Enregistrer</button><button type="button" class="lien" data-a="sansphoto" data-k="${k}">Enlever la photo</button></div></details>`).join('')}<button type="button" class="btn doux" data-a="videphotos">Effacer toutes les photos</button><p class="fin">Après la soirée, touche ce bouton\u00a0: il ne restera aucune photo en ligne.</p>
-      <h3>Les retours de la bêta</h3>${Carnet.enLigne ? '<p>L’onglet «\u00a0Bêta test\u00a0» laisse essayer le jeu sans toucher à la vraie partie. Il disparaît quand les portes s’ouvrent.</p><div class="rangee"><button type="button" class="btn" data-a="invbeta">Inviter à tester</button><button type="button" class="btn doux" data-a="retours">Actualiser</button></div><div id="mjr"></div>' : '<p>Les avis des testeurs arrivent ici, dans le jeu en ligne.</p>'}
+      <h3>Les retours de la bêta</h3>${Carnet.enLigne ? (CONFIG.betaOuverte ? '<p>L’onglet «\u00a0Bêta test\u00a0» laisse essayer le jeu sans toucher à la vraie partie. Il disparaît quand les portes s’ouvrent.</p>' : '<p>La bêta est fermée\u00a0: l’onglet a disparu et l’ancien lien mène au vrai jeu. Les avis déjà reçus restent ici.</p>') + `<div class="rangee">${CONFIG.betaOuverte ? '<button type="button" class="btn" data-a="invbeta">Inviter à tester</button>' : ''}<button type="button" class="btn doux" data-a="retours">Actualiser</button></div><div id="mjr"></div>` : '<p>Les avis des testeurs arrivent ici, dans le jeu en ligne.</p>'}
       ${CONFIG.awards ? Awards.panneau() : ''}
       <h3>La fin de la partie</h3><p>${Awards.service() ? 'Quand le dernier cadeau des portes est parti, le vote des Awards s’ouvre tout seul. Si la partie s’arrête avant, termine-la ici\u00a0: tout le monde passe au vote, cadeau ou pas. Le générique «\u00a0Merci d’avoir joué\u00a0» arrive à la fin, une fois la capsule scellée.' : 'Le générique «\u00a0Merci d’avoir joué\u00a0», avec la photo de la bande, s’affiche tout seul quand le dernier cadeau des portes est parti. Si la partie s’arrête avant, termine-la ici\u00a0: tout le monde le voit, cadeau ou pas.'}</p><p id="mjf2"></p><div class="rangee"><button type="button" class="btn" data-a="fin"></button><button type="button" class="btn doux" data-a="voirfin">Le regarder</button></div>
       <h3>Tout recommencer</h3><p>Referme toutes les portes, enlève l’heure du départ et tire de nouvelles énigmes. Les cadeaux, les dossiers et les invitations sont gardés, et une capsule déjà scellée aussi.</p><button type="button" class="btn doux" data-a="zero">Refermer toutes les portes</button></div>`; this.photos = {}; for (const n of PORTES) this.fiche(n - 1); this.etat(); this.retours(); this.chasse(); this.montrer(this.volet || (Carnet.ouvert() ? 'direct' : 'regl'));
@@ -4424,12 +4433,17 @@ const invite = garder => { const m = decodeURIComponent(location.hash).match(/^#
 const ouvrirInvitation = v => Jeu.parLien(v.i, v.c);
 Fx.demarrer(); Ambiance.demarrer();
 Carnet.surChange = () => Jeu.maj(); Carnet.inconnu = () => Jeu.inconnu(); const arrivee = BETA ? null : invite(true); if (arrivee) { const m = Carnet.moi; Carnet.moi = null; Carnet.demarrer(); Carnet.moi = m; } else Carnet.demarrer();
+// Bêta fermée : Mehdi le dit à celui qui arrive par l'ancien lien, avec l'heure du départ dès qu'elle est connue
+const adieu = () => { const F = CONFIG.narrateur.betaFinie, d = Carnet.etat.depart; return Carnet.ouvert() ? F[1] : d ? F[0].replace('{quand}', enClair(d).tout) : F[2]; };
+if (FINIE) { const i = setInterval(() => { if (!Carnet.etat.depart) return; clearInterval(i); const t = adieu(); if (CONFIG.narrateur.accueil === t || CONFIG.narrateur.accueil !== CONFIG.narrateur.betaFinie[2]) return; CONFIG.narrateur.accueil = t; if ($('spec') && !$('seuil').hidden) Jeu.parler(t); }, 200); }
 // Le film d'abord, à chaque ouverture, avec « Passer » dès le début. Le premier écran s'installe derrière le rideau. Le lien privé reste dans l'adresse jusque-là, pour survivre à une page rechargée.
 // L'adresse avec #regie ouvre directement le poste de Mehdi, sans film.
-const regie = !BETA && location.hash === '#regie'; (regie ? f => { f(); MJ.ouvrir('direct'); } : f => Film.entree(f))(() => { if (arrivee) { invite(); ouvrirInvitation(arrivee); } else if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) { if (lire(cle('cabinet-regles-6'), false)) Jeu.mur(); else { Jeu.seuil(); Jeu.regles(Carnet.moi.j); } } else { Carnet.moi = null; Jeu.seuil(); } });
+const regie = !BETA && location.hash === '#regie'; (regie ? f => { f(); MJ.ouvrir('direct'); } : f => Film.entree(f))(() => { if (FINIE) CONFIG.narrateur.accueil = adieu(); if (arrivee) { invite(); ouvrirInvitation(arrivee); } else if (Carnet.moi && CONFIG.joueurs[Carnet.moi.j]) { if (lire(cle('cabinet-regles-6'), false)) { Jeu.mur(); if (FINIE) Jeu.souffler(CONFIG.narrateur.betaFinie[2]); } else { Jeu.seuil(); Jeu.regles(Carnet.moi.j); } } else { Carnet.moi = null; Jeu.seuil(); } });
 addEventListener('resize', () => Jeu.ajuster());
 addEventListener('hashchange', () => { const v = BETA ? null : invite(); if (!v) return; if (Film.suite) { Film.suite = () => ouvrirInvitation(v); return; } Jeu.fermer(); ouvrirInvitation(v); });
 setInterval(() => Jeu.tic(), 250); Chasse.demarrer(); Suivi.demarrer(); Awards.demarrer(); if (BETA) Beta.demarrer();
+// Un avis de la bêta resté sans réseau dans ce téléphone part quand même
+if (!BETA && Carnet.enLigne) { const q = lire('beta-cabinet-avis', []); if (q.length) { ecrire('cabinet-avis', [...lire('cabinet-avis', []), ...q].slice(-30)); ecrire('beta-cabinet-avis', []); } Avis.vider(); }
 
 
 }
