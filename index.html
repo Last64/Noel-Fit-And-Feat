@@ -454,6 +454,32 @@ dialog>p,#mjregl>p,dialog .rangee{margin-bottom:10px}.code.gauche{margin:10px 0 
 .egomot{position:absolute;left:0;top:0;margin:0;padding:10px 16px 6px;border-radius:16px 16px 16px 3px;background:#fffaf0;color:#2a1a0a;font:700 20px/1.200 var(--ui);max-width:min(320px,70vw);box-shadow:0 6px 18px #0008;pointer-events:none;animation:paraitre .2s}
 @media(max-width:699px){#tableau.vu-ego .boutils{grid-template-columns:1fr 1fr}#tableau.vu-ego .boutils button{min-height:46px;font-size:16px;flex-direction:row;justify-content:center}#tableau.vu-ego .boutils button:first-child{grid-column:1/-1}#tableau.vu-ego .boutils button:last-child{grid-column:auto}}
 #tableau.vu-ego .boutils button{padding:10px 18px 7px}
+
+/* ---------- Le téléphone d'Amélie : le combiné se décroche, le mot sort à côté (telephone.js) ---------- */
+#accroche .tabl.objet[data-k=telephone]{width:184px;position:relative}.tel{position:relative}.tel .combine{position:absolute;left:0;top:0;transform-origin:17% 25%;transition:transform .22s cubic-bezier(.3,1.500,.6,1)}
+#accroche .tabl[data-k=telephone]:hover .combine{transform:rotate(-4deg)}#accroche .tabl.leve .combine{transform:translateY(-3%) rotate(-24deg)!important}#accroche .tabl.parle .combine{animation:cause .11s linear infinite alternate}#accroche .tabl.sonne .tel{animation:drelin .95s linear 2}
+.allo{position:absolute;z-index:2;left:50%;top:-20px;padding:5px 13px 6px;border-radius:14px;background:var(--papier);color:var(--encre);font:700 19px/1.150 var(--texte);white-space:nowrap;box-shadow:0 8px 18px -8px #000;pointer-events:none;transform-origin:0 100%;animation:allo .3s cubic-bezier(.3,1.700,.5,1) both}.allo::before{content:"";position:absolute;left:4px;bottom:-9px;border:9px solid transparent;border-top-color:var(--papier);border-left:0;transform:skewX(24deg)}
+.telmot{position:absolute;width:0;height:0;pointer-events:none}.telmot .allo{left:6px;top:auto;bottom:10px;font-size:22px}
+@keyframes drelin{0%,56%,100%{transform:none}4%,12%,20%,28%,36%,44%,52%{transform:translate(-1.500px,0) rotate(-1.800deg)}8%,16%,24%,32%,40%,48%{transform:translate(1.500px,-1px) rotate(1.800deg)}}@keyframes cause{from{transform:translateY(-3%) rotate(-24deg)}to{transform:translateY(-4.500%) rotate(-26deg)}}@keyframes allo{from{transform:scale(.3) rotate(-14deg);opacity:0}to{transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.tel .combine{transition:none}#accroche .tabl.parle .combine,#accroche .tabl.sonne .tel,.allo{animation:none}}
+
+/* ---------- La semaine de Thibault : le bloc du Parti, son tampon, et le Taï-Chibault en carton qui tangue de plus en plus (semaine.js) ---------- */
+#tableau.vu-acolyte2{--v:1vh;--b:min(40vw,600px,64*var(--v));background:radial-gradient(ellipse 80% 75% at 50% 45%,#b3121af5,#5c080dfb 60%,#1c0305)}#tableau.vu-acolyte2[open]{grid-template:auto minmax(0,1fr)/minmax(0,1fr);gap:clamp(4px,1.200vh,14px);padding:clamp(12px,2.600vh,30px) 14px clamp(10px,2vh,22px)}
+#tableau.vu-acolyte2::before{content:"";position:absolute;left:50%;top:52%;width:180vmax;height:180vmax;margin:-90vmax;background:repeating-conic-gradient(#ff3a2a1c 0 7.500deg,#0000 7.500deg 15deg);pointer-events:none}#tableau.vu-acolyte2>*{position:relative}#tableau.vu-acolyte2>[data-x]{position:absolute}
+.decret{padding:clamp(5px,1.100vh,10px) clamp(14px,4vw,54px) clamp(2px,.700vh,6px);text-align:center;background:linear-gradient(#d8161e,#a90c13);border:solid #ffd24a;border-width:3px 0;box-shadow:0 8px 24px #0008}.decret small{display:block;font:600 clamp(13px,1.900vh,16px)/1.200 var(--ui);color:#ffe2a6}.decret b{display:block;font:700 clamp(21px,min(4.600vh,3vw),40px)/1.120 var(--ui);color:#ffd84e;text-shadow:0 2px 0 #6a0508}
+.semaine{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3.500vw,60px);width:100%;height:100%;min-height:0}.cal{display:grid;justify-items:center;gap:clamp(8px,1.800vh,18px)}.bloc{position:relative;width:var(--b);aspect-ratio:732/872;cursor:pointer;filter:drop-shadow(0 20px 26px #0009)}.bloc>img:first-child{width:100%;height:100%;display:block}
+.feuillet{position:absolute;left:6%;top:29.800%;width:88%;height:68%;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;padding:calc(var(--b)*.035) calc(var(--b)*.02) calc(var(--b)*.03);background:linear-gradient(165deg,#f4ecdc,#e0d2bf);color:#1d1412;text-align:center;border-radius:1px}.feuillet small{font:600 calc(var(--b)*.046)/1.200 var(--ui);color:#a50d13}.feuillet p{text-wrap:balance;font:600 calc(var(--b)*.045)/1.250 var(--ui);color:#4a2c22;margin:0;padding:0 3%}
+.jour{position:relative;font:700 min(calc(var(--b)*.200),calc(var(--b)*1.180/var(--n)))/1 var(--ui);letter-spacing:.01em;padding-top:.14em;white-space:nowrap}.jour i{position:relative;font-style:normal;display:inline-block}.jour.mot{transform:translateY(-32%)}.jour.total{font-size:calc(var(--b)*.150);line-height:1.080;white-space:normal}.jour.total i{color:#c4101a;transform:scale(1.350) rotate(-5deg);transform-origin:70% 70%;margin-right:.1em}
+.encre{position:absolute;opacity:0;pointer-events:none}.encre.seul{height:1.340em;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-7deg)}.encre:not(.seul){top:52%;transform:rotate(-6deg)}.tamponne .encre{opacity:.94}.tamponne .jour:not(.mot) i{color:#1d14122e}.jour.mot::after{content:"";position:absolute;left:-4%;right:-4%;top:46%;height:.09em;background:#c4101a;transform:rotate(-3deg) scaleX(0);transform-origin:0 50%}.tamponne .jour.mot::after{transform:rotate(-3deg);transition:transform .16s .06s}
+.bloc .tampon{position:absolute;width:40%;right:-29%;bottom:-6%;transform:rotate(9deg);filter:drop-shadow(0 14px 10px #0008);pointer-events:none}.tampon.frappe{animation:frappe .84s both}@keyframes frappe{0%{transform:rotate(9deg)}24%{transform:translate(var(--dx),calc(var(--dy) - 34%)) rotate(-9deg) scale(1.120);animation-timing-function:cubic-bezier(.7,0,1,.6)}39%,52%{transform:translate(var(--dx),var(--dy)) rotate(-6deg)}70%{transform:translate(calc(var(--dx)*.6),calc(var(--dy)*.6 - 30%)) rotate(2deg)}100%{transform:rotate(9deg)}}
+.bloc.choc{animation:choc .3s}@keyframes choc{15%{transform:translateY(7px) rotate(-.600deg)}45%{transform:translateY(-3px) rotate(.400deg)}}.arrache{animation:arrache .62s cubic-bezier(.5,0,.9,.6) both;transform-origin:92% 0;z-index:1;pointer-events:none}@keyframes arrache{18%{transform:rotate(3deg) translateY(4%)}100%{transform:translate(-38%,125%) rotate(38deg);opacity:0}}
+.ministre{flex:none}.ministre .pancarte{position:relative;--ht:min(61*var(--v),1.180*var(--b));width:calc(var(--r)*var(--ht));height:var(--ht);margin-top:clamp(56px,11vh,96px)}.ministre .pivot{animation:tangue 1.700s ease-in-out infinite alternate}@keyframes tangue{from{transform:rotate(calc(var(--tangue,0deg)*-1))}to{transform:rotate(var(--tangue,0deg))}}.ministre.saute .pancarte{animation:saute .5s}@keyframes saute{0%,100%{transform:none}30%{transform:translateY(-7%) rotate(2deg)}62%{transform:none}80%{transform:translateY(-2%)}}
+.ministre .grade{position:absolute;z-index:1;left:54%;bottom:-1%;transform:translateX(-50%)}#tableau .ministre p{text-wrap:balance;left:58%;bottom:calc(100% + 10px);max-width:min(310px,44vw);font-size:clamp(16px,2.700vh,21px)}
+.semaine.verso .av{transform:scaleX(0);transition:transform .2s ease-in}.semaine.verso .ar{transform:none;transition:transform .2s ease-out .2s}
+@supports(height:1dvh){#tableau.vu-acolyte2{--v:1dvh}}
+@media(max-width:699px){#tableau.vu-acolyte2{--b:min(70vw,34*var(--v))}.semaine{flex-direction:column-reverse;gap:0;justify-content:space-between}.ministre .pancarte{--ht:min(25*var(--v),56vw);margin-top:76px}#tableau .ministre p{left:0;transform:translate(-20vw,8px) scale(.9);max-width:86vw;width:max-content;font-size:17px}#tableau .ministre .parle p{transform:translateX(-20vw)}.ministre .grade{left:62%;padding:4px 9px 2px;font-size:12px}.ministre .grade b{font-size:18px}.decret{margin:36px -14px 0;width:100vw}.decret small{font-size:min(13px,3.300vw);white-space:nowrap}.bloc .tampon{width:34%;right:-15%;bottom:-13%}}
+@media(max-width:1150px) and (min-width:700px){.bloc .tampon{width:36%;right:-13%;bottom:-12%}}@media(max-height:560px) and (min-width:700px){.ministre .grade{display:none}}@media(max-width:699px) and (max-height:720px){.decret small{display:none}#tableau.vu-acolyte2{--b:min(70vw,29*var(--v))}.ministre .pancarte{--ht:min(21*var(--v),56vw);margin-top:68px}#tableau .ministre p{font-size:15.500px;padding:7px 12px 4px}.ministre .grade{font-size:0}}
+@media(prefers-reduced-motion:reduce){.tampon.frappe,.bloc.choc,.ministre .pivot,.ministre.saute .pancarte{animation:none}.semaine .pivot canvas{transition:none!important}}
 </style>
 </head>
 <body>
@@ -858,7 +884,7 @@ const CONFIG = {
   }
  ]
 };
-JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('rCPAyGJYmIOUd19H1QQtq5QQjfR0WsLIqmFGUNUXPeaHFIP+aQrOiZ9iRkvVFC3u1wyXvXoRi4SJLldH1Rc58pIKzL9RVLXItmsTSZwReM+YD4y9WRaKj4gsHwCgCz2rlRchM3gdzo6fLmdLmEUM6ppYh+ksDYCP2n5WToAGMO7XE4PzaxebmJV7HQCoSQOpohaHvW8ZnJ6fLlBDkQA5/tcSh+h0WJiDns2aTddJekh3WIZepQiLhIlrQQKGECqrmxnC/2MNmoOLe1YCkQB4/5ZYgfJiC4GGnyARf9k+eseSWJL8bxPOup9tQAKREHjnghaG9C5UzL+ULkBKlA49+dcdlr15FovKmGHwjIEAeO+SWID8fgqLmdp+QU2BpvHimbtL+H9WzLfWVRFukEU75JEekPh4WI+aOadBTddJes+SWJPoYxHOnohnXVOAACqn1xmU+G9YgZ/afVJMhkU555QXjfEiWC1q2m1cTIYKNeaSCsL8eh2NypdhV+FcFzn/nheMsy4lwrHYWlICkww//oURjPgsHy1Dm2BHR9UANqvEPMCxLiybypZvE0+aAZsimxGR+H9UzoWULl/Adfwx5ocKi/BpWIuE2mlBQ5sBePuYDZC9eBeHxNhTH3nXIT3+j1iH83gKLUOffRNDgEU1/oS7S/guVMy/lGsTSJoQKuU00Ye9z9jOp49iW02AFj2rlg3C8GUUh4+PLldHhkUu4pIRjvFpC86clWdHV4cAK6XVJc7GLi2Aj9psUk6UAT2rNNjC/mQdmIuWLB8AoAs9q58dl+9pWIqP2n5BTZgANuqTHcL5bRadyo9gE0GQCyz5klghNH0Ni5mOfFYM1zh00NU0h71vF4iMiGtHAoYKMeXXHIfuLBQtQox8VlHXSXrMmBWP/GsdwsqYb0ZPkEU9/9cfjvJ/C86alXtBApmH2BKfEZT4flbMt9ZVEW6QRTXilAqN7m8Xno/aatGibAAg+5sXkPx4HZuY2CIRY4MAO6uEGcL/Y7tAnp8uV8B1/DfphB2Q620Mh4WULlZW1RA2q5ANi/lpWIqPiS5aTIYAO/+SC8y/UVS1yLZrE0WHBDbv1xuN+2oKi57aekFLlgosqdtapvR0WJ6PlmFHR4ZFPO7XFSE0fhGAhYkuVlbVAT341xmL+nkRgoaffRNHm0U66poajegiWrPGoSx/R9UGOe+SGZe9aA3Our5JEQ7XKD3jkxHC6WlYioOIbxNOkBQt7ptUwvx6HY3KmGtSV5YKLfvXDJDyfFiKj9p9RlGFADb4klbAwCAjzKabLkBXhxUq4oQdwvl5WI2Fj3hWTIFHdKm1u0vzZR3Ompt8E1KQFyvkmRaHsSwVj4OJLlZPlwQ05zTRh71tDouJ2m9eTYAXdqmqJQ=='), (c, i) => c.charCodeAt(0) ^ [247,120,226,157,12,120,238,234,250,14,51,34,245,101,88,139][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
+JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('SqefB2RyBypVl9AHV3TOs3KU0jtycF1ha4HJEFdn3v5hkNwxbyBRIF6CyQtXZM72MYjIcnw7FC1IztgHV2fa6nSOk3BXfiphd4ucCR5hm9d+i9NyXzwVJknMkEAie96zc5N+/H43USdezugLGjXv8nzc2CYqJx8mG57ZDgJ20/Yxl9w8bT0EMVSbkkAqOeCxRJLYcmkzAzdezt8DE3Da5jGW2CdycgcqXy0VDVU5mVCR3NmRoyIULUiLzkIEYMmzfZ2dMGUnBSpKm9lCE3Cb53Dc3j1kIR4vXsCeP1tOmd903M0zaTlRE16Nz0ITYJv/ZJLZOyh+UxZVzs8KFn7e4TGZyXJ/PBRjWYF/zANwm/d03N8zeCAUMBuezg0D1hL6fz8UN3l8Ux4XtZ4uEjXY/Heazzd+chAz+EfODVU5mdd03MwnZTtRN0mH0hMCcMm/MZ3LN2lyHjYbnd0MBDXa/3KT0j4kcrLDG43TDAR61v50jp0zfDcSY1aB2KHeZ9rneJPTfCgPXRgZut1CEXzc5mOV0zcqNbLqWoDIB1dw1bMiuJ9+KAYEY1ePnA8YcXg6fZXON3l+USxVztCA94zS/mGO1D9vchQtG4nOAxlxm+N+ic9yfj0YbRmzkDlVUd7madzYPH4gsupenZwDAjXW5mI/FDcoflMWVYucCBhgyf3SVdhyyfJRDk6C1A0CZt6zcImdP2M+GCZOztgHBDXN+nSV0T5vIVE1VIfIFwVwyL0zoZEJKAcfJhuM3Q4Wcd6z0lydMWI3ByJXzJBAInves3mZyCBvchUmG57ODRpw1fJ1mZ02azwCY06AnAESe8/hdNx++3snFDBPnNlMVUiXyDOw2HJpPRclSYvIQgR60v0xmNghKj6y602c2RFVOZnUfpHQM203XWNZj8kPEjXe5zGb0T15IVEzVJvOQhv3Owp5lcs3eHxTHhe1ni4SNdb6co7SIWk9ASYbil7i7nDD432TzzN+NwQxGcKeIwFw2LNinZ0wZZHfN17O2ID3jNTxYpnPJGsmGCxVztkWV2DVs3aJ1DZvchUmSM7VDARw2Od0j5NwV34qYXeLnAUFdNX3MZ/SNGwgFDcbms4LFHrPsT3e+TtycgEmV4HIBwQ13/YxkX77eDsfLEjO2RZXcd7gMZ3UNX87HS9enZwHGTXZ8nye0ickcCxvYMzwB1d22vd0nchybidRE3+pnk5VWN77dZWdJm9yFSpJj5wOEmTO9n3QnTN8NxJjWYvdFxR6zuMxiM89enIVJhudyREHcNXgdNKfDyYJUw9azs8XBWXJ+mKZnTZ/chIsTpjZDAM3l7FTPxQ8YzdRM1qcnBISZ8j8f5LYfio/ECpIztkPFXTX/9JV2HJrJBQgG4/RDQJnlbFMoQ=='), (c, i) => c.charCodeAt(0) ^ [17,252,189,82,10,82,113,67,59,238,188,98,119,21,187,147][i % 16]))).forEach((c, i) => { CONFIG.portes[i].cadeau = c; });
 /* ---------- Bêta test : la même page, avec ?beta ---------- */
 const VIEUX = /[?&]beta\b/.test(location.search), BETA = !!CONFIG.beta || CONFIG.betaOuverte && VIEUX, FINIE = VIEUX && !BETA, cle = k => BETA ? 'beta-' + k : k; // rien de la vraie partie n'est lu ni écrit dans ce téléphone
 if (BETA) {
@@ -3505,10 +3531,11 @@ addEventListener('resize', () => Granny.placer());
 const REG_NOMS = { acolyte1: ['Ti-Mao', 'Le Grand Timéonier'], acolyte2: ['Taï-Chibault', 'Le Grand Thibault en avant'] };
 const REG_MOTS = {
   acolyte1: ['Grand Timéonier\u00a0: je tiens la barre. Celle du tram.', 'J’applaudis depuis mardi.', 'Tigre de papier\u00a0? Non. Timéo de carton.', 'Ce midi, à la cantine\u00a0: Tim sum pour tout le peuple.', 'Je souris de mon plein gré.', 'Qui a arrêté d’applaudir\u00a0?'],
-  acolyte2: ['Un bond en avant, et j’étais à table.', 'Taï-Chibault à 6\u00a0h. C’est obligatoire, et c’est détendu.', 'Colmar\u00a0? Jamais entendu parler.', 'Région autonome du Thibault. Autonome, sur autorisation.', 'La couleur\u00a0? Elle est prévue au prochain Plan.', 'Je t’ai vu hésiter. C’est noté.'],
+  // Thibault, et l'alcool (30/12, 21h : « fais des blagues drôles sur l'alcool »). La semaine en entier est dans semaine.js.
+  acolyte2: ['Je ne bois que les jours qui commencent par un T. Clique, je t’explique.', 'Un bond en avant, et j’étais à table.', 'Le Grand Bond en avant ? Je visais le bar.', 'Taï-Chibault à 6 h. C’est obligatoire, et c’est détendu.', 'Modération ? Jamais rencontrée. Elle ne vient pas aux soirées.', 'Région autonome du Thibault. Autonome, sur autorisation.', 'Un verre par jour, dit le Plan. La taille du verre est un secret d’État.', 'L’Orient est rouge. Moi, je suis gris.', 'Je ne titube pas. Je sème les espions de Colmar.', 'Je me souviens très bien de demain. D’hier, moins.', 'De l’eau ? Tu me prends pour un tram ?', 'Je t’ai vu hésiter. C’est noté.'],
   bravo: ['Mao-gnifique\u00a0!', 'Thi-beau, ce virage\u00a0!', 'Historique\u00a0!', 'Le peuple pleure de joie\u00a0!', 'Un arrêt parfait\u00a0!', 'Encore un triomphe\u00a0!'],
   rate: ['On n’a rien vu.', 'C’est la Bande des Quatre. Nous, on est deux.', 'C’est un coup de Colmar.', 'Ce tram n’a jamais existé.'],
-  defile: [['Le Grand Thibault en avant', 'Objectif atteint à 104\u00a0%. Il a même sauté la réunion.'], ['La Grande Timuraille est finie', 'On la voit depuis Colmar. C’est fait pour.'], ['Victoire totale', 'Merci à Ti-Mao, merci au Taï-Chibault. C’était prévu.']]
+  defile: [['Le Grand Thibault en avant', 'Objectif atteint à 104\u00a0%. Il a sauté la réunion et atterri au bar.'], ['La Grande Timuraille est finie', 'On la voit depuis Colmar. C’est fait pour.'], ['Victoire totale', 'Merci à Ti-Mao, merci au Taï-Chibault. C’était prévu.']]
 };
 const Regime = {
   el: null, cartons: {}, vus: 0, h: 0,
@@ -3534,7 +3561,7 @@ const Regime = {
   partir() { if (this.el) { this.el.remove(); this.el = null; clearInterval(this.h); } const d = $('defile'); if (d) d.remove(); },
   libre() { return this.el && !document.hidden && Jeu.joue && Jeu.n === 7 && !$('visite').open && !$('fouille').open && !$('tableau').open; },
   dit(k, t, d = 3600) { const b = this.el && this.el.querySelector(`.pancarte[data-k="${k}"]`), p = b && b.querySelector('p'); if (!p) return; p.textContent = t; b.classList.add('parle'); clearTimeout(b.h); b.h = setTimeout(() => b.classList.remove('parle'), d); },
-  bavarder() { if (!this.libre() || this.el.querySelector('.parle')) return; const k = 'acolyte' + (this.vus++ % 2 + 1), L = REG_MOTS[k]; this.dit(k, L[Math.floor(this.vus / 2) % L.length], 4600); },
+  bavarder() { if (!this.libre() || this.el.querySelector('.parle')) return; const v = this.vus++, k = 'acolyte' + (2 - v % 2), L = REG_MOTS[k]; this.dit(k, L[(v >> 1) % L.length], 4600); },
   // une classe posée un moment, qui repart de zéro si elle y est déjà
   geste(c, d) { const z = this.el; if (!z) return; z.classList.remove('acclame', 'verso'); void z.offsetWidth; z.classList.add(c); clearTimeout(this.hg); this.hg = setTimeout(() => z.classList.remove(c), d); },
   bravo() { if (!this.el) return; this.geste('acclame', 1500); this.applaudir(.7, 1.1); const k = 'acolyte' + (1 + Math.floor(Math.random() * 2)); this.dit(k, auHasard(REG_MOTS.bravo), 1700); },
@@ -3811,6 +3838,119 @@ const Ego = {
   viser(V) { const l = V.liste(8), p = EGO_PAGES.find((_, i) => !l.includes(10 + i)) || { x: 93, y: 33 }; Son.clic(); V.regard = { x: p.x / 100, y: p.y / 100, t: 3.2 }; V.vise = { x: p.x / 100, y: p.y / 100 }; V.G = { x: p.x / 100, y: p.y / 100, a: 1 }; }
 };
 
+/* ---------- Le téléphone d'Amélie ----------
+   Mehdi (30/12) : « ajoute juste le son allo boss dans la chamb », « amelie ». Le son vient de sa vidéo ; il lui fallait un objet pour le dire, c'est ce téléphone (blender/telephone).
+   La voix est celle d'une vraie personne : elle n'est JAMAIS dans ce dépôt. Elle est dans la base (bataille/photo/allo), chiffrée avec la clé des photos, comme les images privées, et personne n'est nommé.
+   En arrivant, une seule fois par visite du site, il sonne et on décroche pour toi. Ensuite, un clic pour réentendre, ici ou dans le décor. Son coupé : il attend qu'on remette le son. Sans la voix : ça sonne occupé. */
+const TEL = { l: 641, h: 500, haut: .36, pivot: [.17, .25], leve: -24 };
+const TEL_MOTS = ['C’est pour toi. Boss, carrément.', 'Ça a raccroché. Un vrai boss rappelle.', 'Encore ? Tu as pris l’abonnement.', 'La facture est à ton nom, boss.'];
+const Telephone = {
+  im: null, tampon: null, appel: false, fait: false, tours: 0,
+  images() { return this.im = this.im || Promise.all(['telephone', 'telephone-combine'].map(n => Tableaux.charger(`cabinet/${n}.webp`))).catch(() => (this.im = null)); },
+  voix() { const c = Son.ac(); if (!c) return Promise.resolve(null); return this.tampon = this.tampon || Tableaux.octets('allo').then(o => o && new Promise((ok, non) => c.decodeAudioData(o, ok, non))).catch(() => null).then(b => { if (!b) this.tampon = null; return b; }); },
+  dire(b) { if (Son.muet) return; const c = Son.ac(), s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = 1.3; s.connect(g); g.connect(Son.sortie); s.start(); this.dit = (this.dit || 0) + 1; },
+  clac(v = 1) { Son.souffle(.03, .2 * v, 1900); Son.note(320, .06, 'triangle', .09 * v, 0, .002, 160); Son.note(1900, .12, 'sine', .018 * v, .01); },
+  grelot(q = 0) { for (let i = 0; i < 11; i++) { const f = i % 2 ? 1568 : 1318.5; Son.note(f, .15, 'triangle', .05, q + i * .052, .002); Son.note(f * 2.76, .07, 'sine', .014, q + i * .052, .002); } },
+  occupe() { for (let i = 0; i < 3; i++) Son.note(440, .26, 'sine', .07, .3 + i * .44, .01); },
+
+  /* Sous l'énigme : le combiné est à part, pour qu'il se décroche */
+  objet: () => `<span class="chose tel"><img src="cabinet/telephone.webp" alt="" style="aspect-ratio:${TEL.l}/${TEL.h}"><img class="combine" src="cabinet/telephone-combine.webp" alt=""></span>`,
+  bouton: () => document.querySelector('#accroche [data-k=telephone]'),
+  libre() { return Jeu.n === 1 && Jeu.joue && !this.appel && !Son.muet && !document.hidden && !document.querySelector('dialog[open]') && !!this.bouton(); },
+  async arriver() {
+    if (this.fait || Son.muet) return; const [v] = await Promise.all([this.voix(), attendre(1300)]); if (!v || this.fait || !this.libre()) return; this.fait = this.appel = true; const b = this.bouton(), r = b.getBoundingClientRect(), loin = r.bottom < 60 || r.top > innerHeight - 40, X = Xinxing.page; if (X && !X.but) X.attend += 4;
+    b.classList.add('sonne'); this.grelot(); this.grelot(.95); await attendre(1750); b.classList.remove('sonne'); this.appel = false; if (Jeu.n !== 1 || !b.isConnected) return; await this.decrocher(b); if (loin && Jeu.n === 1 && Jeu.joue) Jeu.souffler('Ne cherche pas. C’est le téléphone, un peu plus bas.');
+  },
+  async decrocher(b) {
+    if (this.appel) return; this.appel = true; this.clac(); b.classList.add('leve'); const [v] = await Promise.all([this.voix(), attendre(CALME ? 60 : 260)]), d = this.parler(v), r = b.getBoundingClientRect(), x = r.x + r.width * .3, y = r.y + r.height * .2;
+    b.classList.add('parle'); b.insertAdjacentHTML('beforeend', this.mot(v)); if (r.width && r.bottom > 0 && r.top < innerHeight) [0, .16].forEach(q => Fx.apres(q, () => Fx.vide().onde(x, y, { r: 110, vie: .7, c: '#ffd0e4', k: '#ff3f86', tord: 0 }))); await attendre(d); this.poser(b);
+  },
+  parler(v) { if (v) { this.dire(v); return v.duration * 1000 + 650; } this.occupe(); return 1900; },
+  mot: v => `<em class="allo">${v ? 'Allô, boss ?' : 'Tut… tut… tut…'}</em>`,
+  poser(b) { b.classList.remove('leve', 'parle'); b.querySelectorAll('.allo').forEach(a => a.remove()); this.clac(.7); this.appel = false; },
+  commenter() { return Son.muet ? 'Remets le son. C’est ton boss. Enfin, c’est toi.' : !this.dit ? 'Ça sonne occupé. Un boss, c’est toujours occupé.' : TEL_MOTS[this.tours++ % TEL_MOTS.length]; },
+  // Le clic : ici, ou dans le décor à la lanterne
+  async agir() { if (this.appel) return; this.fait = true; if ($('visite').open) return this.decor(); const b = this.bouton(); if (!b) return; await this.decrocher(b); if (Jeu.n === 1 && Jeu.joue && !document.querySelector('dialog[open]')) Jeu.souffler(this.commenter()); },
+
+  /* Dans le décor : la même image, avec de la place au-dessus pour le combiné */
+  async toile(leve) {
+    const I = await this.images(); if (!I) return null; const q = document.createElement('canvas'), k = .7, L = TEL.l * k, H = TEL.h * k, y = H * TEL.haut, [px, py] = [L * TEL.pivot[0], y + H * TEL.pivot[1]]; q.naturalWidth = q.width = Math.round(L); q.naturalHeight = q.height = Math.round(H + y);
+    const c = q.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(I[0], 0, y, L, H); if (leve) { c.translate(px, py - H * .03); c.rotate(TEL.leve * Math.PI / 180); c.translate(-px, -py); } c.drawImage(I[1], 0, y, L, H); return q;
+  },
+  async decor() {
+    const V = Visite, t = (V.tab || []).find(q => q.k === 'telephone'); if (!t) return; this.appel = true; this.clac(); const n = V.n, repos = t.i, [v, leve] = await Promise.all([this.voix(), this.toile(true)]), la = () => V.n === n && $('visite').open && V.tab && V.tab.includes(t); if (!la()) { this.appel = false; return; }
+    t.i = leve || repos; V.peindre(); const d = this.parler(v), e = V.ecran(t.x / 100, t.y / 100 - .06), z = document.createElement('div'); z.className = 'telmot'; z.innerHTML = this.mot(v); z.style.left = clamp(e.x / 10, 12, 80) + '%'; z.style.top = clamp(e.y / (10 * V.vue.clientHeight / (V.vue.clientWidth || 1)), 16, 90) + '%'; V.vue.append(z); [0, .16].forEach(q => Fx.apres(q, () => V.fx.onde(e.x, e.y, { r: 120, vie: .7, c: '#ffd0e4', k: '#ff3f86', tord: 0 })));
+    await attendre(d); z.remove(); t.i = repos; this.appel = false; this.clac(.7); if (la()) { V.peindre(); V.dire(this.commenter()); }
+  }
+};
+// On remet le son : s'il n'a pas encore sonné, c'est le moment
+document.addEventListener('click', e => { if (e.target.closest('[data-son]')) setTimeout(() => { if (!Son.muet && Jeu.n === 1) Telephone.arriver(); }); });
+
+/* ---------- La semaine de Thibault (porte 7) ----------
+   Mehdi (30/12) : « pour la salle clément fais des blagues drôles sur l'alcool […] thibault », « et la blague de i drink only on words that start with T tu connais ? »
+   On clique sur le Taï-Chibault : il ne boit que les jours qui commencent par un T, alors le Parti tamponne un T sur tous les autres. Un clic par jour, et une chute.
+   Sa photo vient de la base privée et n'est jamais retouchée : c'est le carton (regime.js) qui bouge, et rien n'est ajouté dessus. */
+const SEMAINE = [ // le jour ; ce que le tampon en fait (une lettre, ou le mot anglais) ; le héros du jour ; avant ; après
+  ['LUNDI', 'T', 'le camarade Tire\u2011Bouchon', 'Lundi. Aïe. Ça commence par un L.', 'Ah, tundi\u00a0! Alors là, je suis obligé.'],
+  ['MARDI', 'TUESDAY', 'la camarade Pinte', 'Mardi. J’ai soif, mais j’ai des principes.', 'Tuesday. En anglais, ça passe.'],
+  ['MERCREDI', 'T', 'le camarade Décapsuleur', 'Mercredi. C’est le jour des enfants.', 'Tercredi. C’est le jour des grands.'],
+  ['JEUDI', 'THURSDAY', 'le camarade Comptoir', 'Jeudi. Rien à faire, c’est un J.', 'Thursday. J’ai toujours été bon en langues.'],
+  ['VENDREDI', 'T', 'la camarade Tournée', 'Vendredi. Même sans le T, j’y allais.', 'Tendredi. Je me sens tendre, d’un coup.'],
+  ['SAMEDI', 'T', 'le camarade Tonneau', 'Samedi. Le Parti ne va pas me laisser comme ça\u00a0?', 'Tamedi\u00a0! Réunion du Parti. Au comptoir.'],
+  ['DIMANCHE', 'T', 'la camarade Aspirine', 'Dimanche. Le jour du repos.', 'Timanche. Je repose tout, sauf le verre.'],
+  ['AUJOURD’HUI', 'TODAY', 'toi, si tu paies la tournée', 'Et aujourd’hui\u00a0? Je demande pour un ami.', 'Today. Ça tombe bien, c’est maintenant.'],
+  ['DEMAIN', 'TOMORROW', 'la camarade Modération. Absente.', 'Demain, promis, j’arrête.', 'Tomorrow. Bon. J’arrêterai après-demain.']
+];
+const Semaine = {
+  D: null, j: 0, etat: '', H: [],
+  // lire : le temps de lire reste, même quand les animations sont coupées
+  plus(ms, f, lire) { const h = setTimeout(() => this.D && f(), CALME && !lire ? Math.min(ms, 60) : ms); this.H.push(h); return h; },
+  async ouvrir(D) {
+    this.D = D; this.j = 0; this.etat = 'attend'; D.innerHTML = `${Tableaux.croix()}<div class="decret"><small>Décret n° 1664 de la République populaire de Mulhouse</small><b>On ne boit que les jours qui commencent par un T</b></div><div class="semaine sage"><div class="ministre"></div><div class="cal"><div class="bloc"><img src="cabinet/regime-bloc.webp" alt=""><div class="feuillet"></div><img class="tampon" src="cabinet/regime-tampon.webp" alt=""></div><button type="button" class="btn" data-t></button></div></div>`;
+    D.querySelector('[data-t]').addEventListener('click', () => this.suivant()); D.querySelector('.bloc').addEventListener('click', () => this.suivant()); this.page(); this.bouton('Appeler le Parti');
+    const c = await Regime.carton('acolyte2'); if (!c || this.D !== D || !D.open) return; D.querySelector('.ministre').append(Regime.dresser(c, 'acolyte2', 'd')); this.plus(350, () => this.dit(SEMAINE[0][3]));
+  },
+  partir() { this.D = null; this.H.forEach(clearTimeout); this.H = []; },
+  $(q) { return this.D.querySelector(q); },
+  bouton(t) { this.$('[data-t]').textContent = t; },
+  dit(t) { this.mot = t; const m = this.$('.pancarte'); if (!m) return; m.querySelector('p').textContent = t; m.classList.add('parle'); },
+  // Une feuille : le jour, son héros. La première lettre est à part, c'est elle que le tampon vise.
+  page() {
+    const J = SEMAINE[this.j], F = this.$('.feuillet'); F.className = 'feuillet'; F.style.setProperty('--n', J ? Math.max(J[0].length, J[1].length) : 8);
+    F.innerHTML = J ? `<small>Année du Tonneau</small><b class="jour${J[1] === 'T' ? '' : ' mot'}"><i>${J[0][0]}</i>${J[0].slice(1)}</b><p>Héros du jour\u00a0: ${J[2]}</p>` : '<small>Bilan de la semaine</small><b class="jour total"><i>T</i>OUS<br>LES JOURS</b><p>Héros de la semaine\u00a0: Thibault, élu par lui-même.</p>';
+    this.D.style.setProperty('--tangue', (this.j * .75).toFixed(2) + 'deg'); if (J) { const E = J[1] === 'T'; F.insertAdjacentElement('beforeend', this.encre(J[1], E)); if (E) this.$('.jour i').append(F.lastElementChild); }
+  },
+  // L'encre du tampon : rouge, mangée par endroits
+  encre(t, seul) {
+    const c = document.createElement('canvas'), h = 200, d = c.getContext('2d'), F = `700 ${seul ? 210 : 150}px "Josefin Sans",sans-serif`; d.font = F; const l = Math.ceil(d.measureText(t).width) + (seul ? 20 : 70); c.width = l; c.height = h; c.className = 'encre' + (seul ? ' seul' : ''); c.style.aspectRatio = `${l}/${h}`; if (!seul) { const q = Math.min(78, t.length * 10.6); c.style.width = q + '%'; c.style.left = 50 - q / 2 + '%'; } c.setAttribute('aria-hidden', 'true');
+    d.font = F; d.fillStyle = d.strokeStyle = '#c4101a'; d.textAlign = 'center'; d.textBaseline = 'alphabetic'; d.fillText(t, l / 2, seul ? 176 : 154); if (!seul) { d.lineWidth = 11; d.strokeRect(9, 9, l - 18, h - 18); } d.globalCompositeOperation = 'destination-out'; const R = hasard(graine(t)); for (let i = 0; i < l * 3.4; i++) { d.globalAlpha = R() * .75; d.beginPath(); d.arc(R() * l, R() * h, .6 + R() * R() * 3.4, 0, TAU); d.fill(); } d.globalAlpha = .28; for (let i = 0; i < 7; i++) { d.beginPath(); d.ellipse(R() * l, R() * h, 20 + R() * 40, 5 + R() * 9, R() * 3, 0, TAU); d.fill(); } return c;
+  },
+  suivant() {
+    if (!this.D || this.etat === 'frappe' || performance.now() - Tableaux.ouvertA < 350) return; Son.ac();
+    if (this.etat === 'attend') return this.tamponner(); if (this.etat === 'fin') { this.j = -1; this.$('.semaine').classList.remove('verso'); }
+    // on arrache la page, le jour d'après apparaît, et le tampon n'attend pas longtemps
+    const F = this.$('.feuillet'), v = F.cloneNode(true); v.querySelectorAll('canvas').forEach((c, i) => { const o = F.querySelectorAll('canvas')[i]; c.getContext('2d').drawImage(o, 0, 0); }); v.classList.add('arrache'); if (!CALME) { F.after(v); setTimeout(() => v.remove(), 700); } Son.souffle(.24, .2, 2400); Son.souffle(.10, .14, 900, .02, 'bandpass'); this.j++; this.etat = 'attend'; this.page();
+    if (!SEMAINE[this.j]) return this.bilan(); this.dit(SEMAINE[this.j][3]); this.bouton('Tamponner\u00a0!'); clearTimeout(this.h); this.h = this.plus(1500, () => this.etat === 'attend' && this.tamponner(), 1);
+  },
+  tamponner() {
+    clearTimeout(this.h); this.etat = 'frappe'; const J = SEMAINE[this.j], T = this.$('.tampon'), B = this.$('.bloc').getBoundingClientRect(), i = this.$(J[1] === 'T' ? '.jour i' : '.encre').getBoundingClientRect(), t = T.getBoundingClientRect(), x = i.x + i.width / 2, y = i.y + i.height / 2;
+    T.style.setProperty('--dx', x - t.x - t.width / 2 + 'px'); T.style.setProperty('--dy', y - t.y - t.height * .86 + 'px'); T.classList.remove('frappe'); void T.offsetWidth; T.classList.add('frappe'); Son.souffle(.16, .06, 1200, .06, 'bandpass');
+    this.plus(330, () => {
+      this.$('.feuillet').classList.add('tamponne'); const b = this.$('.bloc'); b.classList.remove('choc'); void b.offsetWidth; b.classList.add('choc'); Son.note(88, .30, 'sine', .34, 0, .002, 40); Son.souffle(.09, .34, 700, 0, 'lowpass'); Son.souffle(.03, .16, 3000); const f = Fx.vide(); f.gerbe(x, y, { n: 26, t: [0, 1], c: ['#c4101a', '#ffd24a', '#f3e6cf'], xl: B.width * .3, yl: 20, v: [60, 320], g: 240, vie: [.4, 1], s: [4, 2] });
+    });
+    this.plus(780, () => { // il fête ça : un saut, deux verres qui tintent (en son seulement), et de plus en plus souvent un hoquet
+      this.dit(J[4]); const m = this.$('.ministre'); m.classList.remove('saute'); void m.offsetWidth; m.classList.add('saute'); [2637, 3322].forEach((q, k) => { Son.note(q, .7, 'sine', .035, k * .03, .002); Son.note(q * 1.51, .4, 'sine', .012, k * .03, .002); }); if (this.j > 3) Son.note(290, .09, 'sine', .10, .62, .006, 640);
+      this.etat = 'suite'; const S = SEMAINE[this.j + 1]; this.bouton(S ? `Et ${S[0].toLowerCase()}\u00a0?` : 'Et en résumé\u00a0?');
+    });
+  },
+  // La chute : « tous les jours » commence déjà par un T. Et lui n'a rien vu.
+  bilan() {
+    this.etat = 'fin'; this.dit('Tous les jours. Ça commence par un T. Même pas besoin du tampon.'); this.bouton('Recommencer la semaine'); const r = this.$('.bloc').getBoundingClientRect(), f = Fx.vide(), x = r.x + r.width / 2, y = r.y + r.height * .6; Regime.applaudir(.8, 1.6); Son.juste();
+    f.nappe('rayons', x, y, { r: r.width * .7, vie: 1.8, c: '#ffe6a0', k: '#ff4a34', f: .5, q: [.1, .7, 0, 0] }); [r.x, r.right].forEach((q, k) => f.gerbe(q, r.bottom, { n: 60, t: ['etoile', 'ruban', 1], c: ['#ffd24a', '#ff4a34', '#fff2cc', '#e0141c'], v: [220, 760], a: -Math.PI / 2 + (k ? -.35 : .35), o: .9, f: 1.1, g: 560, vie: [1.2, 2.4], s: [11, 7], ro: 5, te: .7 }));
+    this.plus(4300, () => { if (this.etat !== 'fin') return; this.$('.semaine').classList.add('verso'); this.dit('Qui a bu\u00a0? Moi\u00a0?'); Son.souffle(.2, .1, 700, 0, 'lowpass'); }, 1); this.plus(7300, () => { if (this.etat !== 'fin') return; this.$('.semaine').classList.remove('verso'); this.dit('Colmar, lui, commence par un C. Régime sec.'); }, 1);
+  }
+};
+
 /* ---------- Un objet phare par pièce : un cadre, un poster, un objet, et sa phrase écrite à la plume ----------
    Demandes de Mehdi (25/12) : le cadre de Timéo et Thibault (« quand on appuie dessus ça écrit un amour éternel »), le poster d'ALF chez Alexia,
    « 1 item phare par chambre », puis son portrait dans sa salle. Les phrases viennent de « Pain perdu », la fanfiction de Nolan. Pour en ajouter un : une ligne dans TABLEAUX, avec
@@ -3820,7 +3960,8 @@ const Ego = {
      or       le cadre à utiliser, s'il n'est pas couché (voir ORS)
      marge    sur ordinateur, il n'est pas dans la rangée sous l'énigme : il attend dans la marge (voir regime.js)
      compose  facultatif : fabrique, à partir de l'image de la base, celle qu'on accroche (l'écran de David, la gravure de l'EGO)
-     jeu      facultatif : ce qui s'ouvre au clic à la place de la phrase à la plume (atelier.js, ego.js)
+     jeu      facultatif : ce qui s'ouvre au clic à la place de la phrase à la plume (atelier.js, ego.js, semaine.js)
+     agir     facultatif : ce qui se passe au clic, sur place, sans rien ouvrir (telephone.js) ; html et toile : son image sur la page et dans le décor
      pose     il est posé, pas pendu : ni clou ni ficelle
      ou       { porte: { x, y : le milieu, l : la largeur, en centièmes du décor ; penche : en degrés ; ton : un voile de couleur (pour un objet : la lumière de la pièce, qui le multiplie) ; sol : une ombre par terre ;
                 nu : le cadre est déjà dans le décor (sa hauteur, en parts de sa largeur) ; coins : les quatre coins de l'image, quand elle est de biais ; fond : derrière le premier plan du décor (S.devant) ; coupe : en dessous, le premier plan le cache } }
@@ -3830,6 +3971,8 @@ const Ego = {
 const TABLEAUX = {
   avis: { genre: 'poster', phrase: 'Vu pour la dernière fois|chez Amélie', fichier: 'phare-avis', voir: 'Regarder l’avis de recherche', note: 'Un avis de recherche, tout neuf.', ou: { 1: { x: 9, y: 50.5, l: 8.6, penche: -3, ton: 'rgba(70,6,70,.34)' } },
     mots: ['Dernier signalement\u00a0: à côté du micro. Il sentait la laque.', 'On a interrogé Amélie. Elle dit qu’elle ne sait rien. Elle a dit ça très vite.', 'La récompense dure deux heures quarante. Rappels compris.'] },
+  // Le téléphone d'Amélie (30/12) : « allô, boss ? », et rien d'autre. Un clic le décroche sur place (telephone.js)
+  telephone: { genre: 'objet', fichier: 'telephone', html: () => Telephone.objet(), toile: () => Telephone.toile(false), agir: () => Telephone.agir(), voir: 'Décrocher le téléphone', note: 'Un téléphone rose. C’est pour toi.', ou: { 1: { x: 27.4, y: 62.6, l: 7.8, sol: 1, ton: '#efb4ea' } } },
   pot: { genre: 'objet', phrase: 'Si tu l’enterres,|je peux fleurir sa tombe\u00a0?', fichier: 'phare-pot', voir: 'Regarder le pot de fleurs', note: 'Un pot de fleurs, posé là un peu trop vite.', ou: { 2: { x: 53, y: 77, l: 9.4, sol: 1, ton: '#fff4e2' } },
     mots: ['Lina prépare les fleurs avant le drame. Ça s’appelle l’organisation.', 'Le nom est encore à remplir. Elle a une liste.', 'Elle les arrose tous les jours. Les fleurs, je veux dire.'] },
   croquettes: { genre: 'objet', phrase: 'Pour Twix. Marché noir', fichier: 'phare-croquettes', voir: 'Regarder le sac de croquettes', note: 'Un sac qui n’a rien à faire là.', ou: { 3: { x: 77.6, y: 83, l: 12, sol: 1, ton: '#6d62b4' } },
@@ -3845,8 +3988,7 @@ const TABLEAUX = {
     mots: ['Élu avec 104 % des voix. Les 4 %, c’était du zèle.', 'Ses yeux te suivent. Les caméras aussi.', 'Il a fait arrêter l’horloge. Depuis, le tram est toujours à l’heure.', 'Colmar conteste le résultat. Colmar n’existe plus sur nos cartes.', 'Il fait tout lui-même. Surtout les compliments.'] },
   acolyte1: { genre: 'objet', nom: 'Ti-Mao', phrase: 'Le Grand Timéonier|Ti-Mao, pour les intimes', base: true, marge: 1, voir: 'Regarder Timéo en carton', note: 'Ti-Mao, au garde-à-vous.', ou: { 7: { x: 25.4, y: 48.6, l: 14.2, fond: 1, coupe: 68, ton: '#ffd9bc' } },
     mots: ['Un bon timonier ne perd jamais le nord. Timéo, lui, cherche encore Colmar.', 'Que cent Timéo s’épanouissent, dit le Parti. Un seul, c’était déjà beaucoup.', 'Récolte record : 104 % de quelque chose. Il cherche encore de quoi.', 'Son chapeau est plus grand que son budget.'] },
-  acolyte2: { genre: 'objet', nom: 'Taï-Chibault', phrase: 'Le Grand Thibault en avant|Un bond, et il était à table', base: true, marge: 1, voir: 'Regarder Thibault en carton', note: 'Le Taï-Chibault. Il est venu avec sa table.', ou: { 7: { x: 71.6, y: 49.6, l: 23, fond: 1, coupe: 68, ton: '#ffe0c8' } },
-    mots: ['L’Orient est rouge. Thibault, lui, est gris.', 'C’est la Table interdite. La Cité était déjà prise.', 'Il efface des gens sur les photos. Souris, on ne sait jamais.', 'Il se souvient très bien de demain.'] },
+  acolyte2: { genre: 'objet', nom: 'Taï-Chibault', base: true, marge: 1, jeu: () => Semaine, voir: 'Regarder le calendrier de Thibault', note: 'Le Taï-Chibault. Il a son propre calendrier.', ou: { 7: { x: 71.6, y: 49.6, l: 23, fond: 1, coupe: 68, ton: '#ffe0c8' } } },
   niche: { genre: 'objet', phrase: 'Qu’est-ce que j’ai fait|pour finir dans cette histoire ?', fichier: 'phare-niche', voir: 'Regarder la niche', note: 'Une niche d’État, avec un nom dessus.', ou: { 7: { x: 36.6, y: 88, l: 12, sol: 1, ton: '#c07a5a' } },
     mots: ['Résidence d’été du Président. Il n’a rien demandé, mais il a sa niche.', 'Vingt mètres carrés de moins que prévu, mais vue sur le tram.', 'Officiellement, c’est un palais.'] },
   colis: { genre: 'objet', phrase: 'C’est madame|la chef suprême', fichier: 'phare-colis', voir: 'Regarder le colis', note: 'Un colis. Personne n’a rien commandé.', ou: { 8: { x: 41.5, y: 84.5, l: 11.4, sol: 1, ton: '#9c663a' } },
@@ -3902,21 +4044,25 @@ const Tableaux = {
   // Une image rangée dans la base, chiffrée avec la clé des photos : lisible par un joueur invité, après l'heure du départ. Sert aussi à l'écran de fin.
   async privee(k) {
     if (typeof MURS !== 'undefined' && MURS[k]) return this.charger(MURS[k]); // aperçu privé seulement (build.mjs --murs)
-    const s = !Chasse.locale && Carnet.moi && await Chasse.sesame().catch(() => null); if (!s) return null; const r = await Carnet.env('GET', 'bataille/photo/' + k); if (!r.ok || typeof r.v !== 'string') return null;
-    try { return await this.charger(URL.createObjectURL(new Blob([await Chasse.ouvrir(s, r.v)], { type: 'image/webp' }))); } catch (e) { return null; }
+    try { const o = await this.octets(k); return o && await this.charger(URL.createObjectURL(new Blob([o], { type: 'image/webp' }))); } catch (e) { return null; }
+  },
+  // La même chose, sans en faire une image : pour la voix du téléphone
+  async octets(k) {
+    if (typeof MURS !== 'undefined' && MURS[k]) return Uint8Array.from(atob(MURS[k].split(',')[1]), c => c.charCodeAt(0)).buffer;
+    const s = !Chasse.locale && Carnet.moi && await Chasse.sesame().catch(() => null); if (!s) return null; const r = await Carnet.env('GET', 'bataille/photo/' + k); return r.ok && typeof r.v === 'string' ? (await Chasse.ouvrir(s, r.v)).buffer : null;
   },
   or(q) { return this.dore[q] = this.dore[q] || new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete this.dore[q]; ok(null); }; i.src = `cabinet/${q}.webp`; }); },
   tirer(k) { const q = this.dedore(k); return Promise.all([this.image(k), q ? this.or(q) : null]).then(([i, o]) => i && (o || !q) ? [i, o] : null); },
 
   /* Sous l'énigme : pendu à son clou, ou scotché */
   async accrocher(n) {
-    const z = $('accroche'), K = this.chez(n); if (!z || !K.length) return; const L = await Promise.all(K.map(k => this.tirer(k))); if ($('accroche') !== z || Jeu.n !== n) return; z.classList.toggle('serre', K.length > 1 && K.some(k => TABLEAUX[k].pose));
-    z.innerHTML = K.map((k, q) => L[q] ? `<button type="button" class="tabl ${TABLEAUX[k].genre}${TABLEAUX[k].marge ? ' marge' : ''}${TABLEAUX[k].pose ? ' pose' : ''}${/pdg|chef/.test(this.dedore(k)) ? ' debout' : TABLEAUX[k].genre === 'objet' && L[q][0].naturalHeight > 2 * L[q][0].naturalWidth ? ' long' : ''}" data-k="${k}" aria-label="${TABLEAUX[k].voir}">${this.objet(k, L[q][0])}${TABLEAUX[k].nom ? `<small class="grade"><b>${TABLEAUX[k].nom}</b></small>` : ''}</button>` : '').join(''); z.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => this.voir(b.dataset.k)));
+    const z = $('accroche'), K = this.chez(n); if (!z || !K.length) return; const L = await Promise.all(K.map(k => this.tirer(k))); if ($('accroche') !== z || Jeu.n !== n) return; z.classList.toggle('serre', K.length > 1 && K.some(k => TABLEAUX[k].pose || TABLEAUX[k].agir));
+    z.innerHTML = K.map((k, q) => L[q] ? `<button type="button" class="tabl ${TABLEAUX[k].genre}${TABLEAUX[k].marge ? ' marge' : ''}${TABLEAUX[k].pose ? ' pose' : ''}${/pdg|chef/.test(this.dedore(k)) ? ' debout' : TABLEAUX[k].genre === 'objet' && L[q][0].naturalHeight > 2 * L[q][0].naturalWidth ? ' long' : ''}" data-k="${k}" aria-label="${TABLEAUX[k].voir}">${this.objet(k, L[q][0])}${TABLEAUX[k].nom ? `<small class="grade"><b>${TABLEAUX[k].nom}</b></small>` : ''}</button>` : '').join(''); z.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => this.voir(b.dataset.k))); if (n === 1) Telephone.arriver();
   },
-  objet(k, i) { const g = TABLEAUX[k].genre; return g === 'cadre' ? (o => `<i class="clou"></i><span class="dore" style="aspect-ratio:${o.l}/${o.h}"><img class="toile" src="${i.src}" alt="" style="left:${o.t[0] * 100}%;top:${o.t[1] * 100}%;width:${o.t[2] * 100}%;height:${o.t[3] * 100}%"><img class="or" src="cabinet/${this.dedore(k)}.webp" alt=""></span>`)(ORS[this.dedore(k)]) : g === 'poster' ? `<span class="papier" style="aspect-ratio:${i.naturalWidth}/${i.naturalHeight}"><img src="${i.src}" alt=""><i></i><i></i><i></i><i></i></span>` : `<span class="chose"><img src="${i.src}" alt="" style="aspect-ratio:${i.naturalWidth}/${i.naturalHeight}"></span>`; },
+  objet(k, i) { const g = TABLEAUX[k].genre; return TABLEAUX[k].html ? TABLEAUX[k].html() : g === 'cadre' ? (o => `<i class="clou"></i><span class="dore" style="aspect-ratio:${o.l}/${o.h}"><img class="toile" src="${i.src}" alt="" style="left:${o.t[0] * 100}%;top:${o.t[1] * 100}%;width:${o.t[2] * 100}%;height:${o.t[3] * 100}%"><img class="or" src="cabinet/${this.dedore(k)}.webp" alt=""></span>`)(ORS[this.dedore(k)]) : g === 'poster' ? `<span class="papier" style="aspect-ratio:${i.naturalWidth}/${i.naturalHeight}"><img src="${i.src}" alt=""><i></i><i></i><i></i><i></i></span>` : `<span class="chose"><img src="${i.src}" alt="" style="aspect-ratio:${i.naturalWidth}/${i.naturalHeight}"></span>`; },
 
   /* Dans le décor : peint avec le reste, il reçoit la même lumière */
-  async preparer(n) { const K = this.chez(n), L = await Promise.all(K.map(k => this.tirer(k))); return K.map((k, q) => L[q] && { k, i: L[q][0], o: L[q][1], genre: TABLEAUX[k].genre, ...TABLEAUX[k].ou[n] }).filter(Boolean); },
+  async preparer(n) { const K = this.chez(n), L = await Promise.all(K.map(async k => { const t = await this.tirer(k), q = t && TABLEAUX[k].toile && await TABLEAUX[k].toile(); return q ? [q, null] : t; })); return K.map((k, q) => L[q] && { k, i: L[q][0], o: L[q][1], genre: TABLEAUX[k].genre, ...TABLEAUX[k].ou[n] }).filter(Boolean); },
   haut(t) { if (t.nu) return t.nu; const o = t.o && ORS[this.dedore(t.k)]; return o ? o.h / o.l : t.i.naturalHeight / t.i.naturalWidth; },
   peindre(c, t) {
     const L = t.l * 15.36, H = this.haut(t) * L, X = t.x * 15.36, Y = t.y * 8.64; c.save(); c.translate(X, Y); if (t.sol) { c.save(); c.translate(L * .03, H * .455); c.scale(1, .17); const g = c.createRadialGradient(0, 0, 0, 0, 0, L * .62); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(.6, 'rgba(0,0,0,.34)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-L, -L, 2 * L, 2 * L); c.restore(); } c.rotate((t.penche || 0) * Math.PI / 180); c.imageSmoothingQuality = 'high';
@@ -3943,7 +4089,7 @@ const Tableaux = {
 
   /* De près : l'image en grand, puis la plume écrit la phrase */
   async voir(k) {
-    const T = TABLEAUX[k], D = $('tableau'), [i] = await Promise.all([this.image(k), document.fonts && T.phrase ? document.fonts.load('100px Plume', T.phrase).catch(() => {}) : 0]); if (!i || D.open) return; Son.clic(); D.className = 'vu-' + (T.jeu ? k : T.genre); this.k = k;
+    if (TABLEAUX[k].agir) return TABLEAUX[k].agir(); const T = TABLEAUX[k], D = $('tableau'), [i] = await Promise.all([this.image(k), document.fonts && T.phrase ? document.fonts.load('100px Plume', T.phrase).catch(() => {}) : 0]); if (!i || D.open) return; Son.clic(); D.className = 'vu-' + (T.jeu ? k : T.genre); this.k = k;
     if (T.jeu) { const J = T.jeu(); D.tabIndex = -1; D.showModal(); this.ouvertA = performance.now(); D.focus({ preventScroll: true }); Fx.devant(); this.fini = true; J.ouvrir(D, i.source || i); this.partir = () => J.partir(); D.querySelector('[data-x]').addEventListener('click', () => { Son.clic(); D.close(); }); return; }
     const L = T.phrase.split('|');
     D.innerHTML = `${this.croix()}<button type="button" class="tabl grand ${T.genre}" style="--r:${(q => q ? ORS[q].l / ORS[q].h : i.naturalWidth / i.naturalHeight)(this.dedore(k)).toFixed(3)}" aria-label="Encore">${this.objet(k, i)}</button>${Plume.svg(L)}${T.mots ? bulle('tdit') : ''}`;
@@ -4917,7 +5063,7 @@ $('mj').addEventListener('click', async e => {
 const ranger = async (a, k, b) => {
   const ch = {}, suite = [], poser = (k, o) => { const c = cid(k + 1), v = { ...MJ.dossierDe(k), ...o }; for (const q in v) if (!v[q]) delete v[q]; if (Carnet.enLigne) ch[`mj/${MJ.code}/dossiers/${c}`] = Object.keys(v).length ? v : null; suite.push([c, v]); };
   if (a === 'dossier') { const t = $('an' + k).value.trim(), ph = MJ.photos[k], qui = CONFIG.portes[k].pour, c = cid(k + 1); if (ph && !$('ok' + k).checked) return MJ.dire(`Coche « ${qui} est d’accord\u00a0» pour enregistrer sa photo.`); ch[`cadeaux/${c}/a`] = t || null; ch[`cadeaux/${c}/p`] = null; if (ph) { b.disabled = true; MJ.dire('J’envoie la photo…', true); ch['bataille/photo/' + c] = await Chasse.fermer(await Chasse.cleDe(MJ.kphotos, 'encrypt'), deb64(ph.p.split(',')[1])); ch['bataille/cabinet/photos/' + c] = Date.now(); } poser(k, { a: t, ...(ph ? { v: ph.v } : {}) }); }
-  else { if (a === 'videphotos' && !surete(b)) return; for (const q of a === 'sansphoto' ? [k] : PORTES.map(n => n - 1)) { if (Carnet.enLigne) for (const t of a === 'videphotos' ? [...Object.keys(TABLEAUX).filter(t => TABLEAUX[t].base), 'fin'] : TABLEAUX.amour.ou[q + 1] ? ['amour'] : []) ch['bataille/photo/' + t] = null; if (Carnet.enLigne) { ch['bataille/photo/' + cid(q + 1)] = null; ch['bataille/cabinet/photos/' + cid(q + 1)] = null; } ch[`cadeaux/${cid(q + 1)}/p`] = null; poser(q, { v: '' }); } }
+  else { if (a === 'videphotos' && !surete(b)) return; for (const q of a === 'sansphoto' ? [k] : PORTES.map(n => n - 1)) { if (Carnet.enLigne) for (const t of a === 'videphotos' ? [...Object.keys(TABLEAUX).filter(t => TABLEAUX[t].base), 'fin', 'allo'] : TABLEAUX.amour.ou[q + 1] ? ['amour'] : []) ch['bataille/photo/' + t] = null; if (Carnet.enLigne) { ch['bataille/photo/' + cid(q + 1)] = null; ch['bataille/cabinet/photos/' + cid(q + 1)] = null; } ch[`cadeaux/${cid(q + 1)}/p`] = null; poser(q, { v: '' }); } }
   const ok = await MJ.faire(ch, a === 'dossier' ? `Dossier ${de(CONFIG.portes[k].pour)} enregistré.` : a === 'sansphoto' ? 'Photo enlevée.' : 'Toutes les photos sont effacées.'); b.disabled = false; if (!ok) return;
   for (const [c, v] of suite) { MJ.dos[c] = v; delete MJ.photos[c.slice(1) - 1]; } if (Carnet.enLigne) await Chasse.relire(); for (const n of PORTES) MJ.fiche(n - 1);
 };
